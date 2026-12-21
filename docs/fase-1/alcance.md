@@ -12,14 +12,22 @@ Estado: definición en curso. Este documento describe el producto previsto, no f
 - Contacto mediante mensajería interna.
 - Acuerdo y pago de los productos fuera de la plataforma.
 - Piloto gratuito; monetización posterior.
+- Catálogo de 24 subcategorías y reglas de publicación RP-01 a RP-14, versión 1, aceptados expresamente por el propietario.
+- Operación inicial del piloto a cargo del propietario, sin colaboradores: 2 horas diarias de lunes a miércoles, 6 horas semanales. Franjas exactas pendientes; de jueves a domingo no hay atención humana programada.
 
 ## Problema y propuesta de valor
 
 Hipótesis por validar con el piloto: compradores necesitan encontrar productos por categoría y ubicación, y vendedores necesitan publicar y atender consultas en un mismo sitio. La propuesta es un catálogo local con información clara, contacto privado vinculado al anuncio y mecanismos de reporte y moderación.
 
-El catálogo inicial se centrará en Tecnología, Ropa y Artículos para el hogar y estará disponible para usuarios de toda Bolivia. Quedan pendientes las subcategorías, los productos excluidos o restringidos y la caracterización más detallada del público. No se considera validada la demanda ni el modelo comercial por haber definido estas funciones.
+El catálogo inicial se centrará en Tecnología, Ropa y Artículos para el hogar y estará disponible para usuarios de toda Bolivia. El catálogo de 24 subcategorías y las reglas de publicación están confirmados. La caracterización más detallada del público sigue abierta. No se considera validada la demanda ni el modelo comercial por haber definido estas funciones.
 
 La cobertura nacional se refiere a la publicación, consulta y contacto dentro de la web. El envío y la entrega se acuerdan entre las partes; la plataforma no presta un servicio de logística.
+
+## Definición de catálogo y publicación
+
+El [catálogo confirmado](catalogo-categorias.md) organiza cada categoría en ocho subcategorías con ejemplos, reglas para resolver solapamientos e información específica del producto. Las [reglas de publicación confirmadas](reglas-publicacion.md) concretan campos obligatorios, precio y negociación, fotos, condiciones admitidas, exclusiones, cupos, revisión previa y transiciones de estado.
+
+Estas definiciones fueron aceptadas expresamente por el propietario y se registran en DC-10 y DC-11. Todavía no hay funcionalidades implementadas. La primera versión permite describir detalles específicos de cada categoría en texto, sin incorporar inventario transaccional ni formularios de variantes de una tienda.
 
 ## Actores y responsabilidades propuestas
 
@@ -31,14 +39,14 @@ La cobertura nacional se refiere a la publicación, consulta y contacto dentro d
 | Moderador | Revisar anuncios y reportes, aplicar medidas documentadas | Acceso limitado a lo necesario para su función; acceso a mensajes reportados según política pendiente |
 | Administrador | Gestionar categorías, permisos y configuración operativa | Acciones sensibles registradas; permisos mínimos necesarios |
 
-Un mismo usuario podrá comprar y vender. No se propone exigir dos cuentas distintas. La asignación de personas a soporte, moderación y administración sigue pendiente.
+Un mismo usuario podrá comprar y vender. No se propone exigir dos cuentas distintas. El propietario será el operador único del piloto, incluidas las funciones de soporte, moderación y administración, según el [plan del piloto](piloto.md). Su disponibilidad confirmada es de 2 horas diarias de lunes a miércoles; falta concretar las franjas. La cobertura nacional del catálogo no implica atención humana todos los días.
 
 ## Funcionalidades incluidas
 
 - Registro, acceso, recuperación de contraseña y verificación de correo.
 - Perfil de particular o empresa con información pública delimitada.
-- Publicación y edición de anuncios de Tecnología, Ropa y Artículos para el hogar con título, descripción, precio, ubicación dentro de Bolivia, imágenes y disponibilidad.
-- Búsqueda, filtros por categoría, ubicación y precio, ordenación y paginación del catálogo con cobertura nacional.
+- Publicación y edición de anuncios de Tecnología, Ropa y Artículos para el hogar con subcategoría, título, descripción, precio público, condición, ubicación dentro de Bolivia, imágenes y disponibilidad, según las reglas confirmadas.
+- Búsqueda, filtros por categoría, subcategoría, ubicación y precio, ordenación y paginación del catálogo con cobertura nacional.
 - Gestión de anuncios propios: revisión, publicación, pausa, rechazo y declaración de vendido.
 - Conversaciones privadas por anuncio con mensajes de texto, bandeja de entrada y aviso de novedades.
 - Bloqueo de usuarios, reportes y moderación administrativa.
@@ -56,7 +64,7 @@ Carrito, checkout, pagos de productos, comisiones por venta, facturación de com
 3. Cierre: vendedor marca el anuncio como vendido o lo pausa → deja de admitir nuevas conversaciones → participantes conservan su conversación conforme a la política de conservación pendiente.
 4. Incidencia: reporte de anuncio, usuario o mensaje → revisión por moderación → decisión motivada → comunicación al afectado y posibilidad de revisión según procedimiento pendiente.
 
-La revisión previa de anuncios y el tratamiento de conversaciones después del cierre son propuestas operativas. Las reglas y excepciones se detallan en [reglas comerciales](reglas-comerciales.md).
+La revisión previa y la retirada del catálogo al cerrar un anuncio están confirmadas en las reglas de publicación. El detalle de acceso y conservación de conversaciones existentes sigue sujeto a las políticas pendientes, identificadas en [reglas comerciales](reglas-comerciales.md).
 
 ## Indicadores del piloto
 
@@ -64,8 +72,10 @@ Medir vendedores y anuncios activos, anuncios aprobados, tiempo de revisión, b�
 
 Un clic en contactar, una conversación o un anuncio marcado como vendido no prueban una venta. La web no podrá calcular ventas verificadas, ingresos de vendedores ni conversión real a compra con el alcance actual.
 
-Objetivos numéricos, duración del piloto, tamaño del catálogo inicial y responsables: pendientes de definición.
+El [plan del piloto](piloto.md), versión 2, mantiene una semana de preparación y seis semanas de operación a 6 horas semanales: 6 horas de preparación y 36 de operación. Sus metas ajustadas son 10 vendedores activos, 30 anuncios publicados —10 por categoría—, 20 conversaciones con 10 interesados distintos y 6 entrevistas breves. El catálogo inicial se reduce a 3 vendedores y 9 anuncios —3 por categoría—.
 
-## Condición para pasar al diseño
+La revisión administrativa busca un 90 % de primeras decisiones y evaluaciones dentro de dos sesiones de atención programadas de lunes a miércoles; no promete respuesta humana en 48 horas naturales. La respuesta de vendedores se mide aparte: objetivo del 70 % en 48 horas transcurridas. Los indicadores, las cohortes maduras y el reparto de las 6 horas se detallan en el plan. Son objetivos de evaluación; quedan pendientes franjas exactas, canal de soporte y preparación de apertura.
 
-Resolver los puntos de cierre de [decisiones pendientes](decisiones.md). A partir de ellos, preparar el prototipo, los contratos de mensajería y el modelo de permisos sin introducir funcionalidades de pago descartadas.
+## Continuidad hacia el diseño
+
+El propietario autorizó avanzar a la fase 2 mediante DC-14. Se desarrolla el [diseño y prototipo](../fase-2/README.md) a partir de las reglas confirmadas y de supuestos explícitos para los asuntos pendientes. Las políticas de conservación, los datos de perfiles y la preparación de lanzamiento deberán resolverse en el momento necesario sin introducir funcionalidades de pago descartadas.

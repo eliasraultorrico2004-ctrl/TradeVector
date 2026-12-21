@@ -13,17 +13,22 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DC-05 | Acordar las ventas fuera de la web | Excluir carrito, checkout, pagos de productos, comisiones y liquidaciones. |
 | DC-06 | Contacto mediante mensajería interna | Incluir conversaciones privadas y controles contra abuso en el MVP. |
 | DC-07 | Piloto gratuito y monetización posterior | No incorporar cobros por publicación ni por contacto en el piloto. |
-| DC-08 | Empezar con Tecnología, Ropa y Artículos para el hogar | Limitar el catálogo inicial a estas tres categorías; concretar las subcategorías y los productos excluidos o restringidos. |
+| DC-08 | Empezar con Tecnología, Ropa y Artículos para el hogar | Limitar el catálogo inicial a estas tres categorías; el detalle confirmado se registra en DC-10 y DC-11. |
 | DC-09 | Lanzar en toda Bolivia | Permitir publicación, búsqueda y contacto con cobertura nacional, sin restringir el piloto a ciudades específicas; no implica logística gestionada por la plataforma. |
+| DC-10 | Aceptar el catálogo de 24 subcategorías, versión 1 | Ocho subcategorías por categoría, con criterios de clasificación, ejemplos y límites confirmados en catálogo de categorías. |
+| DC-11 | Aceptar las reglas RP-01 a RP-14, versión 1 | Confirmar campos, precio negociable con importe público, fotos, exclusiones, cupos, revisión, transiciones y suspensiones. La aceptación no equivale a implementación. |
+| DC-12 | Operar el piloto personalmente, sin colaboradores al inicio | El propietario asume las funciones operativas con la disponibilidad de DC-13. El asistente no sustituye una guardia humana. |
+| DC-13 | Dedicar 2 horas al día de lunes a miércoles a operar el piloto | Confirmar 6 horas semanales; no hay cobertura humana programada de jueves a domingo. Las franjas exactas siguen pendientes. Esta disponibilidad no define la dedicación al desarrollo. |
+| DC-14 | Autorizar continuar con la fase 2 | Desarrollar experiencia, prototipo, modelo de datos y permisos con los supuestos documentados en fase 2. Mantener identificados los pendientes de fase 1 sin atribuirles una aprobación inexistente. |
 
 ## Decisiones pendientes
 
 | ID | Tema | Información o propuesta a resolver | Momento necesario |
 | --- | --- | --- | --- |
-| DP-01 | Detalle de categorías y restricciones | Definir subcategorías y productos excluidos o restringidos dentro de las tres categorías confirmadas; concretar el público prioritario. | Cierre de fase 1 |
-| DP-03 | Normas operativas | Revisar las propuestas de publicación, precio, contacto, bloqueo y moderación. | Cierre de fase 1 |
-| DP-04 | Piloto y responsables | Definir quién incorpora vendedores, revisa anuncios y atiende reportes; fijar objetivos y duración del piloto. | Cierre de fase 1 |
-| DP-05 | Capacidad y calendario | Equipo, dedicación, presupuesto disponible y fecha objetivo, si existe. | Cierre de fase 1 para estimar el desarrollo |
+| DP-01 | Público prioritario | Concretar los perfiles de interesados y vendedores a captar; el catálogo y las exclusiones ya están confirmados en DC-10 y DC-11. | Cierre de fase 1 |
+| DP-03 | Normas operativas restantes | Completar las reglas de contacto, bloqueo y privacidad no resueltas por RP-01 a RP-14. No reabrir las reglas de publicación ya aceptadas. | Cierre de fase 1 |
+| DP-04 | Preparación operativa del piloto | PR-03, versión 2, define un horizonte de una semana de preparación y seis de operación con metas ajustadas a DC-13. Concretar franjas de atención, excepciones, procedimiento de pausa y canal de soporte. | Antes de abrir el piloto |
+| DP-05 | Capacidad de desarrollo y calendario | Definir dedicación al desarrollo, presupuesto disponible y fecha objetivo. Las 6 horas semanales confirmadas corresponden a operación del piloto y no deben reutilizarse como estimación de desarrollo. | Cierre de fase 1 para estimar el desarrollo |
 | DP-06 | Identidad del producto | Nombre público, imagen y comunicación del servicio. TradeVector es solo un nombre de trabajo. | Antes del diseño visual definitivo |
 | DP-07 | Datos y verificaciones | Definir datos públicos y privados de particulares y empresas y qué verificaciones se realizarán. | Antes de implementar perfiles |
 | DP-08 | Privacidad y evidencias | Definir acceso a mensajes reportados, conservación, cierre de cuenta y tratamiento de evidencias. | Antes de implementar moderación y eliminación |
@@ -33,11 +38,21 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 ## Resoluciones y seguimiento de pendientes
 
 - DP-02, cobertura: resuelto por el propietario con lanzamiento en toda Bolivia, registrado en DC-09.
-- DP-01, elección de categorías iniciales: resuelta mediante DC-08. El identificador sigue abierto únicamente para su detalle, restricciones y público prioritario.
+- DP-01, categorías, subcategorías y restricciones: confirmadas en DC-08, DC-10 y DC-11; el identificador permanece abierto solo para el público prioritario.
+- DP-03, publicación y moderación de anuncios: reglas RP-01 a RP-14 confirmadas en DC-11; las políticas no cubiertas por ellas permanecen pendientes.
+- DP-04, funciones y disponibilidad: resueltas mediante DC-12 y DC-13. A petición del propietario se ajustó PR-03 a 6 horas semanales; quedan pendientes franjas exactas y preparación de la apertura.
+
+## Historial de propuestas y estado actual
+
+| ID | Propuesta | Estado |
+| --- | --- | --- |
+| PR-01 | Catálogo de 24 subcategorías, ocho por categoría, con ejemplos, límites y criterios de clasificación | Aceptado expresamente por el propietario y registrado en DC-10; [catálogo confirmado](catalogo-categorias.md), versión 1. |
+| PR-02 | Reglas RP-01 a RP-14: campos, precios, fotos, exclusiones, cupos, revisión, transiciones y tratamiento de suspensiones | Aceptadas expresamente por el propietario y registradas en DC-11; [reglas confirmadas](reglas-publicacion.md), versión 1. |
+| PR-03 | Plan del piloto: calendario, metas, medición y distribución de funciones | [Plan de trabajo](piloto.md), versión 2, ajustado por instrucción del propietario a DC-13: 10 vendedores, 30 anuncios, 20 conversaciones y 6 entrevistas en seis semanas, con una semana previa de preparación. La atención administrativa se mide por dos sesiones programadas. Son objetivos de planificación, no resultados garantizados ni una aceptación expresa atribuida de cifras elegidas por el equipo. |
 
 ## Propuestas de producto que aún no son confirmaciones
 
-Catálogo consultable sin registro, correo verificado para publicar y escribir, revisión previa de anuncios, precio fijo positivo, mensajes de texto sin adjuntos y actualización periódica de la bandeja. Se proponen como una base acotada para el piloto y se detallan en las [reglas comerciales](reglas-comerciales.md).
+Las reglas de publicación y el catálogo quedan confirmados, incluidos correo verificado para publicar, revisión previa, precio público negociable y cupos. El propietario y su disponibilidad de operación están confirmados en DC-12 y DC-13. PR-03 es la planificación ajustada por su encargo; conserva las hipótesis y métricas de evaluación identificadas. Continúan como propuestas las reglas de mensajería no cubiertas por RP-01 a RP-14 y la actualización periódica de la bandeja. Los detalles de privacidad, conservación, franjas exactas y canal de soporte siguen pendientes.
 
 ## Lista de cierre de la fase 1
 
@@ -46,10 +61,13 @@ Catálogo consultable sin registro, correo verificado para publicar y escribir, 
 - [x] Preparados alcance, mapa de actores, reglas propuestas y backlog.
 - [x] Categorías iniciales confirmadas: Tecnología, Ropa y Artículos para el hogar.
 - [x] Cobertura inicial confirmada: toda Bolivia.
-- [ ] Subcategorías y productos excluidos o restringidos definidos.
+- [x] Subcategorías, productos excluidos y reglas de publicación confirmados en DC-10 y DC-11.
+- [x] Propietario confirmado como operador único inicial en DC-12.
+- [x] Disponibilidad de operación confirmada: 2 horas diarias de lunes a miércoles, 6 horas semanales, en DC-13.
+- [x] Duración de trabajo, objetivos, medición y responsabilidades del piloto ajustados a esa capacidad en PR-03, versión 2.
 - [ ] Reglas operativas revisadas y decisiones pendientes resueltas para el diseño.
-- [ ] Responsables, duración y objetivos medibles del piloto definidos.
+- [ ] Franjas exactas, canal de soporte y procedimiento de ausencias o pausa preparados antes de la apertura.
 - [ ] Capacidad del equipo y restricciones de presupuesto y calendario identificadas.
 - [ ] Estimación y alcance actualizados tras resolver los puntos anteriores.
 
-La fase no se declara cerrada mientras falten los puntos anteriores. Pueden seguir refinándose los documentos con las respuestas disponibles; no se inician decisiones de diseño que dependan de información todavía pendiente.
+La fase 1 conserva los pendientes anteriores. El propietario ha autorizado expresamente avanzar a la fase 2 en DC-14; sus [supuestos de diseño](../fase-2/decisiones-diseno.md) permiten desarrollar y revisar el prototipo sin dar por resueltas políticas o condiciones de lanzamiento todavía abiertas. El avance no declara instalada la aplicación ni autoriza procedimientos definitivos de conservación o borrado.

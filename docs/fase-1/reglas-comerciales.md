@@ -1,12 +1,12 @@
-# Fase 1: reglas comerciales y operativas propuestas
+# Fase 1: reglas comerciales y operativas
 
-Estado: especificación propuesta para revisión. No describe reglas implementadas ni sustituye la definición de condiciones de uso. Las decisiones del propietario se registran en [decisiones](decisiones.md).
+Estado: especificación con decisiones confirmadas y pendientes expresos. El catálogo y las reglas RP-01 a RP-14 están confirmados por el propietario; las propuestas de mensajería no cubiertas por esa aceptación y las políticas de privacidad siguen pendientes. No describe reglas implementadas ni sustituye la definición de condiciones de uso. Las confirmaciones se registran en [decisiones](decisiones.md).
 
 ## Modelo comercial confirmado
 
 La plataforma conecta a compradores con particulares y empresas que anuncian productos físicos en Bolivia. Los precios se expresan en bolivianos (BOB). La negociación, el pago y la entrega se acuerdan entre las partes fuera de la web. El piloto no cobra por publicar ni por contactar.
 
-Las categorías iniciales confirmadas son Tecnología, Ropa y Artículos para el hogar. El lanzamiento tendrá cobertura en toda Bolivia y no se limitará a ciudades específicas. Las subcategorías y los productos excluidos o restringidos siguen pendientes de definición.
+Las categorías iniciales confirmadas son Tecnología, Ropa y Artículos para el hogar. El lanzamiento tendrá cobertura en toda Bolivia y no se limitará a ciudades específicas. El [catálogo de 24 subcategorías](catalogo-categorias.md) y las [reglas de publicación](reglas-publicacion.md) están confirmados y constituyen la referencia para implementar publicación y moderación de anuncios.
 
 No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usuarios. El alcance y las responsabilidades contractuales de la plataforma deberán concretarse antes del lanzamiento.
 
@@ -19,13 +19,13 @@ No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usu
 
 ## Anuncios
 
-- RN-05. Todo anuncio debe tener título, descripción, categoría permitida, precio positivo en BOB, ubicación e imágenes. Los límites de tamaño, cantidad y longitud se definirán antes de implementar formularios.
-- RN-06. Se propone un precio fijo como modalidad inicial; negociable, gratuito y precio a consultar quedan pendientes de decisión si el sector los necesita.
-- RN-07. Estados propuestos: borrador, en revisión, publicado, rechazado, pausado, vendido y retirado por moderación. Solo los publicados aparecen en búsquedas y admiten nuevas conversaciones.
-- RN-08. Se propone revisión previa a la primera publicación. Los cambios de título, descripción, categoría, imágenes, precio o ubicación de un anuncio público lo devuelven a revisión. Las acciones administrativas incluyen motivo y registro.
-- RN-09. El propietario puede pausar un anuncio publicado o marcarlo como vendido. Reanudarlo requiere comprobar su elegibilidad; un anuncio vendido no se reactiva sin una nueva revisión.
+- RN-05. Todo anuncio enviado a revisión debe tener título, descripción, categoría y subcategoría habilitadas, precio positivo en BOB, condición, ubicación e imágenes. Los campos y límites se especifican en RP-01 a RP-05 de las reglas de publicación; un borrador puede estar incompleto.
+- RN-06. Se exige un precio público real y se permite indicar «Precio negociable» sin ocultarlo. No se admiten precio cero, «a consultar», precios simbólicos engañosos ni subastas. El tratamiento de lotes y costes de entrega se define en RP-04.
+- RN-07. Estados confirmados: borrador, en revisión, publicado, rechazado, pausado, vendido y retirado por moderación. Solo los publicados aparecen en búsquedas y admiten nuevas conversaciones.
+- RN-08. Se exige revisión previa a toda publicación. Las ediciones de un anuncio público que afecten a su oferta lo devuelven a revisión y dejan de mostrarlo públicamente. Los campos afectados, cupos, criterios y registro de decisiones se detallan en RP-08 a RP-11.
+- RN-09. El propietario puede pausar un anuncio publicado o marcarlo como vendido. Un anuncio pausado requiere revisión para volver a publicarse; un anuncio vendido no se reactiva durante el piloto. RP-10 recoge las transiciones permitidas.
 - RN-10. Marcar vendido declara la disponibilidad según el vendedor; no acredita una transacción procesada por la plataforma. No se reserva stock ni se promete exclusividad al iniciar una conversación.
-- RN-11. Las categorías iniciales habilitadas serán Tecnología, Ropa y Artículos para el hogar. Se admitirán ubicaciones de toda Bolivia, sin limitar el lanzamiento a ciudades específicas. Antes de abrir publicaciones se definirán las subcategorías y los productos prohibidos o restringidos; la aprobación de una categoría no implica admitir todos los productos que puedan encajar en ella.
+- RN-11. Las categorías iniciales habilitadas serán Tecnología, Ropa y Artículos para el hogar, con ubicaciones en toda Bolivia. Las subcategorías y su clasificación se definen en el catálogo confirmado; RP-02 y RP-07 delimitan condiciones y exclusiones. Una categoría no autoriza cualquier producto que pueda encajar en ella.
 
 ## Mensajería
 
@@ -35,7 +35,7 @@ No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usu
 - RN-15. Un mensaje se considera enviado cuando se ha guardado correctamente. Los avisos pueden reintentarse sin duplicar el mensaje; un fallo de correo no debe borrar una conversación.
 - RN-16. Si cualquiera de los participantes bloquea al otro, se impiden nuevos mensajes entre ambos. Se propone conservar el historial accesible a sus participantes mientras la cuenta y la política de conservación lo permitan; el bloqueo no elimina reportes previos.
 - RN-17. Al pausar, vender o retirar un anuncio se impiden nuevas conversaciones. Se propone permitir continuar las existentes salvo suspensión o bloqueo, para facilitar aclaraciones; se mostrará el estado actual del anuncio. Moderación podrá restringir el contacto ante abuso.
-- RN-18. Aplicar límites configurables de publicaciones, conversaciones y mensajes para controlar spam. Los umbrales se fijarán según capacidad y datos del piloto.
+- RN-18. Aplicar límites configurables de publicaciones, conversaciones y mensajes para controlar spam. RP-08 establece los cupos confirmados de anuncios y solicitudes de revisión; los umbrales de conversaciones y mensajes siguen pendientes según capacidad y datos del piloto.
 
 ## Privacidad, reportes y soporte
 
@@ -43,9 +43,9 @@ No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usu
 - RN-20. Los avisos de nuevos mensajes no incluirán el texto privado en correos ni vistas públicas; remitirán al usuario autenticado a su bandeja.
 - RN-21. Un usuario puede reportar anuncios, perfiles o mensajes con un motivo. Los reportes tienen estado, responsable y decisión registrados.
 - RN-22. La revisión de mensajes reportados deberá limitarse al contenido necesario y a personal autorizado. La visibilidad exacta, conservación de evidencias y comunicación a usuarios requieren una política definida antes del lanzamiento; no se presupone acceso general del administrador a conversaciones.
-- RN-23. Una suspensión impide publicar y enviar mensajes. Moderación debe decidir y registrar qué sucede con los anuncios activos de la cuenta afectada.
+- RN-23. Una suspensión impide publicar y enviar mensajes. Se retiran por moderación los anuncios en revisión, publicados o pausados de la cuenta afectada, registrando el motivo, sin republicarlos automáticamente al rehabilitarla; el proceso se especifica en RP-12.
 - RN-24. Las solicitudes de cierre de cuenta, eliminación de datos y conservación de conversaciones o evidencias necesitan un procedimiento y plazos definidos antes de implementar eliminaciones definitivas.
 
 ## Pendientes operativos
 
-Definir subcategorías, productos excluidos o restringidos, organización del catálogo de ubicaciones para toda Bolivia, requisitos de vendedores, capacidad y horario de moderación, procedimiento de revisión de decisiones y atención de conflictos entre usuarios. Identificar los requisitos aplicables de privacidad, consumo y condiciones de uso según el modelo y las categorías, y asignar quién los validará antes de publicar la web. Este documento no establece plazos legales ni garantías de compraventa.
+Organizar el catálogo de ubicaciones para toda Bolivia; definir requisitos de vendedores, franjas exactas de moderación, canal operativo de revisión de decisiones y atención de conflictos entre usuarios. El [plan del piloto](piloto.md), versión 2, registra al propietario como operador único con 2 horas diarias de lunes a miércoles y ajusta metas y seguimiento a 6 horas semanales. Los objetivos administrativos usan sesiones programadas; no hay atención humana prevista de jueves a domingo. Identificar los requisitos aplicables de privacidad, consumo y condiciones de uso según el modelo y las categorías, y asignar quién los validará antes de publicar la web. Este documento no establece plazos legales ni garantías de compraventa.

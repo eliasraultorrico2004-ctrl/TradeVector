@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo local de TradeVector: anuncios y contacto en Bolivia.">
+  <title>TradeVector · Encuentra cerca, conecta mejor</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="dominio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- Los controles de revisión están separados de la navegación del producto. -->
+  <aside class="simulacion" aria-label="Controles del prototipo">
+    <span><strong>Prototipo de diseño</strong> · Datos ficticios · Cambios solo en esta pestaña</span>
+    <div class="simulacion-acciones">
+      <label for="perfil-demo">Ver como</label>
+      <select id="perfil-demo">
+        <option value="visitante">Visitante</option>
+        <option value="diego">Diego · interesado</option>
+        <option value="ana">Ana · vendedora</option>
+        <option value="luz">Luz · moderación</option>
+      </select>
+      <button id="reiniciar" class="texto-boton" type="button">Reiniciar</button>
+    </div>
+  </aside>
+  <header class="cabecera">
+    <a class="marca" href="#explorar" aria-label="TradeVector, inicio"><span class="marca-icono" aria-hidden="true">↗</span>Trade<span>Vector</span><small>Bolivia</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="#explorar" data-nav="explorar">Explorar</a>
+      <a href="#anuncios" data-nav="anuncios">Mis anuncios</a>
+      <a href="#mensajes" data-nav="mensajes">Mensajes</a>
+      <a href="#moderacion" data-nav="moderacion" id="nav-moderacion" hidden>Moderación</a>
+      <a href="#ayuda" data-nav="ayuda">Ayuda</a>
+    </nav>
+    <a class="boton primario publicar-cabecera" href="#publicar">＋ Publicar anuncio</a>
+  </header>
+  <main id="contenido" tabindex="-1"></main>
+  <footer class="pie"><a class="marca-pie" href="#explorar">TradeVector</a><p>Hecho para conectar en Bolivia. La compra y entrega se acuerdan entre las partes.</p><a href="#ayuda">Normas y atención</a></footer>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo"><div id="dialogo-contenido"></div></dialog>
+</body>
+</html>
