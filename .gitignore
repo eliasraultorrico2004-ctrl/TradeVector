@@ -1,0 +1,16 @@
+# Excluir secretos locales; conservar únicamente la plantilla de configuración.
+.env
+.env.*
+!.env.example
+
+# Excluir dependencias y archivos generados durante el desarrollo con Laravel.
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/storage/*.key
+
+# Excluir archivos temporales y registros locales.
+*.log
+.DS_Store
+Thumbs.db
