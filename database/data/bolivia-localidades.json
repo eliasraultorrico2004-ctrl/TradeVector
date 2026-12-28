@@ -1,0 +1,1776 @@
+{
+    "source_url": "https://cpv2024.ine.gob.bo/",
+    "retrieved_at": "2026-12-28",
+    "source_sha256": "951cc925147c06d27705326cfba3e0ec572ae625937fcb25127dbf5c6a0fdb47",
+    "departments": [
+        {
+            "code": "BO-01",
+            "name": "Chuquisaca",
+            "localities": [
+                {
+                    "code": "BO-01-INEWEB-001",
+                    "name": "Sucre",
+                    "source_reference": "1"
+                },
+                {
+                    "code": "BO-01-INEWEB-002",
+                    "name": "Yotala",
+                    "source_reference": "2"
+                },
+                {
+                    "code": "BO-01-INEWEB-003",
+                    "name": "Poroma",
+                    "source_reference": "3"
+                },
+                {
+                    "code": "BO-01-INEWEB-004",
+                    "name": "Azurduy",
+                    "source_reference": "4"
+                },
+                {
+                    "code": "BO-01-INEWEB-005",
+                    "name": "Tarvita",
+                    "source_reference": "5"
+                },
+                {
+                    "code": "BO-01-INEWEB-006",
+                    "name": "Zudáñez",
+                    "source_reference": "6"
+                },
+                {
+                    "code": "BO-01-INEWEB-007",
+                    "name": "Presto",
+                    "source_reference": "7"
+                },
+                {
+                    "code": "BO-01-INEWEB-008",
+                    "name": "Mojocoya",
+                    "source_reference": "8"
+                },
+                {
+                    "code": "BO-01-INEWEB-009",
+                    "name": "Icla",
+                    "source_reference": "9"
+                },
+                {
+                    "code": "BO-01-INEWEB-010",
+                    "name": "Padilla",
+                    "source_reference": "10"
+                },
+                {
+                    "code": "BO-01-INEWEB-011",
+                    "name": "Tomina",
+                    "source_reference": "11"
+                },
+                {
+                    "code": "BO-01-INEWEB-012",
+                    "name": "Sopachuy",
+                    "source_reference": "12"
+                },
+                {
+                    "code": "BO-01-INEWEB-013",
+                    "name": "Alcalá",
+                    "source_reference": "13"
+                },
+                {
+                    "code": "BO-01-INEWEB-014",
+                    "name": "El Villar",
+                    "source_reference": "14"
+                },
+                {
+                    "code": "BO-01-INEWEB-015",
+                    "name": "Monteagudo",
+                    "source_reference": "15"
+                },
+                {
+                    "code": "BO-01-INEWEB-016",
+                    "name": "Huacareta",
+                    "source_reference": "16"
+                },
+                {
+                    "code": "BO-01-INEWEB-017",
+                    "name": "Tarabuco",
+                    "source_reference": "17"
+                },
+                {
+                    "code": "BO-01-INEWEB-018",
+                    "name": "Yamparáez",
+                    "source_reference": "18"
+                },
+                {
+                    "code": "BO-01-INEWEB-019",
+                    "name": "Camargo",
+                    "source_reference": "19"
+                },
+                {
+                    "code": "BO-01-INEWEB-020",
+                    "name": "San Lucas",
+                    "source_reference": "20"
+                },
+                {
+                    "code": "BO-01-INEWEB-021",
+                    "name": "Incahuasi",
+                    "source_reference": "21"
+                },
+                {
+                    "code": "BO-01-INEWEB-022",
+                    "name": "Villa Charcas",
+                    "source_reference": "22"
+                },
+                {
+                    "code": "BO-01-INEWEB-023",
+                    "name": "Villa Serrano",
+                    "source_reference": "23"
+                },
+                {
+                    "code": "BO-01-INEWEB-024",
+                    "name": "Villa Abecia",
+                    "source_reference": "24"
+                },
+                {
+                    "code": "BO-01-INEWEB-025",
+                    "name": "Culpina",
+                    "source_reference": "25"
+                },
+                {
+                    "code": "BO-01-INEWEB-026",
+                    "name": "Las Carreras",
+                    "source_reference": "26"
+                },
+                {
+                    "code": "BO-01-INEWEB-027",
+                    "name": "Villa Vaca Guzmán",
+                    "source_reference": "27"
+                },
+                {
+                    "code": "BO-01-INEWEB-028",
+                    "name": "Huacaya (Autonomía Guaraní Chaqueño de Huacaya)",
+                    "source_reference": "28"
+                },
+                {
+                    "code": "BO-01-INEWEB-029",
+                    "name": "Macharetí",
+                    "source_reference": "29"
+                }
+            ]
+        },
+        {
+            "code": "BO-02",
+            "name": "La Paz",
+            "localities": [
+                {
+                    "code": "BO-02-INEWEB-030",
+                    "name": "Nuestra Señora de La Paz",
+                    "source_reference": "30"
+                },
+                {
+                    "code": "BO-02-INEWEB-031",
+                    "name": "Palca",
+                    "source_reference": "31"
+                },
+                {
+                    "code": "BO-02-INEWEB-032",
+                    "name": "Mecapaca",
+                    "source_reference": "32"
+                },
+                {
+                    "code": "BO-02-INEWEB-033",
+                    "name": "Achocalla",
+                    "source_reference": "33"
+                },
+                {
+                    "code": "BO-02-INEWEB-034",
+                    "name": "El Alto",
+                    "source_reference": "34"
+                },
+                {
+                    "code": "BO-02-INEWEB-035",
+                    "name": "Achacachi",
+                    "source_reference": "35"
+                },
+                {
+                    "code": "BO-02-INEWEB-036",
+                    "name": "Villa Ancoraimes",
+                    "source_reference": "36"
+                },
+                {
+                    "code": "BO-02-INEWEB-037",
+                    "name": "Huarina",
+                    "source_reference": "37"
+                },
+                {
+                    "code": "BO-02-INEWEB-038",
+                    "name": "Santiago de Huata",
+                    "source_reference": "38"
+                },
+                {
+                    "code": "BO-02-INEWEB-039",
+                    "name": "Huatajata",
+                    "source_reference": "39"
+                },
+                {
+                    "code": "BO-02-INEWEB-040",
+                    "name": "Chua Cocani",
+                    "source_reference": "40"
+                },
+                {
+                    "code": "BO-02-INEWEB-041",
+                    "name": "Corocoro",
+                    "source_reference": "41"
+                },
+                {
+                    "code": "BO-02-INEWEB-042",
+                    "name": "Caquiaviri",
+                    "source_reference": "42"
+                },
+                {
+                    "code": "BO-02-INEWEB-043",
+                    "name": "Calacoto",
+                    "source_reference": "43"
+                },
+                {
+                    "code": "BO-02-INEWEB-044",
+                    "name": "Comanche",
+                    "source_reference": "44"
+                },
+                {
+                    "code": "BO-02-INEWEB-045",
+                    "name": "Charaña",
+                    "source_reference": "45"
+                },
+                {
+                    "code": "BO-02-INEWEB-046",
+                    "name": "Waldo Ballivián",
+                    "source_reference": "46"
+                },
+                {
+                    "code": "BO-02-INEWEB-047",
+                    "name": "Nazacara de Pacajes",
+                    "source_reference": "47"
+                },
+                {
+                    "code": "BO-02-INEWEB-048",
+                    "name": "Santiago de Callapa",
+                    "source_reference": "48"
+                },
+                {
+                    "code": "BO-02-INEWEB-049",
+                    "name": "Puerto Acosta",
+                    "source_reference": "49"
+                },
+                {
+                    "code": "BO-02-INEWEB-050",
+                    "name": "Mocomoco",
+                    "source_reference": "50"
+                },
+                {
+                    "code": "BO-02-INEWEB-051",
+                    "name": "Puerto Mayor de Carabuco",
+                    "source_reference": "51"
+                },
+                {
+                    "code": "BO-02-INEWEB-052",
+                    "name": "Humanata",
+                    "source_reference": "52"
+                },
+                {
+                    "code": "BO-02-INEWEB-053",
+                    "name": "Escoma",
+                    "source_reference": "53"
+                },
+                {
+                    "code": "BO-02-INEWEB-054",
+                    "name": "Chuma",
+                    "source_reference": "54"
+                },
+                {
+                    "code": "BO-02-INEWEB-055",
+                    "name": "Ayata",
+                    "source_reference": "55"
+                },
+                {
+                    "code": "BO-02-INEWEB-056",
+                    "name": "Aucapata",
+                    "source_reference": "56"
+                },
+                {
+                    "code": "BO-02-INEWEB-057",
+                    "name": "Sorata",
+                    "source_reference": "57"
+                },
+                {
+                    "code": "BO-02-INEWEB-058",
+                    "name": "Guanay",
+                    "source_reference": "58"
+                },
+                {
+                    "code": "BO-02-INEWEB-059",
+                    "name": "Tacacoma",
+                    "source_reference": "59"
+                },
+                {
+                    "code": "BO-02-INEWEB-060",
+                    "name": "Quiabaya",
+                    "source_reference": "60"
+                },
+                {
+                    "code": "BO-02-INEWEB-061",
+                    "name": "Combaya",
+                    "source_reference": "61"
+                },
+                {
+                    "code": "BO-02-INEWEB-062",
+                    "name": "Tipuani",
+                    "source_reference": "62"
+                },
+                {
+                    "code": "BO-02-INEWEB-063",
+                    "name": "Mapiri",
+                    "source_reference": "63"
+                },
+                {
+                    "code": "BO-02-INEWEB-064",
+                    "name": "Teoponte",
+                    "source_reference": "64"
+                },
+                {
+                    "code": "BO-02-INEWEB-065",
+                    "name": "Apolo",
+                    "source_reference": "65"
+                },
+                {
+                    "code": "BO-02-INEWEB-066",
+                    "name": "Pelechuco",
+                    "source_reference": "66"
+                },
+                {
+                    "code": "BO-02-INEWEB-067",
+                    "name": "Viacha",
+                    "source_reference": "67"
+                },
+                {
+                    "code": "BO-02-INEWEB-068",
+                    "name": "Puerto Mayor de Guaqui",
+                    "source_reference": "68"
+                },
+                {
+                    "code": "BO-02-INEWEB-069",
+                    "name": "Tiahuanacu",
+                    "source_reference": "69"
+                },
+                {
+                    "code": "BO-02-INEWEB-070",
+                    "name": "Desaguadero",
+                    "source_reference": "70"
+                },
+                {
+                    "code": "BO-02-INEWEB-071",
+                    "name": "La (Marka) San Andrés de Machaca",
+                    "source_reference": "71"
+                },
+                {
+                    "code": "BO-02-INEWEB-072",
+                    "name": "Jesús de Machaka",
+                    "source_reference": "72"
+                },
+                {
+                    "code": "BO-02-INEWEB-073",
+                    "name": "Taraco",
+                    "source_reference": "73"
+                },
+                {
+                    "code": "BO-02-INEWEB-074",
+                    "name": "Luribay",
+                    "source_reference": "74"
+                },
+                {
+                    "code": "BO-02-INEWEB-075",
+                    "name": "Sapahaqui",
+                    "source_reference": "75"
+                },
+                {
+                    "code": "BO-02-INEWEB-076",
+                    "name": "Yaco",
+                    "source_reference": "76"
+                },
+                {
+                    "code": "BO-02-INEWEB-077",
+                    "name": "Malla",
+                    "source_reference": "77"
+                },
+                {
+                    "code": "BO-02-INEWEB-078",
+                    "name": "Cairoma",
+                    "source_reference": "78"
+                },
+                {
+                    "code": "BO-02-INEWEB-079",
+                    "name": "Inquisivi",
+                    "source_reference": "79"
+                },
+                {
+                    "code": "BO-02-INEWEB-080",
+                    "name": "Quime",
+                    "source_reference": "80"
+                },
+                {
+                    "code": "BO-02-INEWEB-081",
+                    "name": "Cajuata",
+                    "source_reference": "81"
+                },
+                {
+                    "code": "BO-02-INEWEB-082",
+                    "name": "Colquiri",
+                    "source_reference": "82"
+                },
+                {
+                    "code": "BO-02-INEWEB-083",
+                    "name": "Ichoca",
+                    "source_reference": "83"
+                },
+                {
+                    "code": "BO-02-INEWEB-084",
+                    "name": "Villa Libertad Licoma",
+                    "source_reference": "84"
+                },
+                {
+                    "code": "BO-02-INEWEB-085",
+                    "name": "Chulumani",
+                    "source_reference": "85"
+                },
+                {
+                    "code": "BO-02-INEWEB-086",
+                    "name": "Irupana",
+                    "source_reference": "86"
+                },
+                {
+                    "code": "BO-02-INEWEB-087",
+                    "name": "Yanacachi",
+                    "source_reference": "87"
+                },
+                {
+                    "code": "BO-02-INEWEB-088",
+                    "name": "Palos Blancos",
+                    "source_reference": "88"
+                },
+                {
+                    "code": "BO-02-INEWEB-089",
+                    "name": "La Asunta",
+                    "source_reference": "89"
+                },
+                {
+                    "code": "BO-02-INEWEB-090",
+                    "name": "Pucarani",
+                    "source_reference": "90"
+                },
+                {
+                    "code": "BO-02-INEWEB-091",
+                    "name": "Laja",
+                    "source_reference": "91"
+                },
+                {
+                    "code": "BO-02-INEWEB-092",
+                    "name": "Batallas",
+                    "source_reference": "92"
+                },
+                {
+                    "code": "BO-02-INEWEB-093",
+                    "name": "Puerto Pérez",
+                    "source_reference": "93"
+                },
+                {
+                    "code": "BO-02-INEWEB-094",
+                    "name": "Sicasica",
+                    "source_reference": "94"
+                },
+                {
+                    "code": "BO-02-INEWEB-095",
+                    "name": "Umala",
+                    "source_reference": "95"
+                },
+                {
+                    "code": "BO-02-INEWEB-096",
+                    "name": "Ayo Ayo",
+                    "source_reference": "96"
+                },
+                {
+                    "code": "BO-02-INEWEB-097",
+                    "name": "Calamarca",
+                    "source_reference": "97"
+                },
+                {
+                    "code": "BO-02-INEWEB-098",
+                    "name": "Patacamaya",
+                    "source_reference": "98"
+                },
+                {
+                    "code": "BO-02-INEWEB-099",
+                    "name": "Colquencha",
+                    "source_reference": "99"
+                },
+                {
+                    "code": "BO-02-INEWEB-100",
+                    "name": "Collana",
+                    "source_reference": "100"
+                },
+                {
+                    "code": "BO-02-INEWEB-101",
+                    "name": "Coroico",
+                    "source_reference": "101"
+                },
+                {
+                    "code": "BO-02-INEWEB-102",
+                    "name": "Coripata",
+                    "source_reference": "102"
+                },
+                {
+                    "code": "BO-02-INEWEB-103",
+                    "name": "Ixiamas",
+                    "source_reference": "103"
+                },
+                {
+                    "code": "BO-02-INEWEB-104",
+                    "name": "San Buenaventura",
+                    "source_reference": "104"
+                },
+                {
+                    "code": "BO-02-INEWEB-105",
+                    "name": "Charazani",
+                    "source_reference": "105"
+                },
+                {
+                    "code": "BO-02-INEWEB-106",
+                    "name": "Curva",
+                    "source_reference": "106"
+                },
+                {
+                    "code": "BO-02-INEWEB-107",
+                    "name": "Copacabana",
+                    "source_reference": "107"
+                },
+                {
+                    "code": "BO-02-INEWEB-108",
+                    "name": "San Pedro de Tiquina",
+                    "source_reference": "108"
+                },
+                {
+                    "code": "BO-02-INEWEB-109",
+                    "name": "Tito Yupanqui",
+                    "source_reference": "109"
+                },
+                {
+                    "code": "BO-02-INEWEB-110",
+                    "name": "San Pedro de Curahuara",
+                    "source_reference": "110"
+                },
+                {
+                    "code": "BO-02-INEWEB-111",
+                    "name": "Papel Pampa",
+                    "source_reference": "111"
+                },
+                {
+                    "code": "BO-02-INEWEB-112",
+                    "name": "Chacarilla",
+                    "source_reference": "112"
+                },
+                {
+                    "code": "BO-02-INEWEB-113",
+                    "name": "Santiago de Machaca",
+                    "source_reference": "113"
+                },
+                {
+                    "code": "BO-02-INEWEB-114",
+                    "name": "Catacora",
+                    "source_reference": "114"
+                },
+                {
+                    "code": "BO-02-INEWEB-115",
+                    "name": "Caranavi",
+                    "source_reference": "115"
+                },
+                {
+                    "code": "BO-02-INEWEB-116",
+                    "name": "Alto Beni",
+                    "source_reference": "116"
+                }
+            ]
+        },
+        {
+            "code": "BO-03",
+            "name": "Cochabamba",
+            "localities": [
+                {
+                    "code": "BO-03-INEWEB-117",
+                    "name": "Cochabamba",
+                    "source_reference": "117"
+                },
+                {
+                    "code": "BO-03-INEWEB-118",
+                    "name": "Aiquile",
+                    "source_reference": "118"
+                },
+                {
+                    "code": "BO-03-INEWEB-119",
+                    "name": "Pasorapa",
+                    "source_reference": "119"
+                },
+                {
+                    "code": "BO-03-INEWEB-120",
+                    "name": "Omereque",
+                    "source_reference": "120"
+                },
+                {
+                    "code": "BO-03-INEWEB-121",
+                    "name": "Ayopaya",
+                    "source_reference": "121"
+                },
+                {
+                    "code": "BO-03-INEWEB-122",
+                    "name": "Morochata",
+                    "source_reference": "122"
+                },
+                {
+                    "code": "BO-03-INEWEB-123",
+                    "name": "Cocapata",
+                    "source_reference": "123"
+                },
+                {
+                    "code": "BO-03-INEWEB-124",
+                    "name": "Tarata",
+                    "source_reference": "124"
+                },
+                {
+                    "code": "BO-03-INEWEB-125",
+                    "name": "Anzaldo",
+                    "source_reference": "125"
+                },
+                {
+                    "code": "BO-03-INEWEB-126",
+                    "name": "Arbieto",
+                    "source_reference": "126"
+                },
+                {
+                    "code": "BO-03-INEWEB-127",
+                    "name": "Sacabamba",
+                    "source_reference": "127"
+                },
+                {
+                    "code": "BO-03-INEWEB-128",
+                    "name": "Arani",
+                    "source_reference": "128"
+                },
+                {
+                    "code": "BO-03-INEWEB-129",
+                    "name": "Vacas",
+                    "source_reference": "129"
+                },
+                {
+                    "code": "BO-03-INEWEB-130",
+                    "name": "Arque",
+                    "source_reference": "130"
+                },
+                {
+                    "code": "BO-03-INEWEB-131",
+                    "name": "Tacopaya",
+                    "source_reference": "131"
+                },
+                {
+                    "code": "BO-03-INEWEB-132",
+                    "name": "Capinota",
+                    "source_reference": "132"
+                },
+                {
+                    "code": "BO-03-INEWEB-133",
+                    "name": "Santivañez",
+                    "source_reference": "133"
+                },
+                {
+                    "code": "BO-03-INEWEB-134",
+                    "name": "Sicaya",
+                    "source_reference": "134"
+                },
+                {
+                    "code": "BO-03-INEWEB-135",
+                    "name": "Cliza",
+                    "source_reference": "135"
+                },
+                {
+                    "code": "BO-03-INEWEB-136",
+                    "name": "Toco",
+                    "source_reference": "136"
+                },
+                {
+                    "code": "BO-03-INEWEB-137",
+                    "name": "Tolata",
+                    "source_reference": "137"
+                },
+                {
+                    "code": "BO-03-INEWEB-138",
+                    "name": "Quillacollo",
+                    "source_reference": "138"
+                },
+                {
+                    "code": "BO-03-INEWEB-139",
+                    "name": "Sipesipe",
+                    "source_reference": "139"
+                },
+                {
+                    "code": "BO-03-INEWEB-140",
+                    "name": "Tiquipaya",
+                    "source_reference": "140"
+                },
+                {
+                    "code": "BO-03-INEWEB-141",
+                    "name": "Vinto",
+                    "source_reference": "141"
+                },
+                {
+                    "code": "BO-03-INEWEB-142",
+                    "name": "Colcapirhua",
+                    "source_reference": "142"
+                },
+                {
+                    "code": "BO-03-INEWEB-143",
+                    "name": "Sacaba",
+                    "source_reference": "143"
+                },
+                {
+                    "code": "BO-03-INEWEB-144",
+                    "name": "Colomi",
+                    "source_reference": "144"
+                },
+                {
+                    "code": "BO-03-INEWEB-145",
+                    "name": "Villa Tunari",
+                    "source_reference": "145"
+                },
+                {
+                    "code": "BO-03-INEWEB-146",
+                    "name": "Tapacarí",
+                    "source_reference": "146"
+                },
+                {
+                    "code": "BO-03-INEWEB-147",
+                    "name": "Totora",
+                    "source_reference": "147"
+                },
+                {
+                    "code": "BO-03-INEWEB-148",
+                    "name": "Pojo",
+                    "source_reference": "148"
+                },
+                {
+                    "code": "BO-03-INEWEB-149",
+                    "name": "Pocona",
+                    "source_reference": "149"
+                },
+                {
+                    "code": "BO-03-INEWEB-150",
+                    "name": "Chimoré",
+                    "source_reference": "150"
+                },
+                {
+                    "code": "BO-03-INEWEB-151",
+                    "name": "Puerto Villarroel",
+                    "source_reference": "151"
+                },
+                {
+                    "code": "BO-03-INEWEB-152",
+                    "name": "Entre Ríos",
+                    "source_reference": "152"
+                },
+                {
+                    "code": "BO-03-INEWEB-153",
+                    "name": "Mizque",
+                    "source_reference": "153"
+                },
+                {
+                    "code": "BO-03-INEWEB-154",
+                    "name": "Vila Vila",
+                    "source_reference": "154"
+                },
+                {
+                    "code": "BO-03-INEWEB-155",
+                    "name": "Alalay",
+                    "source_reference": "155"
+                },
+                {
+                    "code": "BO-03-INEWEB-156",
+                    "name": "Tioc-Raqaypampa",
+                    "source_reference": "156"
+                },
+                {
+                    "code": "BO-03-INEWEB-157",
+                    "name": "Punata",
+                    "source_reference": "157"
+                },
+                {
+                    "code": "BO-03-INEWEB-158",
+                    "name": "Villa Rivero",
+                    "source_reference": "158"
+                },
+                {
+                    "code": "BO-03-INEWEB-159",
+                    "name": "San Benito",
+                    "source_reference": "159"
+                },
+                {
+                    "code": "BO-03-INEWEB-160",
+                    "name": "Tacachi",
+                    "source_reference": "160"
+                },
+                {
+                    "code": "BO-03-INEWEB-161",
+                    "name": "Villa Gualberto Villarroel",
+                    "source_reference": "161"
+                },
+                {
+                    "code": "BO-03-INEWEB-162",
+                    "name": "Bolivar",
+                    "source_reference": "162"
+                },
+                {
+                    "code": "BO-03-INEWEB-163",
+                    "name": "Tiraque",
+                    "source_reference": "163"
+                },
+                {
+                    "code": "BO-03-INEWEB-164",
+                    "name": "Shinahota",
+                    "source_reference": "164"
+                }
+            ]
+        },
+        {
+            "code": "BO-04",
+            "name": "Oruro",
+            "localities": [
+                {
+                    "code": "BO-04-INEWEB-165",
+                    "name": "Oruro",
+                    "source_reference": "165"
+                },
+                {
+                    "code": "BO-04-INEWEB-166",
+                    "name": "Caracollo",
+                    "source_reference": "166"
+                },
+                {
+                    "code": "BO-04-INEWEB-167",
+                    "name": "El Choro",
+                    "source_reference": "167"
+                },
+                {
+                    "code": "BO-04-INEWEB-168",
+                    "name": "Paria",
+                    "source_reference": "168"
+                },
+                {
+                    "code": "BO-04-INEWEB-169",
+                    "name": "Challapata",
+                    "source_reference": "169"
+                },
+                {
+                    "code": "BO-04-INEWEB-170",
+                    "name": "Santuario de Quillacas",
+                    "source_reference": "170"
+                },
+                {
+                    "code": "BO-04-INEWEB-171",
+                    "name": "Corque",
+                    "source_reference": "171"
+                },
+                {
+                    "code": "BO-04-INEWEB-172",
+                    "name": "Choquecota",
+                    "source_reference": "172"
+                },
+                {
+                    "code": "BO-04-INEWEB-173",
+                    "name": "Curahuara de Carangas",
+                    "source_reference": "173"
+                },
+                {
+                    "code": "BO-04-INEWEB-174",
+                    "name": "Turco",
+                    "source_reference": "174"
+                },
+                {
+                    "code": "BO-04-INEWEB-175",
+                    "name": "Huachacalla",
+                    "source_reference": "175"
+                },
+                {
+                    "code": "BO-04-INEWEB-176",
+                    "name": "Escara",
+                    "source_reference": "176"
+                },
+                {
+                    "code": "BO-04-INEWEB-177",
+                    "name": "Cruz de Machacamarca",
+                    "source_reference": "177"
+                },
+                {
+                    "code": "BO-04-INEWEB-178",
+                    "name": "Yunguyo del Litoral",
+                    "source_reference": "178"
+                },
+                {
+                    "code": "BO-04-INEWEB-179",
+                    "name": "Esmeralda",
+                    "source_reference": "179"
+                },
+                {
+                    "code": "BO-04-INEWEB-180",
+                    "name": "Poopó",
+                    "source_reference": "180"
+                },
+                {
+                    "code": "BO-04-INEWEB-181",
+                    "name": "Pazña",
+                    "source_reference": "181"
+                },
+                {
+                    "code": "BO-04-INEWEB-182",
+                    "name": "Antequera",
+                    "source_reference": "182"
+                },
+                {
+                    "code": "BO-04-INEWEB-183",
+                    "name": "Huanuni",
+                    "source_reference": "183"
+                },
+                {
+                    "code": "BO-04-INEWEB-184",
+                    "name": "Machacamarca",
+                    "source_reference": "184"
+                },
+                {
+                    "code": "BO-04-INEWEB-185",
+                    "name": "Salinas de Garci Mendoza (Autonomía Indígena Originario Campesina de Salinas)",
+                    "source_reference": "185"
+                },
+                {
+                    "code": "BO-04-INEWEB-186",
+                    "name": "Pampa Aullagas",
+                    "source_reference": "186"
+                },
+                {
+                    "code": "BO-04-INEWEB-187",
+                    "name": "Sabaya",
+                    "source_reference": "187"
+                },
+                {
+                    "code": "BO-04-INEWEB-188",
+                    "name": "Coipasa",
+                    "source_reference": "188"
+                },
+                {
+                    "code": "BO-04-INEWEB-189",
+                    "name": "Uru Chipaya (Nación Originaria Uru Chipaya)",
+                    "source_reference": "189"
+                },
+                {
+                    "code": "BO-04-INEWEB-190",
+                    "name": "Toledo",
+                    "source_reference": "190"
+                },
+                {
+                    "code": "BO-04-INEWEB-191",
+                    "name": "Eucaliptus",
+                    "source_reference": "191"
+                },
+                {
+                    "code": "BO-04-INEWEB-192",
+                    "name": "Andamarca",
+                    "source_reference": "192"
+                },
+                {
+                    "code": "BO-04-INEWEB-193",
+                    "name": "Belén de Andamarca",
+                    "source_reference": "193"
+                },
+                {
+                    "code": "BO-04-INEWEB-194",
+                    "name": "Totora",
+                    "source_reference": "194"
+                },
+                {
+                    "code": "BO-04-INEWEB-195",
+                    "name": "Santiago de Huari",
+                    "source_reference": "195"
+                },
+                {
+                    "code": "BO-04-INEWEB-196",
+                    "name": "La Rivera",
+                    "source_reference": "196"
+                },
+                {
+                    "code": "BO-04-INEWEB-197",
+                    "name": "Todos Santos",
+                    "source_reference": "197"
+                },
+                {
+                    "code": "BO-04-INEWEB-198",
+                    "name": "Carangas",
+                    "source_reference": "198"
+                },
+                {
+                    "code": "BO-04-INEWEB-199",
+                    "name": "Santiago de Huayllamarca",
+                    "source_reference": "199"
+                }
+            ]
+        },
+        {
+            "code": "BO-05",
+            "name": "Potosí",
+            "localities": [
+                {
+                    "code": "BO-05-INEWEB-200",
+                    "name": "Potosí",
+                    "source_reference": "200"
+                },
+                {
+                    "code": "BO-05-INEWEB-201",
+                    "name": "Tinguipaya",
+                    "source_reference": "201"
+                },
+                {
+                    "code": "BO-05-INEWEB-202",
+                    "name": "Yocalla",
+                    "source_reference": "202"
+                },
+                {
+                    "code": "BO-05-INEWEB-203",
+                    "name": "Urmiri",
+                    "source_reference": "203"
+                },
+                {
+                    "code": "BO-05-INEWEB-204",
+                    "name": "Uncía",
+                    "source_reference": "204"
+                },
+                {
+                    "code": "BO-05-INEWEB-205",
+                    "name": "Chayanta",
+                    "source_reference": "205"
+                },
+                {
+                    "code": "BO-05-INEWEB-206",
+                    "name": "Llallagua",
+                    "source_reference": "206"
+                },
+                {
+                    "code": "BO-05-INEWEB-207",
+                    "name": "Chuquihuta Ayllu Jucumani",
+                    "source_reference": "207"
+                },
+                {
+                    "code": "BO-05-INEWEB-208",
+                    "name": "Betanzos",
+                    "source_reference": "208"
+                },
+                {
+                    "code": "BO-05-INEWEB-209",
+                    "name": "Chaquí",
+                    "source_reference": "209"
+                },
+                {
+                    "code": "BO-05-INEWEB-210",
+                    "name": "Tacobamba",
+                    "source_reference": "210"
+                },
+                {
+                    "code": "BO-05-INEWEB-211",
+                    "name": "Colquechaca",
+                    "source_reference": "211"
+                },
+                {
+                    "code": "BO-05-INEWEB-212",
+                    "name": "Ravelo",
+                    "source_reference": "212"
+                },
+                {
+                    "code": "BO-05-INEWEB-213",
+                    "name": "Pocoata",
+                    "source_reference": "213"
+                },
+                {
+                    "code": "BO-05-INEWEB-214",
+                    "name": "Ocurí",
+                    "source_reference": "214"
+                },
+                {
+                    "code": "BO-05-INEWEB-215",
+                    "name": "San Pedro de Macha",
+                    "source_reference": "215"
+                },
+                {
+                    "code": "BO-05-INEWEB-216",
+                    "name": "San Pedro",
+                    "source_reference": "216"
+                },
+                {
+                    "code": "BO-05-INEWEB-217",
+                    "name": "Toro Toro",
+                    "source_reference": "217"
+                },
+                {
+                    "code": "BO-05-INEWEB-218",
+                    "name": "Cotagaita",
+                    "source_reference": "218"
+                },
+                {
+                    "code": "BO-05-INEWEB-219",
+                    "name": "Vitichi",
+                    "source_reference": "219"
+                },
+                {
+                    "code": "BO-05-INEWEB-220",
+                    "name": "Sacaca",
+                    "source_reference": "220"
+                },
+                {
+                    "code": "BO-05-INEWEB-221",
+                    "name": "Caripuyo",
+                    "source_reference": "221"
+                },
+                {
+                    "code": "BO-05-INEWEB-222",
+                    "name": "Tupiza",
+                    "source_reference": "222"
+                },
+                {
+                    "code": "BO-05-INEWEB-223",
+                    "name": "Atocha",
+                    "source_reference": "223"
+                },
+                {
+                    "code": "BO-05-INEWEB-224",
+                    "name": "Colcha 'K'",
+                    "source_reference": "224"
+                },
+                {
+                    "code": "BO-05-INEWEB-225",
+                    "name": "San Pedro de Quemes",
+                    "source_reference": "225"
+                },
+                {
+                    "code": "BO-05-INEWEB-226",
+                    "name": "San Pablo",
+                    "source_reference": "226"
+                },
+                {
+                    "code": "BO-05-INEWEB-227",
+                    "name": "Mojinete",
+                    "source_reference": "227"
+                },
+                {
+                    "code": "BO-05-INEWEB-228",
+                    "name": "San Antonio de Esmoruco",
+                    "source_reference": "228"
+                },
+                {
+                    "code": "BO-05-INEWEB-229",
+                    "name": "Puna",
+                    "source_reference": "229"
+                },
+                {
+                    "code": "BO-05-INEWEB-230",
+                    "name": "Caiza 'D'",
+                    "source_reference": "230"
+                },
+                {
+                    "code": "BO-05-INEWEB-231",
+                    "name": "Ckochas",
+                    "source_reference": "231"
+                },
+                {
+                    "code": "BO-05-INEWEB-232",
+                    "name": "Uyuni",
+                    "source_reference": "232"
+                },
+                {
+                    "code": "BO-05-INEWEB-233",
+                    "name": "Tomave",
+                    "source_reference": "233"
+                },
+                {
+                    "code": "BO-05-INEWEB-234",
+                    "name": "Porco",
+                    "source_reference": "234"
+                },
+                {
+                    "code": "BO-05-INEWEB-235",
+                    "name": "Tioc-Jatun Ayllu Yura",
+                    "source_reference": "235"
+                },
+                {
+                    "code": "BO-05-INEWEB-236",
+                    "name": "Arampampa",
+                    "source_reference": "236"
+                },
+                {
+                    "code": "BO-05-INEWEB-237",
+                    "name": "Acasio",
+                    "source_reference": "237"
+                },
+                {
+                    "code": "BO-05-INEWEB-238",
+                    "name": "Llica",
+                    "source_reference": "238"
+                },
+                {
+                    "code": "BO-05-INEWEB-239",
+                    "name": "Tahua",
+                    "source_reference": "239"
+                },
+                {
+                    "code": "BO-05-INEWEB-240",
+                    "name": "Villazón",
+                    "source_reference": "240"
+                },
+                {
+                    "code": "BO-05-INEWEB-241",
+                    "name": "San Agustín",
+                    "source_reference": "241"
+                }
+            ]
+        },
+        {
+            "code": "BO-06",
+            "name": "Tarija",
+            "localities": [
+                {
+                    "code": "BO-06-INEWEB-242",
+                    "name": "Tarija",
+                    "source_reference": "242"
+                },
+                {
+                    "code": "BO-06-INEWEB-243",
+                    "name": "Padcaya",
+                    "source_reference": "243"
+                },
+                {
+                    "code": "BO-06-INEWEB-244",
+                    "name": "Bermejo",
+                    "source_reference": "244"
+                },
+                {
+                    "code": "BO-06-INEWEB-245",
+                    "name": "Yacuiba",
+                    "source_reference": "245"
+                },
+                {
+                    "code": "BO-06-INEWEB-246",
+                    "name": "Caraparí",
+                    "source_reference": "246"
+                },
+                {
+                    "code": "BO-06-INEWEB-247",
+                    "name": "Villa Montes",
+                    "source_reference": "247"
+                },
+                {
+                    "code": "BO-06-INEWEB-248",
+                    "name": "Uriondo",
+                    "source_reference": "248"
+                },
+                {
+                    "code": "BO-06-INEWEB-249",
+                    "name": "Yunchara",
+                    "source_reference": "249"
+                },
+                {
+                    "code": "BO-06-INEWEB-250",
+                    "name": "San Lorenzo",
+                    "source_reference": "250"
+                },
+                {
+                    "code": "BO-06-INEWEB-251",
+                    "name": "El Puente",
+                    "source_reference": "251"
+                },
+                {
+                    "code": "BO-06-INEWEB-252",
+                    "name": "Entre Ríos",
+                    "source_reference": "252"
+                }
+            ]
+        },
+        {
+            "code": "BO-07",
+            "name": "Santa Cruz",
+            "localities": [
+                {
+                    "code": "BO-07-INEWEB-253",
+                    "name": "Santa Cruz de La Sierra",
+                    "source_reference": "253"
+                },
+                {
+                    "code": "BO-07-INEWEB-254",
+                    "name": "Cotoca",
+                    "source_reference": "254"
+                },
+                {
+                    "code": "BO-07-INEWEB-255",
+                    "name": "Porongo",
+                    "source_reference": "255"
+                },
+                {
+                    "code": "BO-07-INEWEB-256",
+                    "name": "La Guardia",
+                    "source_reference": "256"
+                },
+                {
+                    "code": "BO-07-INEWEB-257",
+                    "name": "El Torno",
+                    "source_reference": "257"
+                },
+                {
+                    "code": "BO-07-INEWEB-258",
+                    "name": "Warnes",
+                    "source_reference": "258"
+                },
+                {
+                    "code": "BO-07-INEWEB-259",
+                    "name": "Okinawa Uno",
+                    "source_reference": "259"
+                },
+                {
+                    "code": "BO-07-INEWEB-260",
+                    "name": "San Ignacio",
+                    "source_reference": "260"
+                },
+                {
+                    "code": "BO-07-INEWEB-261",
+                    "name": "San Miguel",
+                    "source_reference": "261"
+                },
+                {
+                    "code": "BO-07-INEWEB-262",
+                    "name": "San Rafael",
+                    "source_reference": "262"
+                },
+                {
+                    "code": "BO-07-INEWEB-263",
+                    "name": "Buena Vista",
+                    "source_reference": "263"
+                },
+                {
+                    "code": "BO-07-INEWEB-264",
+                    "name": "San Carlos",
+                    "source_reference": "264"
+                },
+                {
+                    "code": "BO-07-INEWEB-265",
+                    "name": "Yapacaní",
+                    "source_reference": "265"
+                },
+                {
+                    "code": "BO-07-INEWEB-266",
+                    "name": "San Juan",
+                    "source_reference": "266"
+                },
+                {
+                    "code": "BO-07-INEWEB-267",
+                    "name": "San José",
+                    "source_reference": "267"
+                },
+                {
+                    "code": "BO-07-INEWEB-268",
+                    "name": "Pailón",
+                    "source_reference": "268"
+                },
+                {
+                    "code": "BO-07-INEWEB-269",
+                    "name": "Roboré",
+                    "source_reference": "269"
+                },
+                {
+                    "code": "BO-07-INEWEB-270",
+                    "name": "Portachuelo",
+                    "source_reference": "270"
+                },
+                {
+                    "code": "BO-07-INEWEB-271",
+                    "name": "Santa Rosa",
+                    "source_reference": "271"
+                },
+                {
+                    "code": "BO-07-INEWEB-272",
+                    "name": "Colpa Bélgica",
+                    "source_reference": "272"
+                },
+                {
+                    "code": "BO-07-INEWEB-273",
+                    "name": "Lagunillas",
+                    "source_reference": "273"
+                },
+                {
+                    "code": "BO-07-INEWEB-274",
+                    "name": "Charagua (Autonomía Guaraní Charagua Iyambae)",
+                    "source_reference": "274"
+                },
+                {
+                    "code": "BO-07-INEWEB-275",
+                    "name": "Cabezas",
+                    "source_reference": "275"
+                },
+                {
+                    "code": "BO-07-INEWEB-276",
+                    "name": "Cuevo",
+                    "source_reference": "276"
+                },
+                {
+                    "code": "BO-07-INEWEB-277",
+                    "name": "Gutiérrez (Autonomía Indígena Kereimba Iyaambae)",
+                    "source_reference": "277"
+                },
+                {
+                    "code": "BO-07-INEWEB-278",
+                    "name": "Camiri",
+                    "source_reference": "278"
+                },
+                {
+                    "code": "BO-07-INEWEB-279",
+                    "name": "Boyuibe",
+                    "source_reference": "279"
+                },
+                {
+                    "code": "BO-07-INEWEB-280",
+                    "name": "Vallegrande",
+                    "source_reference": "280"
+                },
+                {
+                    "code": "BO-07-INEWEB-281",
+                    "name": "Trigal",
+                    "source_reference": "281"
+                },
+                {
+                    "code": "BO-07-INEWEB-282",
+                    "name": "Moromoro",
+                    "source_reference": "282"
+                },
+                {
+                    "code": "BO-07-INEWEB-283",
+                    "name": "Postrervalle",
+                    "source_reference": "283"
+                },
+                {
+                    "code": "BO-07-INEWEB-284",
+                    "name": "Pucara",
+                    "source_reference": "284"
+                },
+                {
+                    "code": "BO-07-INEWEB-285",
+                    "name": "Samaipata",
+                    "source_reference": "285"
+                },
+                {
+                    "code": "BO-07-INEWEB-286",
+                    "name": "Pampagrande",
+                    "source_reference": "286"
+                },
+                {
+                    "code": "BO-07-INEWEB-287",
+                    "name": "Mairana",
+                    "source_reference": "287"
+                },
+                {
+                    "code": "BO-07-INEWEB-288",
+                    "name": "Quirusillas",
+                    "source_reference": "288"
+                },
+                {
+                    "code": "BO-07-INEWEB-289",
+                    "name": "Montero",
+                    "source_reference": "289"
+                },
+                {
+                    "code": "BO-07-INEWEB-290",
+                    "name": "General Saavedra",
+                    "source_reference": "290"
+                },
+                {
+                    "code": "BO-07-INEWEB-291",
+                    "name": "Mineros",
+                    "source_reference": "291"
+                },
+                {
+                    "code": "BO-07-INEWEB-292",
+                    "name": "Fernández Alonso",
+                    "source_reference": "292"
+                },
+                {
+                    "code": "BO-07-INEWEB-293",
+                    "name": "San Pedro",
+                    "source_reference": "293"
+                },
+                {
+                    "code": "BO-07-INEWEB-294",
+                    "name": "Concepción",
+                    "source_reference": "294"
+                },
+                {
+                    "code": "BO-07-INEWEB-295",
+                    "name": "San Javier",
+                    "source_reference": "295"
+                },
+                {
+                    "code": "BO-07-INEWEB-296",
+                    "name": "San Julián",
+                    "source_reference": "296"
+                },
+                {
+                    "code": "BO-07-INEWEB-297",
+                    "name": "San Antonio de Lomerio",
+                    "source_reference": "297"
+                },
+                {
+                    "code": "BO-07-INEWEB-298",
+                    "name": "San Ramón",
+                    "source_reference": "298"
+                },
+                {
+                    "code": "BO-07-INEWEB-299",
+                    "name": "Cuatro Cañadas",
+                    "source_reference": "299"
+                },
+                {
+                    "code": "BO-07-INEWEB-300",
+                    "name": "San Matías",
+                    "source_reference": "300"
+                },
+                {
+                    "code": "BO-07-INEWEB-301",
+                    "name": "Comarapa",
+                    "source_reference": "301"
+                },
+                {
+                    "code": "BO-07-INEWEB-302",
+                    "name": "Saipina",
+                    "source_reference": "302"
+                },
+                {
+                    "code": "BO-07-INEWEB-303",
+                    "name": "Puerto Suárez",
+                    "source_reference": "303"
+                },
+                {
+                    "code": "BO-07-INEWEB-304",
+                    "name": "Puerto Quijarro",
+                    "source_reference": "304"
+                },
+                {
+                    "code": "BO-07-INEWEB-305",
+                    "name": "El Carmen Rivero Tórrez",
+                    "source_reference": "305"
+                },
+                {
+                    "code": "BO-07-INEWEB-306",
+                    "name": "Ascención de Guarayos",
+                    "source_reference": "306"
+                },
+                {
+                    "code": "BO-07-INEWEB-307",
+                    "name": "Urubichá",
+                    "source_reference": "307"
+                },
+                {
+                    "code": "BO-07-INEWEB-308",
+                    "name": "El Puente",
+                    "source_reference": "308"
+                }
+            ]
+        },
+        {
+            "code": "BO-08",
+            "name": "Beni",
+            "localities": [
+                {
+                    "code": "BO-08-INEWEB-309",
+                    "name": "Trinidad",
+                    "source_reference": "309"
+                },
+                {
+                    "code": "BO-08-INEWEB-310",
+                    "name": "San Javier",
+                    "source_reference": "310"
+                },
+                {
+                    "code": "BO-08-INEWEB-311",
+                    "name": "Riberalta",
+                    "source_reference": "311"
+                },
+                {
+                    "code": "BO-08-INEWEB-312",
+                    "name": "Guayaramerín",
+                    "source_reference": "312"
+                },
+                {
+                    "code": "BO-08-INEWEB-313",
+                    "name": "Reyes",
+                    "source_reference": "313"
+                },
+                {
+                    "code": "BO-08-INEWEB-314",
+                    "name": "San Borja",
+                    "source_reference": "314"
+                },
+                {
+                    "code": "BO-08-INEWEB-315",
+                    "name": "Santa Rosa",
+                    "source_reference": "315"
+                },
+                {
+                    "code": "BO-08-INEWEB-316",
+                    "name": "Puerto Menor de Rurrenabaque",
+                    "source_reference": "316"
+                },
+                {
+                    "code": "BO-08-INEWEB-317",
+                    "name": "Santa Ana",
+                    "source_reference": "317"
+                },
+                {
+                    "code": "BO-08-INEWEB-318",
+                    "name": "Exaltación",
+                    "source_reference": "318"
+                },
+                {
+                    "code": "BO-08-INEWEB-319",
+                    "name": "San Ignacio",
+                    "source_reference": "319"
+                },
+                {
+                    "code": "BO-08-INEWEB-320",
+                    "name": "Loreto",
+                    "source_reference": "320"
+                },
+                {
+                    "code": "BO-08-INEWEB-321",
+                    "name": "San Andrés",
+                    "source_reference": "321"
+                },
+                {
+                    "code": "BO-08-INEWEB-322",
+                    "name": "San Joaquín",
+                    "source_reference": "322"
+                },
+                {
+                    "code": "BO-08-INEWEB-323",
+                    "name": "San Ramón",
+                    "source_reference": "323"
+                },
+                {
+                    "code": "BO-08-INEWEB-324",
+                    "name": "Puerto Síles",
+                    "source_reference": "324"
+                },
+                {
+                    "code": "BO-08-INEWEB-325",
+                    "name": "Magdalena",
+                    "source_reference": "325"
+                },
+                {
+                    "code": "BO-08-INEWEB-326",
+                    "name": "Baures",
+                    "source_reference": "326"
+                },
+                {
+                    "code": "BO-08-INEWEB-327",
+                    "name": "Huacaraje",
+                    "source_reference": "327"
+                },
+                {
+                    "code": "BO-08-INEWEB-328",
+                    "name": "Tioc-Territorio Indígena Multiétnico",
+                    "source_reference": "328"
+                }
+            ]
+        },
+        {
+            "code": "BO-09",
+            "name": "Pando",
+            "localities": [
+                {
+                    "code": "BO-09-INEWEB-329",
+                    "name": "Cobija",
+                    "source_reference": "329"
+                },
+                {
+                    "code": "BO-09-INEWEB-330",
+                    "name": "Porvenir",
+                    "source_reference": "330"
+                },
+                {
+                    "code": "BO-09-INEWEB-331",
+                    "name": "Bolpebra",
+                    "source_reference": "331"
+                },
+                {
+                    "code": "BO-09-INEWEB-332",
+                    "name": "Bella Flor",
+                    "source_reference": "332"
+                },
+                {
+                    "code": "BO-09-INEWEB-333",
+                    "name": "Puerto Rico",
+                    "source_reference": "333"
+                },
+                {
+                    "code": "BO-09-INEWEB-334",
+                    "name": "San Pedro",
+                    "source_reference": "334"
+                },
+                {
+                    "code": "BO-09-INEWEB-335",
+                    "name": "Filadelfia",
+                    "source_reference": "335"
+                },
+                {
+                    "code": "BO-09-INEWEB-336",
+                    "name": "Puerto Gonzalo Moreno",
+                    "source_reference": "336"
+                },
+                {
+                    "code": "BO-09-INEWEB-337",
+                    "name": "San Lorenzo",
+                    "source_reference": "337"
+                },
+                {
+                    "code": "BO-09-INEWEB-338",
+                    "name": "Sena",
+                    "source_reference": "338"
+                },
+                {
+                    "code": "BO-09-INEWEB-339",
+                    "name": "Santa Rosa",
+                    "source_reference": "339"
+                },
+                {
+                    "code": "BO-09-INEWEB-340",
+                    "name": "Ingavi",
+                    "source_reference": "340"
+                },
+                {
+                    "code": "BO-09-INEWEB-341",
+                    "name": "Nueva Esperanza",
+                    "source_reference": "341"
+                },
+                {
+                    "code": "BO-09-INEWEB-342",
+                    "name": "Villa Nueva",
+                    "source_reference": "342"
+                },
+                {
+                    "code": "BO-09-INEWEB-343",
+                    "name": "Santos Mercado",
+                    "source_reference": "343"
+                }
+            ]
+        }
+    ]
+}

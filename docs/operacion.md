@@ -24,7 +24,13 @@ Las tablas de trabajos, fallos, caché y sesiones se crean con las migraciones. 
 
 El timeout cero es una adaptación del trabajador de desarrollo a Windows. En un servidor Linux debe fijarse un límite apropiado, menor que `retry_after`, y supervisar el proceso. No reutilizar el comando local como configuración de producción sin ajustarlo.
 
-El disco `local` utiliza `storage/app/private`. No ejecutar `storage:link` como solución para publicar datos privados. El almacenamiento de fotografías comerciales y los derivados autorizados se implementarán al desarrollar anuncios.
+El disco `local` utiliza `storage/app/private`. `listing_media` guarda originales y derivados comerciales en `storage/app/private/listings`, sin enlaces temporales automáticos. La variable opcional `LISTING_MEDIA_ROOT` permite otra ruta privada por entorno. No ejecutar `storage:link` para publicar esos archivos ni apuntar la variable a `public/`.
+
+PHP necesita GD con soporte WebP y Fileinfo, declarados en Composer. Configurar `upload_max_filesize` de al menos 5 MiB y `post_max_size` suficiente para ocho archivos más el formulario (48 MiB en herramientas portables). Ajustar también el límite del proxy: un rechazo anterior a PHP no recupera los archivos. El entorno portable usa `memory_limit=512M` para procesar las fotos secuencialmente. Validar los límites en staging.
+
+Las fotos se procesan durante el formulario; no hay worker adicional ni limpieza automática de originales o historial. Definir conservación y borrado antes del piloto. Al eliminar un borrador nunca enviado se confirma primero la base y luego se limpian archivos sin referencias. Un fallo de disco requiere revisar objetos huérfanos, sin borrar carpetas por antigüedad ignorando sus vínculos.
+
+Para actualizar desde fase 3, conservar `.env` y `APP_KEY`, ejecutar `artisan migrate --seed` y compilar. La migración añade catálogos, revisiones, fotos y decisiones sin borrar cuentas. Los seeders no crean anuncios ni asignan roles. Ver el [recorrido de fase 4](fase-4/README.md).
 
 ## PostgreSQL local opcional
 
@@ -72,3 +78,9 @@ Mantener `APP_DEBUG=false`, sesiones cifradas y cookies seguras. Configurar supe
 La ruta `/up` comprueba que la aplicación puede arrancar; no acredita por sí sola el funcionamiento del correo, colas o la base. Revisar errores, trabajos fallidos y entrega de correo de manera independiente.
 
 Antes de staging, definir copias de base y almacenamiento y comprobar una restauración en un entorno aislado. Esta entrega no afirma que se haya realizado esa restauración ni un despliegue remoto. Las migraciones pueden destruir datos al revertirse: priorizar corrección hacia delante y respaldo verificado frente a ejecutar reversiones sin revisar.
+
+## Respaldo del catálogo y moderación
+
+Respaldar base y `LISTING_MEDIA_ROOT` de manera coordinada para conservar referencias e historial. Incluir originales y derivados privados, configuración cifrada y la gestión segura de la clave del entorno. Probar restauración en otra ubicación antes de prometer recuperación; aún no se ha realizado esa comprobación remota.
+
+La cola de revisión requiere una cuenta distinta del vendedor, rol explícito, correo verificado y desafío 2FA. La lista humana comprueba datos completos, clasificación, precio, fotos fieles/autorizadas, privacidad, duplicados y producto permitido. No marcar controles sin inspección ni tratar la aprobación como certificación. Registrar motivo y orientación al vendedor sin datos privados innecesarios.

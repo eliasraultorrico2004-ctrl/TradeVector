@@ -17,10 +17,11 @@ return [
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
+            'busy_timeout' => 5000,
             'journal_mode' => null,
             'synchronous' => null,
-            'transaction_mode' => 'DEFERRED',
+            // En SQLite se adquiere el bloqueo de escritura antes de leer cupos; PostgreSQL bloquea la cuenta.
+            'transaction_mode' => 'IMMEDIATE',
         ],
 
         'mysql' => [

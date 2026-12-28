@@ -1,6 +1,6 @@
 # Fase 1: catálogo de categorías y subcategorías
 
-Estado: definición confirmada por el propietario, versión 1. La aceptación expresa incluye las 24 subcategorías y sus criterios de clasificación, registrados en DC-10. Las tres categorías principales y la cobertura de toda Bolivia también están confirmadas. El catálogo todavía no está implementado.
+Estado: definición confirmada por el propietario, versión 1, registrada en DC-10. Las tres categorías y 24 subcategorías están cargadas en Laravel desde la fase 4; sus códigos y criterios se conservan. La cobertura nacional usa municipios/TIOC de la referencia INE, con [procedencia documentada](../../database/data/README.md).
 
 ## Organización del catálogo
 

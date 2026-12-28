@@ -1,10 +1,10 @@
 # Fase 1: reglas de publicación
 
-Estado: reglas confirmadas por el propietario, versión 1, registradas en DC-11. La aceptación expresa comprende RP-01 a RP-14 y sus parámetros iniciales. La base de cuentas existe; el flujo de publicación todavía no está implementado. Ver [reglas actualmente implementadas](../reglas-de-negocio.md). Los límites numéricos pueden revisarse mediante decisión posterior; no son plazos ni requisitos legales.
+Estado: reglas confirmadas por el propietario, versión 1, registradas en DC-11. La fase 4 implementa publicación, fotos, revisión previa y búsqueda; [reglas implementadas y límites](../reglas-de-negocio.md) distingue controles automáticos, revisión humana y pendientes operativos. Los parámetros no son plazos ni requisitos legales y cualquier cambio requiere decisión documentada.
 
 ## RP-01. Quién puede publicar
 
-Una cuenta activa, con correo verificado y perfil de particular o empresa completo, podrá crear anuncios cuando exista el flujo de publicación. La fase 3 recoge nombre público, tipo declarado y presentación; cualquier identificación adicional se definirá antes de incorporarla. No se atribuyen verificaciones de identidad por haber confirmado un correo.
+Una cuenta activa, con correo verificado y perfil de particular o empresa completo, puede crear anuncios. Se recoge nombre público, tipo declarado y presentación; cualquier identificación adicional se definirá antes de incorporarla. No se atribuyen verificaciones de identidad por haber confirmado un correo.
 
 Publicar, responder y contactar será gratuito durante el piloto. La plataforma no cobra ni gestiona el precio de los productos.
 
@@ -40,7 +40,7 @@ Formatos admitidos: JPEG, PNG y WebP. Máximo por archivo: 5 MiB y 20 megapíxel
 
 Se exigirán imágenes propias o utilizadas con autorización que representen fielmente el producto. En artículos usados o reacondicionados, las fotos deben mostrar el artículo ofrecido y sus defectos visibles; una imagen de catálogo no puede sustituirlas. No se permiten imágenes de documentos personales, datos de contacto, códigos QR ni contenido ajeno a la oferta.
 
-Antes de mostrar imágenes se comprobarán tipo y dimensiones, se generarán versiones seguras y se retirarán metadatos de ubicación. Los originales no se expondrán como archivos públicos. Estas son condiciones para la implementación futura, no controles ya existentes.
+La fase 4 comprueba tipo, dimensiones y animación estructural, genera versiones seguras y elimina metadatos al recodificar. Los originales permanecen privados y cada entrega del derivado comprueba acceso. La fidelidad y autorización de uso, QR, documentos y datos privados requieren además revisión humana.
 
 ## RP-06. Información pública y contacto
 

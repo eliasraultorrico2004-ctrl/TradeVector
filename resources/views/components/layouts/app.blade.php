@@ -14,8 +14,10 @@
     <header class="site-header">
         <a class="brand" href="{{ route('home') }}"><span aria-hidden="true">↗</span>Trade<strong>Vector</strong><small>Bolivia</small></a>
         <nav aria-label="Navegación principal">
+            <a href="{{ route('catalog.index') }}">Explorar</a>
             @auth
                 <a href="{{ route('dashboard') }}">Mi cuenta</a>
+                <a href="{{ route('listings.index') }}">Mis anuncios</a>
                 <a href="{{ route('security') }}">Seguridad</a>
                 @can('staff.access')<a href="{{ route('staff.dashboard') }}">Área interna</a>@endcan
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-button" type="submit">Cerrar sesión</button></form>
@@ -28,7 +30,7 @@
     <main id="contenido" class="site-main">
         @if (session('notice'))<div class="notice" role="status">{{ session('notice') }}</div>@endif
         @if (session('status'))<div class="notice" role="status">{{ __(session('status')) }}</div>@endif
-        @if ($errors->any())
+        @if (isset($errors) && $errors->any())
             <section class="error-summary" role="alert" aria-label="Errores del formulario">
                 <strong>Revisa los siguientes datos:</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
             </section>

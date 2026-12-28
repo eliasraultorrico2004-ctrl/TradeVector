@@ -11,7 +11,8 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - Fase 1: base confirmada y pendientes operativos identificados; avance al diseño autorizado en DC-14.
 - Fase 2: entregables de diseño y prototipo preparados y verificados; revisión visual del propietario pendiente.
 - Fase 3: base Laravel y cuentas implementadas y verificadas localmente; integración PostgreSQL, CI remoto, SMTP y despliegue pendientes.
-- Fases 4–8: pendientes.
+- Fase 4: publicación, revisión previa, fotografías y búsqueda implementadas y verificadas localmente; límites remotos documentados.
+- Fases 5–8: pendientes.
 - [Alcance, actores y recorridos](docs/fase-1/alcance.md).
 - [Reglas comerciales y pendientes operativos](docs/fase-1/reglas-comerciales.md).
 - [Catálogo de categorías y subcategorías confirmado](docs/fase-1/catalogo-categorias.md).
@@ -21,6 +22,7 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - [Confirmaciones, pendientes y cierre](docs/fase-1/decisiones.md).
 - [Diseño y validación de la fase 2](docs/fase-2/README.md).
 - [Implementación y límites de la fase 3](docs/fase-3/README.md).
+- [Implementación y límites de la fase 4](docs/fase-4/README.md).
 - [Prototipo navegable](prototipo/index.html).
 
 ## Fase 1. Definición del negocio y alcance
@@ -58,6 +60,8 @@ Cierre: cada perfil accede únicamente a sus recursos autorizados. La documentac
 Implementar perfiles de vendedor, categorías y subcategorías, ubicación, anuncios, imágenes, precio en BOB, condición, disponibilidad declarada, búsqueda, filtros y moderación. Ofrecer gestión de anuncios publicados, pausados y marcados como vendidos según las reglas de publicación.
 
 Entregable: catálogo funcional con anuncios de particulares y empresas.
+
+Implementado localmente: catálogo confirmado, ubicación nacional municipal/TIOC, revisiones inmutables, imágenes privadas, precios exactos en BOB, cuotas transaccionales, revisión motivada con 2FA, búsqueda y filtros y estados de RP-10. La suite incluye 80 pruebas del backend y 14 del prototipo. Ver [resultado de fase 4](docs/fase-4/README.md). Mensajería, gestión integral de cuentas y lanzamiento continúan en sus fases correspondientes.
 
 Cierre: un usuario publica un anuncio, otro lo encuentra y ningún vendedor puede modificar anuncios ajenos.
 

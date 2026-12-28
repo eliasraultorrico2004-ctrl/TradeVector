@@ -1,7 +1,7 @@
 <x-layouts.app title="Encuentra cerca, conecta mejor">
     <section class="hero">
         <div><p class="eyebrow">Conectamos en toda Bolivia</p><h1>Lo que buscas,<br>puede estar <em>más cerca.</em></h1><p>Tecnología, ropa y hogar. Prepara tu cuenta y tu perfil para conectar con otras personas.</p>
-            <div class="actions">@auth<a class="button primary" href="{{ route('dashboard') }}">Ir a mi cuenta ↗</a>@else<a class="button primary" href="{{ route('register') }}">Comenzar gratis ↗</a><a class="button" href="{{ route('login') }}">Ya tengo cuenta</a>@endauth</div>
+            <div class="actions"><a class="button primary" href="{{ route('catalog.index') }}">Explorar anuncios ↗</a>@auth<a class="button" href="{{ route('listings.index') }}">Gestionar mis anuncios</a>@else<a class="button" href="{{ route('register') }}">Comenzar gratis</a>@endauth</div>
         </div>
         <div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="phone"><i></i></span><span class="floating-label">Una nueva historia empieza aquí.</span></div>
     </section>

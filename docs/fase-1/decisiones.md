@@ -21,8 +21,11 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DC-13 | Dedicar 2 horas al día de lunes a miércoles a operar el piloto | Confirmar 6 horas semanales; no hay cobertura humana programada de jueves a domingo. Las franjas exactas siguen pendientes. Esta disponibilidad no define la dedicación al desarrollo. |
 | DC-14 | Autorizar continuar con la fase 2 | Desarrollar experiencia, prototipo, modelo de datos y permisos con los supuestos documentados en fase 2. Mantener identificados los pendientes de fase 1 sin atribuirles una aprobación inexistente. |
 | DC-15 | Autorizar continuar con la fase 3 | Implementar la base Laravel y cuentas. Documentar las decisiones técnicas y los límites de integración sin dar por aprobadas políticas comerciales, proveedores ni condiciones de apertura pendientes. |
+| DC-16 | Autorizar continuar con la fase 4 | Implementar catálogo, publicación, fotografías, revisión previa y búsqueda con las reglas confirmadas, sin adelantar mensajería ni declarar abierto el piloto. |
 
 ## Decisiones pendientes
+
+Avance actual: el propietario autorizó expresamente la fase 4 (DC-16). Publicación, búsqueda y revisión previa se implementan conforme a las reglas confirmadas; soporte, conservación, proveedores y apertura permanecen pendientes. La autorización no implica una fecha de lanzamiento.
 
 | ID | Tema | Información o propuesta a resolver | Momento necesario |
 | --- | --- | --- | --- |

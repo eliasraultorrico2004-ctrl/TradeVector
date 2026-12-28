@@ -7,6 +7,13 @@ use App\Enums\StaffRole;
 return [
     'currency' => 'BOB',
     'country' => 'BO',
+    'listings' => [
+        'title_min' => 10, 'title_max' => 100, 'description_min' => 50, 'description_max' => 5000,
+        'max_active' => 20, 'max_reviews_24h' => 10, 'min_images' => 1, 'max_images' => 8,
+        'image_bytes' => 5 * 1024 * 1024, 'image_pixels' => 20_000_000, 'derived_max_side' => 1600,
+        'max_price_minor' => 9_007_199_254_740_991,
+        'review_checks' => ['completeness' => 'Datos completos y clasificación correcta', 'price' => 'Precio coherente y oferta concreta', 'images' => 'Fotos fieles, propias o autorizadas y sin contenido prohibido', 'privacy' => 'Sin datos privados ni desvíos de contacto', 'duplicates' => 'Sin duplicados para eludir cupos', 'allowed' => 'Producto y contenido admitidos por RP-02 y RP-07'],
+    ],
     'pilot' => ['weekly_minutes' => 360, 'attention_days' => ['lunes', 'martes', 'miércoles']],
     'role_permissions' => [
         StaffRole::Moderator->value => [Permission::ReviewListings->value, Permission::ReviewReports->value],

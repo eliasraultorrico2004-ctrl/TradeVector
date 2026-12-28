@@ -1,6 +1,6 @@
 # Fase 2: matriz de permisos
 
-Estado: diseño para policies, gates y consultas autorizadas del futuro backend Laravel. El prototipo solo ilustra estas restricciones; no es una barrera de seguridad.
+Estado: matriz funcional del producto. Las fases 3 y 4 implementan propiedad de perfiles y anuncios, consulta pública, revisión con permiso y 2FA y protección de fotos. Mensajería, reportes y gestión integral de cuentas conservan su diseño para fases posteriores. El prototipo solo ilustra restricciones y no es una barrera de seguridad.
 
 ## Matriz funcional
 

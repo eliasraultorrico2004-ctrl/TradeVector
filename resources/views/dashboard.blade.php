@@ -12,4 +12,5 @@
             </form>
         @endif
     </section><section class="panel"><h2>Seguridad de tu cuenta</h2><p>Configura una aplicación autenticadora y códigos de recuperación para proteger tus próximos accesos.</p><a class="button" href="{{ route('security') }}">Configurar segundo factor</a><p class="muted">El nombre comercial y el tipo de vendedor son declarados; no se presentan como una certificación.</p></section></div>
+    @if (auth()->user()->sellerProfile)<section class="panel separated"><h2>Tus productos, tu espacio</h2><p>Prepara borradores, envía a revisión y mantén al día tus ofertas publicadas.</p><div class="actions"><a class="button primary" href="{{ route('listings.create') }}">Crear anuncio</a><a class="button" href="{{ route('listings.index') }}">Mis anuncios</a></div></section>@endif
 </x-layouts.app>

@@ -1,5 +1,7 @@
 # Fase 3: base Laravel y cuentas
 
+Registro histórico de la entrega de fase 3. La evolución actual de catálogo y anuncios se documenta en [fase 4](../fase-4/README.md); sus referencias a funcionalidades futuras describen el estado de esta entrega original.
+
 Estado: base implementada y verificada localmente. No se ha realizado un despliegue remoto ni ejecutado todavía el flujo de GitHub Actions. El propietario autorizó desarrollar esta fase; la publicación en GitHub no se ha solicitado en este turno.
 
 ## Componentes instalados

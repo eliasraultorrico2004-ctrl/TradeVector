@@ -1,45 +1,55 @@
 # Arquitectura de TradeVector
 
-## Base implementada
+## Organización implementada
 
-Monolito Laravel 13 con Blade y Livewire 4. Fortify proporciona los flujos de autenticación; las acciones, vistas y reglas de acceso son propias. Vite y Tailwind compilan los recursos. SQLite permite comenzar localmente; PostgreSQL está preparado como integración pendiente de ejecutar. La [decisión arquitectónica](decisiones/0001-base-laravel-y-autenticacion.md) explica alternativas y consecuencias.
+Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y Tailwind para recursos. SQLite está operativo localmente; PostgreSQL es la integración preparada pendiente de ejecutar. Las decisiones se registran en [ADR 0001](decisiones/0001-base-laravel-y-autenticacion.md) y [ADR 0002](decisiones/0002-anuncios-revisiones-y-fotografias.md).
 
-| Ubicación | Responsabilidad implementada |
+| Ubicación | Responsabilidad |
 | --- | --- |
-| `app/Actions/Fortify` | Crear cuentas sin privilegios y recuperar contraseñas revocando sesiones persistidas. |
-| `app/Enums` | Estados de cuenta, tipos de vendedor, roles y permisos. |
-| `app/Models` | Usuarios, perfiles propios, roles y eventos de auditoría. |
-| `app/Policies` | Propiedad y autorización del perfil de vendedor. |
-| `app/Http` | Creación de perfiles, validación, normalización de correo, estado de cuenta, segundo factor y respuestas de acceso. |
-| `app/Livewire` | Edición del perfil con nueva autorización y validación en cada guardado. |
-| `app/Providers` | Fortify y gates explícitos, sin bypass global de administración. |
-| `app/Console/Commands` | Asignación y revocación de roles con transacción y auditoría. |
-| `resources/views`, `lang` | Interfaz y mensajes en español, formularios y estados de seguridad. |
-| `database` | Seis migraciones, factories ficticias y seeder de definiciones de roles. |
-| `tests/Feature` | Autenticación, autorización e infraestructura bajo entorno de pruebas. |
+| `app/Actions/Fortify` | Registro sin privilegios y recuperación con revocación de sesiones. |
+| `app/Enums` | Estados, condición de producto, tipos de vendedor, motivos, roles y permisos. |
+| `app/Models` | Cuentas, catálogos, anuncios, revisiones, archivos, solicitudes, decisiones y auditoría. |
+| `app/Policies` | Propiedad de perfiles y anuncios; revisión separada y sin autorrevisión. |
+| `app/Services/Listings` | Contrato de contenido, flujo transaccional, consulta pública y procesamiento de fotos. |
+| `app/Support` | Precio exacto en centavos, fechas UTC del dominio y acreditación común de 2FA. |
+| `app/Http` | Coordinación de formularios, consultas, imágenes autorizadas y middleware de seguridad. |
+| `app/Livewire` | Edición del perfil con autorización repetida al guardar. |
+| `app/Providers` | Fortify y gates explícitos sin bypass global de administrador. |
+| `app/Console/Commands` | Asignación y revocación de roles con auditoría. |
+| `resources/views`, `resources/js`, `lang` | Interfaz en español y ayudas de selectores dependientes; el servidor sigue siendo la autoridad. |
+| `database` | Siete migraciones, fixtures y seeders de roles, categorías y ubicaciones nacionales. |
+| `tests` | Contratos HTTP, binarios, integridad y dos procesos SQLite con datos aislados. |
 
-## Modelo persistido actual
+## Datos actuales
 
-`users` conserva nombre, correo único, contraseña mediante hash, verificación, estado y datos cifrados del segundo factor. `seller_profiles` tiene una relación uno a uno con usuario, tipo declarado, nombre público y presentación. La unicidad de `user_id` impide perfiles duplicados; el propietario se obtiene de la sesión.
+`users` conserva correo único, nombre privado, hash de contraseña, estado, verificación y segundo factor cifrado. Un perfil opcional `seller_profiles` permite vender con la misma cuenta; su `user_id` es único. Roles y asignaciones son internos, separados de los perfiles. Los permisos se resuelven por configuración, sin privilegio global sobre recursos privados.
 
-`roles` y `user_roles` representan únicamente moderación y administración. Los permisos se resuelven mediante un mapa central de enumeraciones; no se acepta asignación pública de roles. `audit_events` registra cambios efectivos de asignación con recurso, acción, actor cuando existe y momento. El comando no atribuye una identidad humana que no conoce.
+`categories`/`subcategories` y `departments`/`localities` contienen referencias deshabilitables sin borrar historial. Las ubicaciones representan municipios/TIOC, según [la instantánea nacional](../database/data/README.md), sin domicilio público.
 
-Sesiones, caché y trabajos tienen tablas para infraestructura persistida sin Redis. Las claves foráneas de perfiles y roles restringen borrados implícitos; no hay un procedimiento de eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) es diseño futuro: anuncios, revisiones, imágenes, conversaciones y reportes todavía no tienen tablas.
+`listings` conserva UUID público, propietario estable, disponibilidad, versión y revisión actual. `listing_revisions` guarda instantáneas inmutables; el precio es entero en centavos y la categoría/departamento se obtienen de subcategoría/municipio. Una clave compuesta impide enlazar la revisión de otra oferta.
 
-## Flujos principales
+`media_assets` conserva rutas privadas generadas por el servidor; `listing_images` ordena activos por revisión y la posición cero es portada. `review_requests` conserva cada envío; un índice parcial impide dos solicitudes pendientes por anuncio. `moderation_actions` registra responsable, estados y motivo; una corrección añade otra actuación. `audit_events` conserva referencias de cambios sensibles, sin copiar descripciones, fotos o secretos.
 
-El registro normaliza el correo y valida contraseña y confirmación. Crea una cuenta activa sin roles. La verificación usa URL firmada de Fortify. El usuario necesita correo verificado y estado activo para gestionar su perfil. Una lectura o edición ajena responde como recurso no encontrado; los administradores tampoco reciben acceso general a perfiles privados.
+Sesiones, caché y trabajos usan tablas. Las claves foráneas restringen borrados implícitos. No hay eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) conserva como diseño futuro conversaciones, bloqueos, reportes, notificaciones y métricas.
 
-El acceso comprueba estado activo y contraseña, con límites por correo/IP y por IP. El middleware vuelve a comprobar el estado en peticiones posteriores. La recuperación válida actualiza contraseña, cambia el token de recordar sesión y elimina sesiones del usuario si se utiliza el driver de base de datos.
+## Flujos de acceso
 
-El área interna exige correo verificado, rol, segundo factor confirmado y evidencia de un desafío completado en la sesión actual. Configurar el segundo factor requiere confirmación reciente de contraseña. Cambiar el secreto invalida la evidencia anterior; una cuenta suspendida durante el desafío no puede completar el acceso. Los códigos de recuperación utilizan el consumo estándar de Fortify.
+Fortify normaliza correo, crea cuentas activas sin roles y gestiona verificación firmada y recuperación. El estado se vuelve a comprobar en cada petición web; una cuenta no operativa pierde su sesión y visibilidad pública. Restablecer contraseña rota el token de recordar acceso y revoca sesiones con driver de base de datos.
 
-La creación de perfil usa la relación del usuario autenticado y es idempotente. El editor Livewire bloquea el identificador del componente y vuelve a resolver y autorizar el recurso antes de guardar. Los controles del navegador no conceden permisos.
+El área interna requiere cuenta activa, verificación, rol y desafío 2FA superado en la sesión actual. Activar o rotar el secreto no valida sesiones anteriores. `StaffSession` comparte esa comprobación entre middleware y fotos privadas de revisión. Los administradores tampoco pueden editar perfiles o anuncios ajenos ni decidir sobre sus propias ofertas.
 
-## Infraestructura y límites
+## Flujos de publicación y consulta
 
-Sesiones cifradas, caché y colas usan base de datos por defecto. El almacenamiento predeterminado es privado. El correo local se escribe en log, sin entrega SMTP; no hay archivos de anuncios, notificaciones comerciales ni integraciones de pagos. Se añaden cabeceras contra interpretación de contenido y embebido, y respuestas privadas sin caché en los flujos de cuenta.
+El controlador autoriza y valida el transporte. `ImageProcessor` comprueba formato, tamaño, dimensiones y chunks de animación, y prepara objetos privados y derivados recodificados sin metadatos. `ListingWorkflow` bloquea cuenta vendedora → anuncio → solicitud, revalida estado, pertenencias, versión y cupos y confirma revisión, vínculos, solicitud y auditoría. Un fallo compensa los objetos nuevos sin referencias. SQLite usa transacciones IMMEDIATE y PostgreSQL bloqueos de fila; no se declaran equivalentes sus garantías sin probar ambas integraciones.
 
-La interfaz pública presenta el producto y sus tres categorías, sin simular anuncios persistidos. El panel interno muestra permisos disponibles, sin acciones comerciales todavía. El prototipo permanece independiente de sesiones y datos de Laravel.
+Editar una oferta publicada crea otra instantánea y la retira del catálogo en la misma transacción. Aprobar exige la solicitud pendiente y versión inspeccionada, comprobaciones humanas y motivo. Rechazar, retirar o admitir revisión conserva el historial. Pausar conserva cupo; vendido es terminal. Solo se borran borradores nunca enviados y sus imágenes sin referencias.
 
-Los dominios posteriores serán Catálogo, Anuncios, Conversaciones y Moderación, conforme a [permisos previstos](fase-2/permisos.md), [experiencia](fase-2/experiencia-usuario.md) y [reglas confirmadas](fase-1/reglas-publicacion.md). Su implementación deberá autorizar cada recurso y resolver los pendientes de privacidad antes de introducir evidencias o borrado. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [operación](operacion.md) para los contratos actuales.
+`CatalogQuery` y `Listing::visible()` filtran en SQL estado publicado, vendedor operativo y clasificación/ubicación habilitadas. Los filtros y orden se validan, las consultas se parametrizan y los comodines se escapan. La ficha y el perfil público reutilizan esa visibilidad. La ruta de fotos vuelve a comprobar revisión, anuncio, pertenencia y acceso en cada entrega; no expone originales ni utiliza caché pública.
+
+Los instantes de anuncios, solicitudes y moderación son UTC y se presentan en Bolivia. La auditoría compartida de cuentas mantiene su convención anterior para evitar reinterpretar registros históricos sin migración.
+
+## Límites e infraestructura
+
+El correo local usa log y no hay SMTP externo configurado. El disco `listing_media` es privado, sin rutas temporales automáticas. Sus límites y configuración están en [operación](operacion.md). No hay pagos, pedidos o inventario transaccional.
+
+La revisión semántica de fotos, datos privados, duplicados y productos excluidos es humana. La retirada masiva al suspender, reportes, soporte y conservación definitiva requieren fase 6 y decisiones pendientes. La mensajería se implementará en fase 5. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [entrega de fase 4](fase-4/README.md).

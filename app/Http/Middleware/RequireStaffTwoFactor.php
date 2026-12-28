@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\StaffSession;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,9 +18,7 @@ class RequireStaffTwoFactor
             return redirect()->route('security')->with('notice', 'Activa y confirma la autenticación de dos factores para acceder al área interna.');
         }
 
-        $assurance = $request->session()->get('auth.staff_two_factor', []);
-        if (($assurance['user_id'] ?? null) !== $user->id
-            || ! hash_equals(hash('sha256', $user->two_factor_secret), (string) ($assurance['secret_fingerprint'] ?? ''))) {
+        if (! StaffSession::confirmed($request)) {
             return response()->view('auth.staff-session-required', [], 403);
         }
 

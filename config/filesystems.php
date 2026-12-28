@@ -8,6 +8,14 @@ return [
 
     'disks' => [
 
+        // Los originales y derivados comerciales nunca admiten enlaces temporales sin comprobar visibilidad.
+        'listing_media' => [
+            'driver' => 'local',
+            'root' => env('LISTING_MEDIA_ROOT', storage_path('app/private/listings')),
+            'serve' => false,
+            'throw' => true,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),

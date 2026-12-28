@@ -25,4 +25,4 @@ El prototipo funciona como una simulación local con datos ficticios. Cambiar de
 - Las hipótesis adicionales no se presentan como nuevas confirmaciones del propietario.
 - La validación diferencia comprobaciones efectivamente ejecutadas de pruebas pendientes para Laravel.
 
-La revisión visual del propietario y las decisiones de lanzamiento permanecen abiertas. La fase 3 implementa cuentas e infraestructura; el catálogo y las conversaciones de este diseño corresponden a fases posteriores.
+La revisión visual del propietario y las decisiones de lanzamiento permanecen abiertas. La fase 3 implementa cuentas e infraestructura; la [fase 4](../fase-4/README.md) incorpora catálogo, anuncios y revisión previa. Las conversaciones corresponden a fase 5.
