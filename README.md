@@ -1,34 +1,69 @@
 # TradeVector
 
-Nombre de trabajo tomado de la carpeta del proyecto; la marca pública está pendiente de definición.
-
-Marketplace de anuncios de productos físicos con cobertura en toda Bolivia y precios en bolivianos (BOB). Las categorías iniciales serán Tecnología, Ropa y Artículos para el hogar. Particulares y empresas podrán publicar anuncios y contactar mediante mensajería interna. El piloto será gratuito y el pago de los productos se acordará fuera de la web.
+Marketplace de anuncios de productos físicos para toda Bolivia, con precios en bolivianos (BOB), particulares y empresas y categorías Tecnología, Ropa y Artículos para el hogar. El piloto será gratuito; la compra, el pago y la entrega se acordarán entre las partes. TradeVector es el nombre de trabajo; la marca pública sigue pendiente.
 
 ## Estado actual
 
-Fase 1: base del negocio confirmada, con pendientes operativos identificados. Fase 2: diseño documentado y prototipo navegable preparado y verificado. La revisión visual del propietario sigue pendiente. Todavía no hay una aplicación Laravel instalada ni una base de datos de producción.
+La fase 3 incorpora una aplicación Laravel real: registro, acceso, recuperación de contraseña, verificación de correo, perfiles de vendedor, permisos internos y segundo factor para administración. Incluye SQLite local, sesiones, caché, colas y frontend compilado. Anuncios persistidos, búsqueda comercial y mensajería corresponden a fases posteriores; el [prototipo independiente](prototipo/README.md) permite revisar esos recorridos con datos ficticios.
 
-El propietario ha confirmado las 24 subcategorías y las reglas de publicación RP-01 a RP-14, y operará el piloto solo inicialmente, 2 horas al día de lunes a miércoles: 6 horas semanales. El plan del piloto, versión 2, ajusta las metas a 10 vendedores activos, 30 anuncios y 20 conversaciones durante seis semanas, más una semana de preparación. La atención administrativa se mide por sesiones programadas; de jueves a domingo no hay atención humana prevista. Las franjas exactas y las fechas siguen pendientes.
+La verificación local comprende 36 pruebas de Laravel (129 aserciones), las 14 del prototipo y compilación del frontend. PostgreSQL, CI remoto, SMTP y despliegue remoto requieren las comprobaciones indicadas en [fase 3](docs/fase-3/README.md).
 
-## Revisar el prototipo
+## Requisitos e instalación en Windows y VS Code
 
-Abrir [prototipo/index.html](prototipo/index.html) en un navegador o seguir las [instrucciones de revisión local](prototipo/README.md). Incluye datos ficticios y cambio de perfil para recorrer publicación, búsqueda, conversaciones y moderación. Los cambios se pierden al recargar y no se envían datos a servicios externos.
+PHP 8.4 o superior compatible con `composer.lock`, Composer 2 y Node.js 24.x con npm. Se requieren las extensiones de Laravel y PDO SQLite para desarrollo; PDO PostgreSQL para la integración opcional. Las herramientas portables preparadas para Windows x64 incluyen las extensiones necesarias y no cambian el PATH global.
 
-Con Node.js disponible, ejecutar `node --test prototipo/dominio.test.cjs` desde la raíz para verificar las reglas de la simulación. Las comprobaciones de frontend no acreditan seguridad ni persistencia del servidor futuro.
+Desde una copia nueva, abrir la carpeta en VS Code y ejecutar en PowerShell:
+
+```powershell
+.\scripts\Preparar-Herramientas.ps1
+.\scripts\composer.ps1 install
+.\scripts\npm.ps1 ci --ignore-scripts
+```
+
+El primer comando descarga PHP, Composer y Node desde sus proveedores oficiales y verifica sus sumas publicadas. Requiere HTTPS. Si ya se dispone de herramientas compatibles, usar `composer`, `npm` y `php` directamente en lugar de los lanzadores.
+
+Preparar la configuración sin sobrescribir archivos existentes:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+if (-not (Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File | Out-Null }
+```
+
+**Solo para un entorno nuevo con `APP_KEY` vacío**, generar su clave; conservar la clave de cualquier entorno existente:
+
+```powershell
+.\scripts\php.ps1 artisan key:generate
+```
+
+Aplicar migraciones y preparar el frontend:
+
+```powershell
+.\scripts\php.ps1 artisan migrate --seed
+.\scripts\npm.ps1 run build
+.\scripts\php.ps1 artisan serve --host=127.0.0.1 --port=8000 --no-reload
+```
+
+Abrir [la aplicación local](http://127.0.0.1:8000). El seeder crea definiciones de roles, sin cuentas ni administrador predeterminado. Registrarse desde la web; los enlaces de verificación y recuperación se escriben en el log privado local. Seguir [operación](docs/operacion.md) para correo, colas, roles, PostgreSQL y staging.
+
+En Linux/macOS, instalar las mismas dependencias fijadas con `composer install` y `npm ci --ignore-scripts`; copiar `.env.example` solo si no existe `.env`, crear `database/database.sqlite` si falta y usar los comandos Artisan equivalentes. El instalador portable y los lanzadores están preparados para Windows.
+
+## Desarrollo y verificación
+
+```powershell
+.\scripts\Comprobar-Proyecto.ps1
+.\scripts\npm.ps1 run build
+```
+
+El primer comando valida Composer, formato PHP y pruebas del backend y del prototipo usando una base independiente de la base local. Para recarga del frontend, ejecutar `.\scripts\npm.ps1 run dev` en otra terminal. Ver [convenciones y verificaciones](docs/desarrollo.md).
+
+No versionar `.env`, claves, bases locales, archivos privados, herramientas descargadas ni logs. No ejecutar migraciones de borrado sobre datos que se necesiten conservar.
 
 ## Documentación
 
-- [Plan por fases](PLAN_MARKETPLACE.md).
-- [Alcance del MVP y mapa de actores](docs/fase-1/alcance.md).
-- [Reglas comerciales y pendientes operativos](docs/fase-1/reglas-comerciales.md).
-- [Catálogo de categorías y subcategorías confirmado](docs/fase-1/catalogo-categorias.md).
-- [Reglas de publicación confirmadas](docs/fase-1/reglas-publicacion.md).
-- [Objetivos, duración y responsables del piloto](docs/fase-1/piloto.md).
-- [Backlog priorizado y criterios de aceptación](docs/fase-1/backlog.md).
-- [Decisiones confirmadas, pendientes y cierre de fase](docs/fase-1/decisiones.md).
-- [Normas de ingeniería y documentación en español](AGENTS.md).
-- [Entregables de la fase 2](docs/fase-2/README.md).
-- [Modelo de datos](docs/fase-2/modelo-datos.md) y [matriz de permisos](docs/fase-2/permisos.md).
-- [Arquitectura prevista](docs/arquitectura.md) y [procedimiento de desarrollo](docs/desarrollo.md).
+- [Plan por fases](PLAN_MARKETPLACE.md) y [entrega de fase 3](docs/fase-3/README.md).
+- [Arquitectura actual](docs/arquitectura.md), [reglas implementadas](docs/reglas-de-negocio.md), [desarrollo](docs/desarrollo.md) y [operación](docs/operacion.md).
+- [Decisión técnica](docs/decisiones/0001-base-laravel-y-autenticacion.md) y [normas de ingeniería](AGENTS.md).
+- Fase 1: [alcance](docs/fase-1/alcance.md), [reglas comerciales](docs/fase-1/reglas-comerciales.md), [categorías](docs/fase-1/catalogo-categorias.md), [publicación](docs/fase-1/reglas-publicacion.md), [piloto](docs/fase-1/piloto.md), [backlog](docs/fase-1/backlog.md) y [decisiones](docs/fase-1/decisiones.md).
+- Fase 2: [entregables](docs/fase-2/README.md), [modelo completo previsto](docs/fase-2/modelo-datos.md) y [permisos previstos](docs/fase-2/permisos.md).
 
-Los documentos distinguen decisiones confirmadas, supuestos de diseño y cuestiones pendientes. El prototipo implementa interacciones locales de revisión; las funcionalidades de Laravel, el almacenamiento y los servicios reales todavía no están implementados. Sus requisitos de instalación y comandos se añadirán en la fase 3.
+El propietario operará el piloto solo, 2 horas diarias de lunes a miércoles (6 horas semanales). El plan ajustado propone 10 vendedores, 30 anuncios y 20 conversaciones durante seis semanas, con una semana previa de preparación. Fechas, franjas y decisiones de apertura siguen pendientes; la base técnica no constituye el lanzamiento.

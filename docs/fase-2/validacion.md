@@ -35,9 +35,11 @@ Catálogo, visibilidad pública, búsqueda combinada, importes en centavos, vali
 
 Se corrigieron la ruta de inicio vacía, la preservación del tipo de vendedor al refrescar selectores, el enlace para saltar al contenido y descripciones de ejemplo inconsistentes. La revisión de ofertas incorpora una sección desplegable para inspeccionar sus imágenes, comprobada en la revisión final de interfaz junto con el rechazo motivado.
 
-## Límites y comprobaciones de la fase 3
+## Límites y comprobaciones del backend
 
-- Verificar policies y filtrado real en servidor frente a cuentas ajenas; el selector de perfil de la simulación no es autenticación.
+La [fase 3](../fase-3/README.md) verifica cuentas, perfiles propios, segundo factor y cola persistida. Los escenarios comerciales siguientes se mantienen para las fases que implementen cada dominio; no son funcionalidades presentes en la base actual.
+
+- Mantener las pruebas de propiedad de perfiles y ampliar policies y filtrado real a anuncios y conversaciones; el selector de la simulación no es autenticación.
 - Probar transacciones y carreras al enviar solicitudes, decidir moderación, iniciar contactos, bloquear y enviar mensajes. Las pruebas puras no ejecutan concurrencia en base de datos.
 - Implementar revisiones inmutables y auditoría persistente. El prototipo conserva solo el estado actual y un historial local simplificado.
 - Implementar almacenamiento privado, derivados, eliminación de metadatos, rechazo de imágenes animadas y análisis seguro de archivos. El prototipo comprueba formato básico, tamaño y dimensiones; no sustituye un procesamiento de imágenes de producción.

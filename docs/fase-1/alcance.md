@@ -1,6 +1,6 @@
 # Fase 1: alcance del MVP y mapa de actores
 
-Estado: definición en curso. Este documento describe el producto previsto, no funcionalidades implementadas.
+Estado: definición con pendientes identificados. Este documento describe el alcance del producto; el subconjunto ya implementado se registra en [fase 3](../fase-3/README.md).
 
 ## Decisiones confirmadas por el propietario
 
@@ -27,7 +27,7 @@ La cobertura nacional se refiere a la publicación, consulta y contacto dentro d
 
 El [catálogo confirmado](catalogo-categorias.md) organiza cada categoría en ocho subcategorías con ejemplos, reglas para resolver solapamientos e información específica del producto. Las [reglas de publicación confirmadas](reglas-publicacion.md) concretan campos obligatorios, precio y negociación, fotos, condiciones admitidas, exclusiones, cupos, revisión previa y transiciones de estado.
 
-Estas definiciones fueron aceptadas expresamente por el propietario y se registran en DC-10 y DC-11. Todavía no hay funcionalidades implementadas. La primera versión permite describir detalles específicos de cada categoría en texto, sin incorporar inventario transaccional ni formularios de variantes de una tienda.
+Estas definiciones fueron aceptadas expresamente por el propietario y se registran en DC-10 y DC-11. La base de cuentas y perfiles está implementada; publicación y catálogo persistido corresponden a la fase 4. La primera versión prevista permite describir detalles específicos de cada categoría en texto, sin inventario transaccional ni formularios de variantes de una tienda.
 
 ## Actores y responsabilidades propuestas
 

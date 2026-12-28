@@ -1,6 +1,6 @@
 # Fase 2: experiencia, prototipo y modelo de datos
 
-Estado: diseño desarrollado sobre las decisiones DC-01 a DC-13; el propietario autorizó avanzar a esta fase en DC-14. Los pendientes comerciales y de lanzamiento de la fase 1 se mantienen identificados. No se ha instalado Laravel ni creado una base de datos.
+Estado: diseño desarrollado sobre las decisiones DC-01 a DC-13; avance autorizado en DC-14. Los pendientes comerciales y de lanzamiento se mantienen identificados. El prototipo permanece independiente de la aplicación y la base de datos incorporadas en [fase 3](../fase-3/README.md).
 
 ## Entregables
 
@@ -25,4 +25,4 @@ El prototipo funciona como una simulación local con datos ficticios. Cambiar de
 - Las hipótesis adicionales no se presentan como nuevas confirmaciones del propietario.
 - La validación diferencia comprobaciones efectivamente ejecutadas de pruebas pendientes para Laravel.
 
-La revisión visual del propietario y las decisiones de lanzamiento pendientes permanecen abiertas. La implementación de la fase 3 será un trabajo separado.
+La revisión visual del propietario y las decisiones de lanzamiento permanecen abiertas. La fase 3 implementa cuentas e infraestructura; el catálogo y las conversaciones de este diseño corresponden a fases posteriores.

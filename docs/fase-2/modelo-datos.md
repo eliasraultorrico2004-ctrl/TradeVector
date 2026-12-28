@@ -1,6 +1,6 @@
 # Fase 2: modelo de datos propuesto
 
-Estado: diseño relacional para la implementación posterior; no contiene migraciones ejecutadas. Se toma PostgreSQL como base técnica de trabajo (DD-02). Los nombres en inglés siguen convenciones de Laravel; sus contratos y reglas se documentan en español.
+Estado: diseño relacional completo previsto, no inventario de tablas existentes. La fase 3 implementa cuentas, perfiles, roles, auditoría e infraestructura; ver [modelo actual](../arquitectura.md). PostgreSQL es la integración de trabajo pendiente de ejecutar; SQLite está operativo para desarrollo. Los nombres en inglés siguen convenciones de Laravel; sus contratos y reglas se documentan en español.
 
 ## Relaciones principales
 

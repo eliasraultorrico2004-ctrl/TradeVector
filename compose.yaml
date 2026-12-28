@@ -1,0 +1,20 @@
+# Base opcional para desarrollo e integración local; no publica PostgreSQL en interfaces externas.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${TV_POSTGRES_DATABASE:-tradevector}
+      POSTGRES_USER: ${TV_POSTGRES_USERNAME:-tradevector}
+      POSTGRES_PASSWORD: ${TV_POSTGRES_PASSWORD:?Define TV_POSTGRES_PASSWORD de forma privada antes de iniciar el servicio}
+    ports:
+      - '127.0.0.1:${TV_POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - tradevector_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  tradevector_postgres:

@@ -10,7 +10,8 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 
 - Fase 1: base confirmada y pendientes operativos identificados; avance al diseño autorizado en DC-14.
 - Fase 2: entregables de diseño y prototipo preparados y verificados; revisión visual del propietario pendiente.
-- Fases 3–8: pendientes.
+- Fase 3: base Laravel y cuentas implementadas y verificadas localmente; integración PostgreSQL, CI remoto, SMTP y despliegue pendientes.
+- Fases 4–8: pendientes.
 - [Alcance, actores y recorridos](docs/fase-1/alcance.md).
 - [Reglas comerciales y pendientes operativos](docs/fase-1/reglas-comerciales.md).
 - [Catálogo de categorías y subcategorías confirmado](docs/fase-1/catalogo-categorias.md).
@@ -19,6 +20,7 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - [Historias y criterios de aceptación](docs/fase-1/backlog.md).
 - [Confirmaciones, pendientes y cierre](docs/fase-1/decisiones.md).
 - [Diseño y validación de la fase 2](docs/fase-2/README.md).
+- [Implementación y límites de la fase 3](docs/fase-3/README.md).
 - [Prototipo navegable](prototipo/index.html).
 
 ## Fase 1. Definición del negocio y alcance
@@ -37,7 +39,7 @@ Modelar usuarios, perfiles de vendedor, categorías, ubicaciones, anuncios, imá
 
 Entregables: prototipo navegable, modelo de datos y matriz de permisos.
 
-Preparados: [experiencia y recorridos](docs/fase-2/experiencia-usuario.md), [modelo relacional](docs/fase-2/modelo-datos.md), [permisos](docs/fase-2/permisos.md), [decisiones de diseño](docs/fase-2/decisiones-diseno.md), [prototipo local](prototipo/index.html) y [resultados de validación](docs/fase-2/validacion.md). No hay migraciones ejecutadas ni backend Laravel instalado.
+Preparados: [experiencia y recorridos](docs/fase-2/experiencia-usuario.md), [modelo relacional](docs/fase-2/modelo-datos.md), [permisos](docs/fase-2/permisos.md), [decisiones de diseño](docs/fase-2/decisiones-diseno.md), [prototipo local](prototipo/index.html) y [resultados de validación](docs/fase-2/validacion.md). El prototipo es independiente del backend incorporado en la fase 3.
 
 Cierre: los recorridos de publicación, contacto y moderación están representados, incluida la protección de las conversaciones privadas.
 
@@ -46,6 +48,8 @@ Cierre: los recorridos de publicación, contacto y moderación están representa
 Configurar Laravel, base de datos, almacenamiento, correo, colas y entorno de pruebas. Implementar registro, acceso, recuperación de contraseña, verificación de correo, permisos y protección de administración.
 
 Entregables: aplicación base y flujo de verificación automatizado.
+
+Implementado: Laravel, Fortify, Livewire, SQLite local, cuentas, perfiles propios, permisos internos, segundo factor, tablas de infraestructura y 36 pruebas del backend. Preparados el flujo CI SQLite/PostgreSQL y una plantilla de staging. No hay despliegue remoto ni entrega SMTP configurada; PostgreSQL y CI remoto aún no se han ejecutado. Ver [entrega y límites](docs/fase-3/README.md).
 
 Cierre: cada perfil accede únicamente a sus recursos autorizados. La documentación permite configurar una copia nueva del proyecto.
 
@@ -93,7 +97,7 @@ Cierre: los usuarios pueden publicar y contactar, y el equipo puede atender repo
 
 ## Base técnica y estimación
 
-Laravel es una decisión confirmada. La versión, el starter kit, la base de datos y el alojamiento se validarán antes de instalar dependencias. Livewire, Tailwind y PostgreSQL siguen siendo propuestas del plan inicial, no componentes instalados ni decisiones cerradas.
+Laravel 13, Fortify, Livewire 4 y Tailwind 4 están instalados, con versiones fijadas en los archivos de dependencias. SQLite está operativo para desarrollo; PostgreSQL 17 es la integración preparada pendiente de ejecutar. Correo local por log, almacenamiento privado y colas en base de datos permiten desarrollar sin servicios externos contratados. El alojamiento y los proveedores de producción siguen pendientes; ver [decisión técnica](docs/decisiones/0001-base-laravel-y-autenticacion.md).
 
 La estimación inicial de 16–20 semanas correspondía a un alcance con pagos. Debe recalcularse al cerrar la fase 1, considerando la mensajería interna, las categorías, el equipo y su dedicación. No hay una fecha de lanzamiento comprometida.
 

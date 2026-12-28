@@ -23,7 +23,7 @@ Los umbrales de nuevos contactos y mensajes deberán fijarse de forma configurab
 
 La precisión pública de la ubicación se fija para este diseño en departamento y localidad, sin domicilio. El canal efectivo de soporte y las franjas de las sesiones de atención todavía deben determinarse. No se muestra un número, correo o horario concreto inexistente.
 
-DD-07 y DD-09 permiten diseñar estructura y permisos, pero no autorizan acceso indiscriminado a conversaciones, conservación indefinida ni borrado destructivo. En la fase 3 deben convertirse en políticas operativas explícitas antes de construir esos procedimientos.
+DD-07 y DD-09 permiten diseñar estructura y permisos, pero no autorizan acceso indiscriminado a conversaciones, conservación indefinida ni borrado destructivo. Deben convertirse en políticas operativas explícitas antes de construir esos procedimientos. La fase 3 solo incorpora estados de cuenta y permisos, sin automatizar conservación, evidencias ni eliminación.
 
 ## Consecuencias para la implementación
 

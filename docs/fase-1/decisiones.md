@@ -20,6 +20,7 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DC-12 | Operar el piloto personalmente, sin colaboradores al inicio | El propietario asume las funciones operativas con la disponibilidad de DC-13. El asistente no sustituye una guardia humana. |
 | DC-13 | Dedicar 2 horas al día de lunes a miércoles a operar el piloto | Confirmar 6 horas semanales; no hay cobertura humana programada de jueves a domingo. Las franjas exactas siguen pendientes. Esta disponibilidad no define la dedicación al desarrollo. |
 | DC-14 | Autorizar continuar con la fase 2 | Desarrollar experiencia, prototipo, modelo de datos y permisos con los supuestos documentados en fase 2. Mantener identificados los pendientes de fase 1 sin atribuirles una aprobación inexistente. |
+| DC-15 | Autorizar continuar con la fase 3 | Implementar la base Laravel y cuentas. Documentar las decisiones técnicas y los límites de integración sin dar por aprobadas políticas comerciales, proveedores ni condiciones de apertura pendientes. |
 
 ## Decisiones pendientes
 
@@ -30,10 +31,10 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DP-04 | Preparación operativa del piloto | PR-03, versión 2, define un horizonte de una semana de preparación y seis de operación con metas ajustadas a DC-13. Concretar franjas de atención, excepciones, procedimiento de pausa y canal de soporte. | Antes de abrir el piloto |
 | DP-05 | Capacidad de desarrollo y calendario | Definir dedicación al desarrollo, presupuesto disponible y fecha objetivo. Las 6 horas semanales confirmadas corresponden a operación del piloto y no deben reutilizarse como estimación de desarrollo. | Cierre de fase 1 para estimar el desarrollo |
 | DP-06 | Identidad del producto | Nombre público, imagen y comunicación del servicio. TradeVector es solo un nombre de trabajo. | Antes del diseño visual definitivo |
-| DP-07 | Datos y verificaciones | Definir datos públicos y privados de particulares y empresas y qué verificaciones se realizarán. | Antes de implementar perfiles |
+| DP-07 | Datos y verificaciones | La fase 3 implementa nombre público, tipo declarado y presentación, sin identidad certificada. Resolver datos adicionales y verificaciones antes de incorporarlos. | Antes de ampliar perfiles o mostrar certificaciones |
 | DP-08 | Privacidad y evidencias | Definir acceso a mensajes reportados, conservación, cierre de cuenta y tratamiento de evidencias. | Antes de implementar moderación y eliminación |
 | DP-09 | Condiciones de uso | Asignar revisión de requisitos aplicables y preparar privacidad, normas y responsabilidades según las categorías elegidas. | Antes del lanzamiento |
-| DP-10 | Proveedores y versiones | Validar versión de Laravel, interfaz, correo, almacenamiento y alojamiento. | Antes de instalar e integrar servicios |
+| DP-10 | Proveedores e integración | Versiones y base local resueltas técnicamente en la fase 3. Validar PostgreSQL, proveedor de correo, almacenamiento de anuncios y alojamiento antes de integrar servicios externos. | Antes de integrar servicios y desplegar |
 
 ## Resoluciones y seguimiento de pendientes
 
@@ -41,6 +42,7 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 - DP-01, categorías, subcategorías y restricciones: confirmadas en DC-08, DC-10 y DC-11; el identificador permanece abierto solo para el público prioritario.
 - DP-03, publicación y moderación de anuncios: reglas RP-01 a RP-14 confirmadas en DC-11; las políticas no cubiertas por ellas permanecen pendientes.
 - DP-04, funciones y disponibilidad: resueltas mediante DC-12 y DC-13. A petición del propietario se ajustó PR-03 a 6 horas semanales; quedan pendientes franjas exactas y preparación de la apertura.
+- DP-10, base de desarrollo: Laravel, Fortify, Livewire y herramientas instalados conforme a la [decisión técnica](../decisiones/0001-base-laravel-y-autenticacion.md). Los proveedores externos y las comprobaciones remotas siguen pendientes; no se atribuye al propietario una elección expresa de versiones.
 
 ## Historial de propuestas y estado actual
 
@@ -70,4 +72,4 @@ Las reglas de publicación y el catálogo quedan confirmados, incluidos correo v
 - [ ] Capacidad del equipo y restricciones de presupuesto y calendario identificadas.
 - [ ] Estimación y alcance actualizados tras resolver los puntos anteriores.
 
-La fase 1 conserva los pendientes anteriores. El propietario ha autorizado expresamente avanzar a la fase 2 en DC-14; sus [supuestos de diseño](../fase-2/decisiones-diseno.md) permiten desarrollar y revisar el prototipo sin dar por resueltas políticas o condiciones de lanzamiento todavía abiertas. El avance no declara instalada la aplicación ni autoriza procedimientos definitivos de conservación o borrado.
+La fase 1 conserva los pendientes anteriores. El propietario autorizó las fases 2 y 3 en DC-14 y DC-15. Los [supuestos de diseño](../fase-2/decisiones-diseno.md) y la [base implementada](../fase-3/README.md) permiten continuar sin dar por resueltas condiciones de lanzamiento abiertas. La implementación no incorpora procedimientos definitivos de conservación o borrado.

@@ -1,10 +1,10 @@
 # Fase 1: reglas de publicación
 
-Estado: reglas confirmadas por el propietario, versión 1, registradas en DC-11. La aceptación expresa comprende RP-01 a RP-14 y sus parámetros iniciales. No hay funcionalidades implementadas. Los límites numéricos pueden revisarse mediante una decisión posterior documentada; no son plazos ni requisitos legales.
+Estado: reglas confirmadas por el propietario, versión 1, registradas en DC-11. La aceptación expresa comprende RP-01 a RP-14 y sus parámetros iniciales. La base de cuentas existe; el flujo de publicación todavía no está implementado. Ver [reglas actualmente implementadas](../reglas-de-negocio.md). Los límites numéricos pueden revisarse mediante decisión posterior; no son plazos ni requisitos legales.
 
 ## RP-01. Quién puede publicar
 
-Una cuenta activa, con correo verificado y perfil de particular o empresa completo, puede crear anuncios. Los datos concretos de identificación de cada perfil se resolverán antes de implementar cuentas. No se atribuyen verificaciones de identidad por haber confirmado un correo.
+Una cuenta activa, con correo verificado y perfil de particular o empresa completo, podrá crear anuncios cuando exista el flujo de publicación. La fase 3 recoge nombre público, tipo declarado y presentación; cualquier identificación adicional se definirá antes de incorporarla. No se atribuyen verificaciones de identidad por haber confirmado un correo.
 
 Publicar, responder y contactar será gratuito durante el piloto. La plataforma no cobra ni gestiona el precio de los productos.
 
