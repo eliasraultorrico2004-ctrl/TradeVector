@@ -1,6 +1,6 @@
 # Fase 4: publicación, búsqueda y revisión de anuncios
 
-Estado: implementada localmente sobre la base Laravel de fase 3. No se ha publicado el código en GitHub ni desplegado un entorno remoto en esta entrega. Mensajería y gestión integral de incidencias corresponden a fases posteriores.
+Estado histórico de la entrega de fase 4: implementada localmente sobre la base Laravel de fase 3. Sus cifras de pruebas y pendientes describen ese momento. La [fase 5](../fase-5/README.md) añade mensajería y reportes; gestión integral de cuentas y despliegue siguen pendientes. Consultar [README actual](../../README.md) para el estado acumulado.
 
 ## Comportamiento implementado
 

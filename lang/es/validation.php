@@ -16,6 +16,7 @@ return [
     'uuid' => 'El identificador de :attribute no es válido.', 'in' => 'El valor seleccionado en :attribute no está permitido.',
     'distinct' => 'El campo :attribute tiene valores repetidos.', 'file' => 'El campo :attribute debe ser un archivo válido.',
     'uploaded' => 'No se pudo recibir el archivo :attribute.',
+    'prohibited' => 'El campo :attribute no está permitido en esta operación.',
     'size' => ['array' => 'Debes completar las :size comprobaciones de :attribute.'],
     'password' => [
         'letters' => 'La contraseña debe incluir letras.',
@@ -25,6 +26,8 @@ return [
         'uncompromised' => 'Elige una contraseña distinta.',
     ],
     'attributes' => [
+        'body' => 'mensaje', 'client_message_id' => 'identificador del envío', 'attachments' => 'archivos adjuntos',
+        'details' => 'explicación del reporte', 'note' => 'motivo de la actuación', 'listing_revision_id' => 'versión del anuncio',
         'name' => 'nombre', 'email' => 'correo electrónico', 'password' => 'contraseña',
         'public_name' => 'nombre visible', 'publicName' => 'nombre visible',
         'seller_type' => 'tipo de vendedor', 'sellerType' => 'tipo de vendedor', 'bio' => 'presentación',

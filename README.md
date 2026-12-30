@@ -4,9 +4,9 @@ Marketplace de anuncios de productos físicos para toda Bolivia, con precios en 
 
 ## Estado actual
 
-La fase 4 incorpora anuncios persistidos, borradores y revisiones inmutables, fotografías privadas con derivados seguros, revisión previa, catálogo y búsqueda con filtros, perfiles públicos mínimos y gestión de disponibilidad. La base incluye registro, verificación de correo, recuperación, perfiles propios, permisos internos y segundo factor. La mensajería corresponde a la fase 5; el [prototipo independiente](prototipo/README.md) conserva la simulación de esos recorridos.
+La fase 5 incorpora mensajería privada por anuncio, bandeja, mensajes cifrados en almacenamiento, consulta periódica, bloqueos y reportes con evidencia mínima y acceso auditado mediante permiso y 2FA. El catálogo, publicación, fotografías privadas y revisión previa de fase 4 permanecen integrados con cuentas, perfiles y autenticación. El [prototipo independiente](prototipo/README.md) conserva la simulación histórica de esos recorridos.
 
-La verificación local comprende 80 pruebas de Laravel (314 aserciones), las 14 del prototipo y compilación del frontend. Incluye competencia real entre dos procesos SQLite por el último cupo de publicación. PostgreSQL, CI remoto, SMTP y despliegue remoto siguen pendientes; ver [fase 4](docs/fase-4/README.md).
+La verificación local comprende 125 pruebas de Laravel (514 aserciones), las 14 del prototipo y compilación del frontend. Incluye procesos SQLite concurrentes para publicación, contactos y bloqueos, commit/rollback reales y revisión en navegador de intercambio, reportes y vista móvil. PostgreSQL, CI remoto, SMTP y despliegue remoto siguen pendientes; ver [fase 5](docs/fase-5/README.md).
 
 ## Requisitos e instalación en Windows y VS Code
 
@@ -43,7 +43,7 @@ Aplicar migraciones y preparar el frontend:
 .\scripts\php.ps1 artisan serve --host=127.0.0.1 --port=8000 --no-reload
 ```
 
-Abrir [la aplicación local](http://127.0.0.1:8000) o [el catálogo](http://127.0.0.1:8000/explorar). El seeder crea roles, tres categorías, 24 subcategorías y la referencia nacional de ubicaciones, sin cuentas, anuncios ni administrador predeterminado. Los enlaces de verificación y recuperación se escriben en el log privado local. Ver [operación](docs/operacion.md) para correo, colas, roles, fotografías, PostgreSQL y staging. Actualizar una instalación de fase 3 con `artisan migrate --seed` y compilación, conservando su clave y datos.
+Abrir [la aplicación local](http://127.0.0.1:8000), [el catálogo](http://127.0.0.1:8000/explorar) o [la bandeja autenticada](http://127.0.0.1:8000/cuenta/mensajes). El seeder crea roles, tres categorías, 24 subcategorías y la referencia nacional de ubicaciones, sin cuentas, anuncios ni administrador predeterminado. Los enlaces de verificación y recuperación se escriben en el log privado local. `MESSAGE_EMAIL_NOTICES=false` mantiene desactivado el correo opcional de mensajes; la bandeja funciona sin él. Ver [operación](docs/operacion.md) para correo, colas, scheduler, roles, fotografías, PostgreSQL y staging. Actualizar una instalación anterior con `artisan migrate --seed` y compilación, conservando su clave y datos.
 
 En Linux/macOS, instalar las mismas dependencias fijadas con `composer install` y `npm ci --ignore-scripts`; copiar `.env.example` solo si no existe `.env`, crear `database/database.sqlite` si falta y usar los comandos Artisan equivalentes. El instalador portable y los lanzadores están preparados para Windows.
 
@@ -60,9 +60,9 @@ No versionar `.env`, claves, bases locales, archivos privados, herramientas desc
 
 ## Documentación
 
-- [Plan por fases](PLAN_MARKETPLACE.md), [entrega de fase 4](docs/fase-4/README.md) y [base histórica de fase 3](docs/fase-3/README.md).
+- [Plan por fases](PLAN_MARKETPLACE.md), [entrega de fase 5](docs/fase-5/README.md), [fase 4](docs/fase-4/README.md) y [base histórica de fase 3](docs/fase-3/README.md).
 - [Arquitectura actual](docs/arquitectura.md), [reglas implementadas](docs/reglas-de-negocio.md), [desarrollo](docs/desarrollo.md) y [operación](docs/operacion.md).
-- [Decisión de autenticación](docs/decisiones/0001-base-laravel-y-autenticacion.md), [revisiones y fotografías](docs/decisiones/0002-anuncios-revisiones-y-fotografias.md), [procedencia geográfica](database/data/README.md) y [normas de ingeniería](AGENTS.md).
+- [Contrato de mensajería y avisos](docs/mensajeria.md), [decisión de privacidad y reportes](docs/decisiones/0003-mensajeria-privada-y-reportes.md), [autenticación](docs/decisiones/0001-base-laravel-y-autenticacion.md), [revisiones y fotografías](docs/decisiones/0002-anuncios-revisiones-y-fotografias.md), [procedencia geográfica](database/data/README.md) y [normas de ingeniería](AGENTS.md).
 - Fase 1: [alcance](docs/fase-1/alcance.md), [reglas comerciales](docs/fase-1/reglas-comerciales.md), [categorías](docs/fase-1/catalogo-categorias.md), [publicación](docs/fase-1/reglas-publicacion.md), [piloto](docs/fase-1/piloto.md), [backlog](docs/fase-1/backlog.md) y [decisiones](docs/fase-1/decisiones.md).
 - Fase 2: [entregables](docs/fase-2/README.md), [modelo completo previsto](docs/fase-2/modelo-datos.md) y [permisos previstos](docs/fase-2/permisos.md).
 

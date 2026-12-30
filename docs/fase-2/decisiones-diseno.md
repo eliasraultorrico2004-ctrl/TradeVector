@@ -1,6 +1,6 @@
 # Fase 2: decisiones y supuestos de diseño
 
-Estado: base técnica y de experiencia definida para desarrollar el diseño autorizado. Estas decisiones no cambian las reglas de publicación confirmadas ni representan funciones de producción ya implementadas.
+Estado: decisiones históricas del diseño de fase 2, sin cambiar las reglas de publicación confirmadas. Para implementación acumulada consultar [arquitectura](../arquitectura.md): la fase 5 concreta DD-05 a DD-07 mediante [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md). El diseño no constituye un despliegue de producción.
 
 | ID | Decisión de diseño | Motivo y alcance |
 | --- | --- | --- |
@@ -19,11 +19,11 @@ Estado: base técnica y de experiencia definida para desarrollar el diseño auto
 
 ## Límites que siguen pendientes
 
-Los umbrales de nuevos contactos y mensajes deberán fijarse de forma configurable antes de abrir la mensajería real. No se inventa una aprobación de estos límites. Los cupos de 20 anuncios activos y 10 solicitudes de revisión por 24 horas sí están confirmados y se conservan.
+La fase 5 fija parámetros configurables iniciales: veinte contactos/24 horas, veinte mensajes/minuto por cuenta, diez por conversación/remitente y cinco reportes/24 horas. Son decisiones técnicas revisables antes del piloto, sin atribuir aprobación comercial expresa. Los cupos de 20 anuncios activos y 10 solicitudes de revisión por 24 horas sí están confirmados y se conservan.
 
 La precisión pública de la ubicación se fija para este diseño en departamento y localidad, sin domicilio. El canal efectivo de soporte y las franjas de las sesiones de atención todavía deben determinarse. No se muestra un número, correo o horario concreto inexistente.
 
-DD-07 y DD-09 permiten diseñar estructura y permisos, pero no autorizan acceso indiscriminado a conversaciones, conservación indefinida ni borrado destructivo. Deben convertirse en políticas operativas explícitas antes de construir esos procedimientos. La fase 3 solo incorpora estados de cuenta y permisos, sin automatizar conservación, evidencias ni eliminación.
+DD-07 y DD-09 no autorizan acceso indiscriminado, conservación indefinida ni borrado destructivo. ADR 0003 concreta la revisión asignada de evidencia mínima implementada en fase 5, con conflicto de interés, 2FA, auditoría y revocación al cerrar. Conservación, anonimización y eliminación definitiva siguen pendientes; no se automatizan por haber implementado reportes.
 
 ## Consecuencias para la implementación
 

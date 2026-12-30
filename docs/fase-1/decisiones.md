@@ -22,20 +22,21 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DC-14 | Autorizar continuar con la fase 2 | Desarrollar experiencia, prototipo, modelo de datos y permisos con los supuestos documentados en fase 2. Mantener identificados los pendientes de fase 1 sin atribuirles una aprobación inexistente. |
 | DC-15 | Autorizar continuar con la fase 3 | Implementar la base Laravel y cuentas. Documentar las decisiones técnicas y los límites de integración sin dar por aprobadas políticas comerciales, proveedores ni condiciones de apertura pendientes. |
 | DC-16 | Autorizar continuar con la fase 4 | Implementar catálogo, publicación, fotografías, revisión previa y búsqueda con las reglas confirmadas, sin adelantar mensajería ni declarar abierto el piloto. |
+| DC-17 | Autorizar continuar con la fase 5 e implementar mensajería interna | Implementar conversaciones, bloqueos, reportes y avisos con decisiones técnicas explícitas en ADR 0003; no equivale a aprobar cifras comerciales, conservación ni apertura del piloto. |
 
 ## Decisiones pendientes
 
-Avance actual: el propietario autorizó expresamente la fase 4 (DC-16). Publicación, búsqueda y revisión previa se implementan conforme a las reglas confirmadas; soporte, conservación, proveedores y apertura permanecen pendientes. La autorización no implica una fecha de lanzamiento.
+Avance actual: el propietario autorizó expresamente la fase 5 (DC-17). Mensajería, bloqueos y revisión de evidencia mínima están implementados localmente según [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md). Soporte, conservación, proveedores y apertura permanecen pendientes. La autorización no implica una fecha de lanzamiento.
 
 | ID | Tema | Información o propuesta a resolver | Momento necesario |
 | --- | --- | --- | --- |
 | DP-01 | Público prioritario | Concretar los perfiles de interesados y vendedores a captar; el catálogo y las exclusiones ya están confirmados en DC-10 y DC-11. | Cierre de fase 1 |
-| DP-03 | Normas operativas restantes | Completar las reglas de contacto, bloqueo y privacidad no resueltas por RP-01 a RP-14. No reabrir las reglas de publicación ya aceptadas. | Cierre de fase 1 |
+| DP-03 | Normas operativas restantes | Fase 5 aplica contacto, bloqueo y cuotas mediante ADR 0003. Revisar parámetros técnicos y condiciones antes del piloto, sin reabrir publicación ya aceptada. | Antes de abrir el piloto |
 | DP-04 | Preparación operativa del piloto | PR-03, versión 2, define un horizonte de una semana de preparación y seis de operación con metas ajustadas a DC-13. Concretar franjas de atención, excepciones, procedimiento de pausa y canal de soporte. | Antes de abrir el piloto |
 | DP-05 | Capacidad de desarrollo y calendario | Definir dedicación al desarrollo, presupuesto disponible y fecha objetivo. Las 6 horas semanales confirmadas corresponden a operación del piloto y no deben reutilizarse como estimación de desarrollo. | Cierre de fase 1 para estimar el desarrollo |
 | DP-06 | Identidad del producto | Nombre público, imagen y comunicación del servicio. TradeVector es solo un nombre de trabajo. | Antes del diseño visual definitivo |
 | DP-07 | Datos y verificaciones | La fase 3 implementa nombre público, tipo declarado y presentación, sin identidad certificada. Resolver datos adicionales y verificaciones antes de incorporarlos. | Antes de ampliar perfiles o mostrar certificaciones |
-| DP-08 | Privacidad y evidencias | Definir acceso a mensajes reportados, conservación, cierre de cuenta y tratamiento de evidencias. | Antes de implementar moderación y eliminación |
+| DP-08 | Privacidad y evidencias | Fase 5 limita acceso al revisor asignado, sin conflicto, con 2FA, evidencia mínima y auditoría. Resolver política definitiva de privacidad, conservación, cierre de cuenta y eliminación. | Antes del piloto y de implementar eliminaciones definitivas |
 | DP-09 | Condiciones de uso | Asignar revisión de requisitos aplicables y preparar privacidad, normas y responsabilidades según las categorías elegidas. | Antes del lanzamiento |
 | DP-10 | Proveedores e integración | Versiones y base local resueltas técnicamente en la fase 3. Validar PostgreSQL, proveedor de correo, almacenamiento de anuncios y alojamiento antes de integrar servicios externos. | Antes de integrar servicios y desplegar |
 
@@ -57,7 +58,7 @@ Avance actual: el propietario autorizó expresamente la fase 4 (DC-16). Publicac
 
 ## Propuestas de producto que aún no son confirmaciones
 
-Las reglas de publicación y el catálogo quedan confirmados, incluidos correo verificado para publicar, revisión previa, precio público negociable y cupos. El propietario y su disponibilidad de operación están confirmados en DC-12 y DC-13. PR-03 es la planificación ajustada por su encargo; conserva las hipótesis y métricas de evaluación identificadas. Continúan como propuestas las reglas de mensajería no cubiertas por RP-01 a RP-14 y la actualización periódica de la bandeja. Los detalles de privacidad, conservación, franjas exactas y canal de soporte siguen pendientes.
+Las reglas de publicación y el catálogo quedan confirmados, incluidos correo verificado para publicar, revisión previa, precio público negociable y cupos. El propietario y su disponibilidad de operación están confirmados en DC-12 y DC-13. PR-03 es la planificación ajustada por su encargo; conserva las hipótesis y métricas de evaluación identificadas. DC-17 autoriza implementar mensajería; cuotas, sondeo y revisión de evidencia son decisiones técnicas documentadas en ADR 0003, no nuevas cifras comerciales confirmadas expresamente. La política definitiva de privacidad, conservación, franjas exactas y canal de soporte siguen pendientes.
 
 ## Lista de cierre de la fase 1
 

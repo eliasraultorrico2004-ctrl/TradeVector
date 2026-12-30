@@ -6,4 +6,5 @@
         @endforeach
     </ul><p class="muted">Este acceso no concede permiso para consultar conversaciones privadas ni editar perfiles ajenos.</p></section>
     @can('listings.review')<section class="panel separated"><h2>Publicación y revisión</h2><p>Inspecciona solicitudes y registra decisiones con motivo sobre su versión exacta.</p><a class="button primary" href="{{ route('reviews.index') }}">Revisar anuncios</a></section>@endcan
+    @can('reports.review')<section class="panel separated"><h2>Confianza y privacidad</h2><p>Toma casos ajenos y revisa únicamente su evidencia autorizada, sin explorar conversaciones completas.</p><a class="button primary" href="{{ route('report-reviews.index') }}">Revisar reportes</a></section>@endcan
 </x-layouts.app>

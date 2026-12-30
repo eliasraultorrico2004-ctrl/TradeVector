@@ -1,6 +1,6 @@
 # Fase 2: matriz de permisos
 
-Estado: matriz funcional del producto. Las fases 3 y 4 implementan propiedad de perfiles y anuncios, consulta pública, revisión con permiso y 2FA y protección de fotos. Mensajería, reportes y gestión integral de cuentas conservan su diseño para fases posteriores. El prototipo solo ilustra restricciones y no es una barrera de seguridad.
+Estado: matriz funcional del producto. Las fases 3 a 5 implementan propiedad, publicación, fotos, mensajería y reportes. El acceso a evidencia de reportes exige caso abierto asignado, ausencia de conflicto, permiso y 2FA; no concede acceso general a conversaciones. Gestión integral de cuentas, catálogo administrativo y métricas conservan su diseño para fases posteriores. Ver [permisos reales](../reglas-de-negocio.md). El prototipo solo ilustra restricciones y no es una barrera de seguridad.
 
 ## Matriz funcional
 

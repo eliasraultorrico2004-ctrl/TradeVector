@@ -1,6 +1,6 @@
 # Reglas de negocio implementadas
 
-Estado: reglas implementadas en fases 3 y 4. Las [reglas RP-01 a RP-14](fase-1/reglas-publicacion.md) son la especificación confirmada; los límites de automatización, suspensión y conservación se identifican expresamente.
+Estado: reglas implementadas en fases 3 a 5. Las [reglas RP-01 a RP-14](fase-1/reglas-publicacion.md) son la especificación confirmada; los límites de automatización, suspensión y conservación se identifican expresamente. Mensajería aplica las decisiones técnicas de [ADR 0003](decisiones/0003-mensajeria-privada-y-reportes.md), sin atribuirles confirmación comercial adicional.
 
 ## Cuentas
 
@@ -23,7 +23,7 @@ Estado: reglas implementadas en fases 3 y 4. Las [reglas RP-01 a RP-14](fase-1/r
 ## Funciones internas y segundo factor
 
 - Moderación dispone de `listings.review` y `reports.review`. Administración reúne los seis permisos de la matriz, pero no adquiere acceso general a mensajes ni perfiles privados.
-- La revisión previa de anuncios está implementada. Reportes, gestión integral de cuentas, edición administrativa de catálogo, roles en interfaz y métricas siguen pendientes; mostrar sus permisos no significa que esas herramientas ya existan.
+- La revisión previa de anuncios y la revisión asignada de reportes están implementadas. Gestión integral de cuentas, edición administrativa de catálogo, roles en interfaz y métricas siguen pendientes; mostrar sus permisos no significa que esas herramientas ya existan.
 - Asignar un rol requiere una operación de consola explícita sobre una cuenta existente. El seeder solo crea las definiciones de roles, sin asignarlas.
 - Cada cambio efectivo de rol deja auditoría mínima; repetir una asignación sin cambios no duplica el evento.
 - El área interna exige cuenta activa, correo verificado, rol interno, factor confirmado y desafío superado en esa sesión. Configurar 2FA durante una sesión anterior no sustituye un nuevo acceso con el factor.
@@ -31,7 +31,33 @@ Estado: reglas implementadas en fases 3 y 4. Las [reglas RP-01 a RP-14](fase-1/r
 
 ## Límites actuales
 
-No hay pagos, pedidos, inventario transaccional, conversaciones persistidas ni revisión de evidencias de mensajes. La retirada masiva al suspender y la rehabilitación coordinada corresponden a fase 6: una cuenta no operativa queda fuera del catálogo y no puede enviar o aprobar ofertas, pero modificar su estado directamente no tramita medidas motivadas sobre cada anuncio. Conservación y eliminación definitiva de cuentas siguen pendientes.
+No hay pagos, pedidos ni inventario transaccional. La retirada masiva al suspender y la rehabilitación coordinada corresponden a fase 6: una cuenta no operativa queda fuera del catálogo y no puede enviar mensajes o aprobar ofertas, pero modificar su estado directamente no tramita medidas motivadas sobre cada anuncio. Conservación y eliminación definitiva de cuentas siguen pendientes.
+
+## Conversaciones y mensajes
+
+- Una conversación corresponde a un anuncio, un comprador y su vendedor, distintos. La pareja anuncio/comprador es única y se reutiliza; no se exige perfil vendedor al comprador ni se crean conversaciones vacías.
+- Solo participantes activos y verificados acceden al historial; administradores y moderadores ajenos reciben 404. Cada acción y render Livewire repite la comprobación.
+- El contacto nuevo exige anuncio público y ambas cuentas operativas sin bloqueo. Los chats existentes continúan tras pausa, venta o retirada, salvo cuenta no operativa, bloqueo o restricción del caso.
+- El contexto conserva el título público inicial, sin recuperar revisiones ocultas ni fotos nuevas. No se expone correo o nombre privado del interlocutor.
+- Solo texto escapado de 1 a 2.000 caracteres Unicode, sin adjuntos ni edición/borrado. Cuerpo cifrado en almacenamiento mediante Laravel; no hay cifrado de extremo a extremo.
+- UUID por conversación/remitente: repetir clave y texto confirma el mismo mensaje; cambiar texto con esa clave produce 409. No duplica avisos ni consume otro cupo.
+- Límites técnicos iniciales: veinte contactos nuevos/24 horas, veinte mensajes/minuto por cuenta y diez por conversación/remitente. Se serializan por bloqueo de cuentas; son configurables y deben revisarse antes del piloto.
+- El historial se pagina por cursor estable de cincuenta entradas. Reconocer consulta solo avanza el cursor propio de esa conversación al último ID previamente mostrado, sin reconocer una llegada concurrente. «Consultado» no certifica lectura humana.
+- Un bloqueo dirigido en cualquiera de las dos direcciones impide contacto y nuevos mensajes entre esas cuentas, sin borrar historial. Solo su creador lo retira; no elimina el bloqueo contrario.
+
+## Reportes, evidencia y avisos
+
+- Se denuncia un mensaje ajeno del historial propio o un anuncio ajeno publicado, con motivo y explicación de 10–1.000 caracteres. Para anuncios se conserva la revisión denunciada; una revisión cambiada exige inspeccionar de nuevo.
+- Un caso abierto por denunciante/objetivo se reutiliza. Cinco reportes por ventana de 24 horas es el cupo técnico inicial; no impide seguir un caso existente.
+- Estados: nuevo → asignado → resuelto/desestimado. Tomar un caso exige `reports.review`, 2FA, actor distinto de denunciante y denunciado y ausencia de otro revisor asignado.
+- Solo el revisor asignado al caso abierto accede al único mensaje o revisión denunciados; cada acceso se audita. No se muestra identidad de cuenta del denunciante ni mensajes vecinos. No se garantiza eliminar datos personales escritos voluntariamente en la explicación.
+- El seguimiento propio muestra motivo y estado sin notas internas. Detalles, notas y razones de restricción se cifran; auditoría y logs no los copian.
+- Una medida motivada de contacto solo restringe la conversación del mensaje denunciado y permanece ligada a ese caso. Solo ese caso puede restaurarla; debe hacerlo antes de cerrar. No suspende cuentas ni elimina bloqueos personales.
+- Cerrar revoca acceso operativo a evidencia, sin borrarla. No hay conservación definitiva, anonimización o borrado automático; requieren política y procedimiento antes del lanzamiento.
+- Mensaje y aviso pendiente se confirman juntos; el encolado ocurre después del commit y sus fallos no borran el mensaje. El aviso solo tiene referencias, sin texto.
+- El correo opcional está desactivado por defecto. Si se habilita, es genérico y revalida estados, bloqueo, restricción, consulta y antigüedad; puede suprimirse. La reserva y recuperación evitan procesamiento simultáneo, pero SMTP ambiguo puede duplicar un aviso genérico.
+
+Ver [contrato de entradas, errores y reintentos](mensajeria.md) y [operación](operacion.md).
 
 ## Publicación y cuotas
 

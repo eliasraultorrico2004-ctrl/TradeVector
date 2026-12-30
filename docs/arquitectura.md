@@ -2,22 +2,24 @@
 
 ## Organización implementada
 
-Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y Tailwind para recursos. SQLite está operativo localmente; PostgreSQL es la integración preparada pendiente de ejecutar. Las decisiones se registran en [ADR 0001](decisiones/0001-base-laravel-y-autenticacion.md) y [ADR 0002](decisiones/0002-anuncios-revisiones-y-fotografias.md).
+Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y Tailwind para recursos. SQLite está operativo localmente; PostgreSQL es la integración preparada pendiente de ejecutar. Las decisiones se registran en [ADR 0001](decisiones/0001-base-laravel-y-autenticacion.md), [ADR 0002](decisiones/0002-anuncios-revisiones-y-fotografias.md) y [ADR 0003](decisiones/0003-mensajeria-privada-y-reportes.md).
 
 | Ubicación | Responsabilidad |
 | --- | --- |
 | `app/Actions/Fortify` | Registro sin privilegios y recuperación con revocación de sesiones. |
 | `app/Enums` | Estados, condición de producto, tipos de vendedor, motivos, roles y permisos. |
-| `app/Models` | Cuentas, catálogos, anuncios, revisiones, archivos, solicitudes, decisiones y auditoría. |
-| `app/Policies` | Propiedad de perfiles y anuncios; revisión separada y sin autorrevisión. |
+| `app/Models` | Cuentas, catálogo, anuncios, revisiones, archivos, conversaciones, mensajes, bloqueos, reportes, avisos y auditoría. |
+| `app/Policies` | Propiedad y pertenencia; revisión separada, asignación y ausencia de conflicto de interés. |
 | `app/Services/Listings` | Contrato de contenido, flujo transaccional, consulta pública y procesamiento de fotos. |
+| `app/Services/Messaging` | Acceso repetido, mensajes y cuotas transaccionales, bloqueos, reportes, evidencia mínima y encolado de avisos. |
+| `app/Jobs`, `app/Notifications` | Entrega opcional genérica, revalidación, reserva temporal y reintentos sin texto en payload. |
 | `app/Support` | Precio exacto en centavos, fechas UTC del dominio y acreditación común de 2FA. |
 | `app/Http` | Coordinación de formularios, consultas, imágenes autorizadas y middleware de seguridad. |
-| `app/Livewire` | Edición del perfil con autorización repetida al guardar. |
+| `app/Livewire` | Perfil, bandeja e historial con autorización en cada acción y render; cursores e intentos bloqueados. |
 | `app/Providers` | Fortify y gates explícitos sin bypass global de administrador. |
-| `app/Console/Commands` | Asignación y revocación de roles con auditoría. |
+| `app/Console/Commands` | Roles auditados y recuperación acotada de avisos pendientes. |
 | `resources/views`, `resources/js`, `lang` | Interfaz en español y ayudas de selectores dependientes; el servidor sigue siendo la autoridad. |
-| `database` | Siete migraciones, fixtures y seeders de roles, categorías y ubicaciones nacionales. |
+| `database` | Ocho migraciones, fixtures y seeders de roles, categorías y ubicaciones nacionales. |
 | `tests` | Contratos HTTP, binarios, integridad y dos procesos SQLite con datos aislados. |
 
 ## Datos actuales
@@ -30,7 +32,11 @@ Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y 
 
 `media_assets` conserva rutas privadas generadas por el servidor; `listing_images` ordena activos por revisión y la posición cero es portada. `review_requests` conserva cada envío; un índice parcial impide dos solicitudes pendientes por anuncio. `moderation_actions` registra responsable, estados y motivo; una corrección añade otra actuación. `audit_events` conserva referencias de cambios sensibles, sin copiar descripciones, fotos o secretos.
 
-Sesiones, caché y trabajos usan tablas. Las claves foráneas restringen borrados implícitos. No hay eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) conserva como diseño futuro conversaciones, bloqueos, reportes, notificaciones y métricas.
+`conversations` es única por anuncio/comprador y conserva vendedor, título público inicial, actividad, primera respuesta y restricción vinculada a un caso. `conversation_participants` limita roles a comprador/vendedor distintos y relaciona el cursor con un mensaje de esa misma conversación. La aplicación inserta exactamente dos miembros atómicamente; restricciones únicas impiden un tercer rol o participante. `messages` exige remitente participante y clave UUID única por conversación/remitente; su cuerpo es inmutable y cifrado.
+
+`user_blocks` conserva bloqueos dirigidos únicos. `reports` referencia un mensaje o una revisión específica de anuncio, con índice único parcial para casos abiertos por denunciante/objetivo, asignación y estado. `report_actions` acumula actuaciones. Detalles, notas y motivos privados usan casts cifrados; `audit_events` no copia esos textos. `message_alerts` es la salida persistida con referencias y destinatario, estado terminal, reserva y token; no contiene texto privado.
+
+Sesiones, caché y trabajos usan tablas. Las claves foráneas restringen borrados implícitos. No hay eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) conserva como diseño las métricas y la operación integral pendiente; el contrato real de mensajería está en [su documentación](mensajeria.md).
 
 ## Flujos de acceso
 
@@ -48,8 +54,18 @@ Editar una oferta publicada crea otra instantánea y la retira del catálogo en 
 
 Los instantes de anuncios, solicitudes y moderación son UTC y se presentan en Bolivia. La auditoría compartida de cuentas mantiene su convención anterior para evitar reinterpretar registros históricos sin migración.
 
-## Límites e infraestructura
+## Contacto, evidencia y avisos
+
+`MessagingWorkflow` valida texto y clave, bloquea ambas cuentas por ID ascendente → anuncio cuando corresponde → conversación y dependencias. Revalida pertenencia, operatividad, visibilidad para contacto nuevo, bloqueos, restricciones y ventanas móviles. Un reintento confirmado devuelve el mismo mensaje sin otro consumo. El primer mensaje, dos participantes y aviso se confirman en una transacción; las referencias compuestas impiden cruzar remitentes, anuncio y cursores. `MessagingTransaction` registra solo SQLSTATE ante fallo final, sin SQL privado.
+
+Livewire reautoriza en cada render y acción. La página carga cincuenta entradas por cursor de ID, no offset. El sondeo visible reconoce el ID del DOM anterior y después presenta novedades. El cursor monotónico no acredita lectura humana. La bandeja consulta pertenencia en SQL y calcula pendientes sobre el cursor propio; el personal no tiene bypass.
+
+`ReportWorkflow` recibe denuncias con objetivo derivado por servidor. Solo el revisor asignado, sin conflicto, permiso y desafío 2FA accede al único mensaje o revisión denunciados; audita antes de recuperar evidencia. Las imágenes tienen una ruta por caso con autorización repetida. Cerrar revoca ese acceso y exige restaurar antes una restricción temporal de contacto aplicada por el propio caso.
+
+El dispatcher actúa después del commit y no mantiene el bloqueo mientras encola. `SendMessageAlert` usa un ID, reserva con token, revalida y descarta avisos leídos, antiguos o inelegibles; el envío se realiza fuera de la transacción. Un comando programado recupera fallos de encolado. El correo genérico está deshabilitado inicialmente; no hay dependencia de SMTP para confirmar mensajes. Ver [contratos, errores y reintentos](mensajeria.md).
+
+## Infraestructura y pendientes
 
 El correo local usa log y no hay SMTP externo configurado. El disco `listing_media` es privado, sin rutas temporales automáticas. Sus límites y configuración están en [operación](operacion.md). No hay pagos, pedidos o inventario transaccional.
 
-La revisión semántica de fotos, datos privados, duplicados y productos excluidos es humana. La retirada masiva al suspender, reportes, soporte y conservación definitiva requieren fase 6 y decisiones pendientes. La mensajería se implementará en fase 5. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [entrega de fase 4](fase-4/README.md).
+La revisión semántica de fotos, datos privados, duplicados y productos excluidos es humana. La retirada masiva al suspender, gestión integral de cuentas, soporte y conservación definitiva requieren fase 6 y decisiones pendientes. La clave del entorno permite descifrar mensajes y debe incluirse en la recuperación segura; no hay cifrado de extremo a extremo. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [entrega de fase 5](fase-5/README.md).

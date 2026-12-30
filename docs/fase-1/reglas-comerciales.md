@@ -1,6 +1,6 @@
 # Fase 1: reglas comerciales y operativas
 
-Estado: especificación con decisiones confirmadas y pendientes expresos. El catálogo y las reglas RP-01 a RP-14 están confirmados por el propietario; las propuestas de mensajería no cubiertas por esa aceptación y las políticas de privacidad siguen pendientes. No describe reglas implementadas ni sustituye la definición de condiciones de uso. Las confirmaciones se registran en [decisiones](decisiones.md).
+Estado: especificación con decisiones confirmadas y pendientes expresos. El catálogo y las reglas RP-01 a RP-14 están confirmados por el propietario. La fase 5 autorizada aplica mensajería mediante decisiones técnicas de [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md), sin atribuirles confirmación comercial adicional. Las [reglas implementadas](../reglas-de-negocio.md) son el inventario actual; este documento no sustituye condiciones de uso. Las confirmaciones se registran en [decisiones](decisiones.md).
 
 ## Modelo comercial confirmado
 
@@ -29,6 +29,8 @@ No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usu
 
 ## Mensajería
 
+Las propuestas siguientes se implementaron técnicamente en fase 5: conversación única, texto de hasta 2.000 caracteres, continuación del historial, bloqueos y avisos opcionales. Cuotas y sondeo se detallan en ADR 0003; son parámetros iniciales revisables, no nuevas cifras comerciales confirmadas. Conservación definitiva y soporte siguen pendientes.
+
 - RN-12. Una conversación se vincula a un anuncio y a dos cuentas distintas: interesado y vendedor. Se propone reutilizar la conversación existente para la misma combinación y evitar conversaciones con uno mismo.
 - RN-13. El servidor verifica participantes y permisos en cada acceso y envío. Conocer un identificador o una URL no concede acceso a mensajes privados.
 - RN-14. El MVP admite texto. No admite archivos, llamadas ni conversaciones grupales. No se garantiza respuesta inmediata del vendedor.
@@ -38,6 +40,8 @@ No se generarán pedidos, cargos ni liquidaciones por las operaciones de los usu
 - RN-18. Aplicar límites configurables de publicaciones, conversaciones y mensajes para controlar spam. RP-08 establece los cupos confirmados de anuncios y solicitudes de revisión; los umbrales de conversaciones y mensajes siguen pendientes según capacidad y datos del piloto.
 
 ## Privacidad, reportes y soporte
+
+La fase 5 permite reportar mensajes ajenos del historial propio y anuncios públicos ajenos; el reporte de perfiles sigue previsto. La revisión exige caso asignado, ausencia de conflicto, permiso y 2FA; solo expone el mensaje o revisión denunciados y audita cada acceso. No concede exploración de chats. El detalle de entrada, restricciones temporales y cierre está en [el contrato](../mensajeria.md).
 
 - RN-19. Los perfiles públicos no exponen correo, teléfono ni dirección exacta por defecto. La precisión de la ubicación pública se definirá en el diseño respetando la cobertura nacional confirmada y la privacidad del usuario.
 - RN-20. Los avisos de nuevos mensajes no incluirán el texto privado en correos ni vistas públicas; remitirán al usuario autenticado a su bandeja.

@@ -1,6 +1,6 @@
 # Fase 2: modelo de datos propuesto
 
-Estado: diseño relacional completo previsto, no inventario exacto de tablas. Las fases 3 y 4 implementan cuentas, catálogos, anuncios, revisiones, imágenes, solicitudes, decisiones e infraestructura; ver [modelo actual](../arquitectura.md). Conversaciones, reportes y métricas siguen previstos. PostgreSQL es la integración pendiente de ejecutar; SQLite está operativo. Los nombres técnicos siguen convenciones de Laravel y sus contratos se documentan en español.
+Estado: diseño relacional completo previsto, no inventario exacto de tablas. Las fases 3 a 5 implementan cuentas, catálogo, anuncios, revisiones, imágenes, solicitudes, conversaciones, mensajes, bloqueos, reportes, avisos e infraestructura; ver [modelo actual](../arquitectura.md). Las métricas y la operación integral siguen previstas; nombres y detalles de este diseño pueden diferir del esquema real. PostgreSQL es la integración pendiente de ejecutar; SQLite está operativo. Los nombres técnicos siguen convenciones de Laravel y sus contratos se documentan en español.
 
 ## Relaciones principales
 

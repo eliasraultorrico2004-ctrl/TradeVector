@@ -1,0 +1,4 @@
+<x-layouts.app title="Mis reportes">
+    <section class="page-heading"><p class="eyebrow">Seguimiento privado</p><h1>Mis reportes.</h1><p>Solo se muestra el estado de tus casos. Las notas internas y la identidad del revisor permanecen fuera de esta vista.</p></section>
+    <div class="managed-list">@forelse ($reports as $report)<article class="panel"><span class="badge">{{ $report->statusLabel() }}</span><h2>{{ $report->target_type === 'message' ? 'Mensaje denunciado' : 'Anuncio denunciado' }}</h2><p>{{ $report->reason_code->label() }} · Referencia {{ substr($report->public_id, 0, 8) }}</p><time>{{ $report->created_at->setTimezone('America/La_Paz')->format('d/m/Y H:i') }}</time></article>@empty<p class="panel empty-state">Todavía no has enviado reportes.</p>@endforelse</div><div class="pagination">{{ $reports->links() }}</div><a href="{{ route('messages.index') }}">Volver a mis mensajes</a>
+</x-layouts.app>

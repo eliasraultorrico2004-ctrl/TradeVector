@@ -30,7 +30,31 @@ PHP necesita GD con soporte WebP y Fileinfo, declarados en Composer. Configurar 
 
 Las fotos se procesan durante el formulario; no hay worker adicional ni limpieza automática de originales o historial. Definir conservación y borrado antes del piloto. Al eliminar un borrador nunca enviado se confirma primero la base y luego se limpian archivos sin referencias. Un fallo de disco requiere revisar objetos huérfanos, sin borrar carpetas por antigüedad ignorando sus vínculos.
 
-Para actualizar desde fase 3, conservar `.env` y `APP_KEY`, ejecutar `artisan migrate --seed` y compilar. La migración añade catálogos, revisiones, fotos y decisiones sin borrar cuentas. Los seeders no crean anuncios ni asignan roles. Ver el [recorrido de fase 4](fase-4/README.md).
+Para actualizar desde una fase anterior, conservar `.env` y `APP_KEY`, ejecutar `artisan migrate --seed` y compilar. Las migraciones añaden catálogo y mensajería sin borrar cuentas. Los seeders no crean anuncios, mensajes ni asignan roles. Ver el [recorrido de fase 5](fase-5/README.md).
+
+## Mensajería y correo opcional
+
+La bandeja y las conversaciones funcionan sin correo. `MESSAGE_EMAIL_NOTICES=false` es el valor inicial en `config/tradevector.php` y las plantillas; los avisos pendientes se conservan sin encolarse. Los límites de contacto, mensajes, reportes, sondeo y antigüedad son parámetros técnicos en esa configuración. No modificar cuotas sin revisar pruebas y capacidad de atención.
+
+Para habilitar avisos genéricos, configurar y comprobar primero el transporte de correo, activar la variable y limpiar caché de configuración si procede. Mantener un worker y, en otra terminal local, el scheduler:
+
+```powershell
+.\scripts\php.ps1 artisan schedule:work
+```
+
+La tarea registrada ejecuta cada minuto `app:dispatch-message-alerts --limit=100`, sin solaparse durante cinco minutos. Para una recuperación manual acotada:
+
+```powershell
+.\scripts\php.ps1 artisan app:dispatch-message-alerts --limit=100
+```
+
+El comando admite de 1 a 1.000 avisos por ejecución. Un pendiente puede reencolarse tras cinco minutos o al vencer su reserva. El job reserva por 120 segundos, tiene timeout de 30 segundos y tres intentos con backoff de 10/60/300 segundos; en Linux el timeout debe ser menor que `retry_after`. El worker revalida ambas cuentas, bloqueo, restricción, consulta y antigüedad de 24 horas y suprime avisos inelegibles. Un SMTP ambiguo puede duplicar el correo genérico, sin duplicar el mensaje. No se ha configurado ni comprobado SMTP externo.
+
+En Linux se necesita la invocación habitual de `php artisan schedule:run` cada minuto por el programador del servidor y supervisión/reinicio del worker tras despliegues. No se ha instalado un programador permanente en este equipo. `queue:retry` por sí solo no sustituye revisar los pendientes de `message_alerts`; ambos caminos son repetibles por ID. Revisar antigüedad y fallos sin copiar texto privado a incidencias. Los detalles del contrato están en [mensajería](mensajeria.md).
+
+Los mensajes, detalles de reportes, notas y motivos privados están cifrados con APP_KEY mediante Laravel. La base por sí sola no basta para recuperarlos: custodiar copia segura y separada de la clave del entorno, probar descifrado en restauración y no ejecutar `key:generate` sobre datos existentes. Es cifrado de almacenamiento, no de extremo a extremo. No habilitar trazas o analítica que capturen cuerpos, explicaciones o bindings SQL privados. No existe limpieza automática por antigüedad ni política definitiva de conservación.
+
+El revisor toma un caso desde **Área interna → Revisar reportes** con permiso y 2FA; no puede involucrarle. Solo obtiene evidencia del objetivo denunciado, con auditoría de acceso. Para mantener una restricción de contacto, conservar el caso asignado; restaurarla antes de cerrar. Un operador único no puede revisar casos propios: necesita una persona distinta autorizada o mantenerlos sin resolver hasta definir cobertura. Esto no constituye atención permanente ni resuelve el canal de apelación pendiente.
 
 ## PostgreSQL local opcional
 

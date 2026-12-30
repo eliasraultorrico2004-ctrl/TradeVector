@@ -3,10 +3,14 @@
 namespace App\Providers;
 
 use App\Enums\Permission;
+use App\Models\Conversation;
 use App\Models\Listing;
+use App\Models\Report;
 use App\Models\SellerProfile;
 use App\Models\User;
+use App\Policies\ConversationPolicy;
 use App\Policies\ListingPolicy;
+use App\Policies\ReportPolicy;
 use App\Policies\SellerProfilePolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -26,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(SellerProfile::class, SellerProfilePolicy::class);
         Gate::policy(Listing::class, ListingPolicy::class);
+        Gate::policy(Conversation::class, ConversationPolicy::class);
+        Gate::policy(Report::class, ReportPolicy::class);
         Gate::define('staff.access', fn (User $user): bool => $user->isActive() && $user->hasVerifiedEmail() && $user->isStaff());
 
         foreach (Permission::cases() as $permission) {

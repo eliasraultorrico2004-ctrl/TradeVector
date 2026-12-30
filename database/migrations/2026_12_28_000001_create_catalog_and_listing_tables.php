@@ -139,7 +139,8 @@ return new class extends Migration
         Schema::dropIfExists('review_requests');
         Schema::dropIfExists('listing_images');
         Schema::dropIfExists('media_assets');
-        Schema::table('listings', fn (Blueprint $table) => $table->dropForeign('listing_current_revision_owner'));
+        // SQLite necesita columnas para reconstruir la tabla; PostgreSQL utiliza el nombre explícito de la restricción.
+        Schema::table('listings', fn (Blueprint $table) => $table->dropForeign(DB::getDriverName() === 'sqlite' ? ['id', 'current_revision_id'] : 'listing_current_revision_owner'));
         Schema::dropIfExists('listing_revisions');
         Schema::dropIfExists('listings');
         Schema::dropIfExists('localities');

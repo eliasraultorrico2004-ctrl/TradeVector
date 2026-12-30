@@ -1,6 +1,6 @@
 # Fase 1: alcance del MVP y mapa de actores
 
-Estado: definición con pendientes identificados. Este documento describe el alcance del producto; el subconjunto ya implementado se registra en [fase 4](../fase-4/README.md).
+Estado: definición con pendientes identificados. Este documento describe el alcance del producto; el subconjunto ya implementado se registra en [fase 5](../fase-5/README.md).
 
 ## Decisiones confirmadas por el propietario
 
@@ -27,7 +27,7 @@ La cobertura nacional se refiere a la publicación, consulta y contacto dentro d
 
 El [catálogo confirmado](catalogo-categorias.md) organiza cada categoría en ocho subcategorías con ejemplos, reglas para resolver solapamientos e información específica del producto. Las [reglas de publicación confirmadas](reglas-publicacion.md) concretan campos obligatorios, precio y negociación, fotos, condiciones admitidas, exclusiones, cupos, revisión previa y transiciones de estado.
 
-Estas definiciones fueron aceptadas expresamente por el propietario y se registran en DC-10 y DC-11. Cuentas, perfiles, publicación y catálogo persistido están implementados en la fase 4; la mensajería corresponde a la siguiente fase. La primera versión prevista permite describir detalles específicos de cada categoría en texto, sin inventario transaccional ni formularios de variantes de una tienda.
+Estas definiciones fueron aceptadas expresamente por el propietario y se registran en DC-10 y DC-11. Cuentas, perfiles, publicación y catálogo persistido están implementados desde fase 4; fase 5 añade mensajería, bloqueos y reportes. La primera versión permite describir detalles específicos de cada categoría en texto, sin inventario transaccional ni formularios de variantes de una tienda.
 
 ## Actores y responsabilidades propuestas
 
@@ -36,7 +36,7 @@ Estas definiciones fueron aceptadas expresamente por el propietario y se registr
 | Visitante | Buscar y consultar anuncios y perfiles públicos | Sin acceso a mensajes privados ni a datos de contacto privados |
 | Usuario registrado | Gestionar su cuenta, contactar, responder, bloquear y reportar | Solo accede a sus conversaciones y recursos autorizados |
 | Vendedor particular o empresa | Publicar y gestionar sus anuncios y disponibilidad | No modifica anuncios de otros usuarios; el tipo de perfil no acredita verificación |
-| Moderador | Revisar anuncios y reportes, aplicar medidas documentadas | Acceso limitado a lo necesario para su función; acceso a mensajes reportados según política pendiente |
+| Moderador | Revisar anuncios y reportes, aplicar medidas documentadas | Evidencia mínima del caso asignado, sin conflicto, con permiso, 2FA y auditoría; política definitiva de conservación pendiente |
 | Administrador | Gestionar categorías, permisos y configuración operativa | Acciones sensibles registradas; permisos mínimos necesarios |
 
 Un mismo usuario podrá comprar y vender. No se propone exigir dos cuentas distintas. El propietario será el operador único del piloto, incluidas las funciones de soporte, moderación y administración, según el [plan del piloto](piloto.md). Su disponibilidad confirmada es de 2 horas diarias de lunes a miércoles; falta concretar las franjas. La cobertura nacional del catálogo no implica atención humana todos los días.
@@ -64,7 +64,7 @@ Carrito, checkout, pagos de productos, comisiones por venta, facturación de com
 3. Cierre: vendedor marca el anuncio como vendido o lo pausa → deja de admitir nuevas conversaciones → participantes conservan su conversación conforme a la política de conservación pendiente.
 4. Incidencia: reporte de anuncio, usuario o mensaje → revisión por moderación → decisión motivada → comunicación al afectado y posibilidad de revisión según procedimiento pendiente.
 
-La revisión previa y la retirada del catálogo al cerrar un anuncio están confirmadas en las reglas de publicación. El detalle de acceso y conservación de conversaciones existentes sigue sujeto a las políticas pendientes, identificadas en [reglas comerciales](reglas-comerciales.md).
+La revisión previa y la retirada del catálogo al cerrar un anuncio están confirmadas en las reglas de publicación. La fase 5 permite continuar conversaciones existentes salvo bloqueo, cuenta no operativa o restricción del caso. Acceso y evidencia mínima se implementan según [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md); conservación y procedimientos definitivos de soporte siguen pendientes en [reglas comerciales](reglas-comerciales.md).
 
 ## Indicadores del piloto
 

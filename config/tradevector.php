@@ -7,6 +7,12 @@ use App\Enums\StaffRole;
 return [
     'currency' => 'BOB',
     'country' => 'BO',
+    // Protecciones técnicas iniciales de mensajería; revisar con datos del piloto antes de abrirlo.
+    'messaging' => [
+        'max_length' => 2000, 'messages_per_minute' => 20, 'conversation_messages_per_minute' => 10,
+        'new_conversations_24h' => 20, 'reports_24h' => 5, 'poll_seconds' => 10, 'page_size' => 50,
+        'email_notices' => (bool) env('MESSAGE_EMAIL_NOTICES', false), 'notice_max_age_hours' => 24,
+    ],
     'listings' => [
         'title_min' => 10, 'title_max' => 100, 'description_min' => 50, 'description_max' => 5000,
         'max_active' => 20, 'max_reviews_24h' => 10, 'min_images' => 1, 'max_images' => 8,

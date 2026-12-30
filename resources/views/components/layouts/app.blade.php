@@ -18,6 +18,7 @@
             @auth
                 <a href="{{ route('dashboard') }}">Mi cuenta</a>
                 <a href="{{ route('listings.index') }}">Mis anuncios</a>
+                <a href="{{ route('messages.index') }}">Mensajes</a>
                 <a href="{{ route('security') }}">Seguridad</a>
                 @can('staff.access')<a href="{{ route('staff.dashboard') }}">Área interna</a>@endcan
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-button" type="submit">Cerrar sesión</button></form>

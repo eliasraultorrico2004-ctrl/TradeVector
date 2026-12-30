@@ -1,0 +1,9 @@
+<x-messaging-poll>
+    <section class="page-heading"><p class="eyebrow">Contacto interno, sin compartir tu correo</p><h1>Mis mensajes.</h1><p>Solo tú y el interlocutor autorizado podéis consultar cada conversación. Los mensajes se guardan antes de enviar cualquier aviso.</p><div class="actions"><button class="button" type="button" wire:click="refreshMessages" wire:loading.attr="disabled">Actualizar bandeja</button><a class="button" href="{{ route('reports.mine') }}">Mis reportes</a></div></section>
+    <p class="notice" wire:offline>Sin conexión. Los mensajes ya guardados se mantienen; vuelve a conectar antes de enviar.</p>
+    <div class="inbox-list">@forelse ($conversations as $conversation)
+        @php($peer = $conversation->participants->firstWhere('user_id', '!=', auth()->id()))
+        <article class="panel inbox-item" wire:key="conversation-{{ $conversation->id }}"><a href="{{ route('messages.show', $conversation) }}"><div class="inbox-item-heading"><h2>{{ $conversation->listing_title_snapshot }}</h2>@if ($conversation->unread_count)<span class="unread-badge">{{ $conversation->unread_count }} sin consultar</span>@endif</div><p>{{ $peer?->user?->sellerProfile?->public_name ?? 'Persona interesada' }} · Conversación {{ substr($conversation->public_id, 0, 8) }}</p><p class="inbox-preview">{{ \Illuminate\Support\Str::limit($conversation->lastMessage?->body ?? '', 110) }}</p><time datetime="{{ $conversation->last_message_at->toIso8601String() }}">{{ $conversation->last_message_at->setTimezone('America/La_Paz')->format('d/m/Y H:i') }}</time></a></article>
+    @empty<section class="panel empty-state"><h2>Tus conversaciones empezarán aquí.</h2><p>Abre un anuncio publicado y utiliza «Contactar al vendedor» para enviar tu primera consulta.</p><a class="button primary" href="{{ route('catalog.index') }}">Explorar anuncios</a></section>@endforelse</div>
+    <div class="pagination">{{ $conversations->links() }}</div>
+</x-messaging-poll>

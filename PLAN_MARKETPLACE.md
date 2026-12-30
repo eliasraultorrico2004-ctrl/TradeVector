@@ -12,7 +12,8 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - Fase 2: entregables de diseño y prototipo preparados y verificados; revisión visual del propietario pendiente.
 - Fase 3: base Laravel y cuentas implementadas y verificadas localmente; integración PostgreSQL, CI remoto, SMTP y despliegue pendientes.
 - Fase 4: publicación, revisión previa, fotografías y búsqueda implementadas y verificadas localmente; límites remotos documentados.
-- Fases 5–8: pendientes.
+- Fase 5: mensajería, bloqueos, reportes y avisos opcionales implementados y verificados localmente; privacidad y operación de apertura pendientes.
+- Fases 6–8: pendientes.
 - [Alcance, actores y recorridos](docs/fase-1/alcance.md).
 - [Reglas comerciales y pendientes operativos](docs/fase-1/reglas-comerciales.md).
 - [Catálogo de categorías y subcategorías confirmado](docs/fase-1/catalogo-categorias.md).
@@ -23,6 +24,7 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - [Diseño y validación de la fase 2](docs/fase-2/README.md).
 - [Implementación y límites de la fase 3](docs/fase-3/README.md).
 - [Implementación y límites de la fase 4](docs/fase-4/README.md).
+- [Implementación y límites de la fase 5](docs/fase-5/README.md).
 - [Prototipo navegable](prototipo/index.html).
 
 ## Fase 1. Definición del negocio y alcance
@@ -69,7 +71,9 @@ Cierre: un usuario publica un anuncio, otro lo encuentra y ningún vendedor pued
 
 Implementar conversaciones privadas vinculadas al anuncio, mensajes de texto persistidos, bandeja de entrada, avisos de mensajes y controles contra abuso. Incorporar bloqueo de usuarios y reporte de mensajes o anuncios.
 
-Para el MVP se propone actualización periódica de mensajes; la necesidad de conexiones en tiempo real se decidirá en el diseño técnico. Los archivos adjuntos y las llamadas quedan fuera del alcance inicial.
+Implementado localmente: conversaciones únicas por anuncio/comprador, texto cifrado en almacenamiento, bandeja, cursores de consulta, sondeo visible cada diez segundos, bloqueo en ambas direcciones, cuotas transaccionales y reintentos sin duplicados. Reportes de anuncios y mensajes con asignación, permiso, 2FA, evidencia mínima y auditoría. Avisos genéricos mediante salida persistida y cola después del commit; el correo está desactivado por defecto. La suite acumulada comprende 125 pruebas de Laravel y 14 del prototipo. Ver [entrega](docs/fase-5/README.md) y [contrato](docs/mensajeria.md).
+
+Se comprobó en navegador contacto, respuesta, bloqueo/desbloqueo, cursores, vista móvil y cierre de reporte con cuentas ficticias aisladas. Los archivos adjuntos y las llamadas quedan fuera del alcance inicial. SMTP externo, conservación y procedimientos de apertura siguen pendientes; implementar la fase no abre el piloto.
 
 Entregable: contacto interno entre comprador y vendedor, con controles de acceso y moderación.
 
