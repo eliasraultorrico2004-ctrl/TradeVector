@@ -9,6 +9,9 @@
 }
 
 /* Identidad provisional compartida por la portada y las áreas de cuenta. Sin fuentes externas. */
+.secret-wrap,.preserve-text { overflow-wrap:anywhere; }
+.page-heading h1,.panel h2 { overflow-wrap:anywhere; }
+.dashboard-grid>*,.category-grid>* { min-width:0; }
 :root { color-scheme: light; --paper:#f6f6f0; --ink:#1d322d; --green:#174b40; --line:#d8e0d4; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-sans); line-height:1.6; }
 * { box-sizing:border-box; }

@@ -1,6 +1,6 @@
 # Fase 5: mensajería interna y confianza
 
-Estado: implementación local con pruebas automatizadas. No hay despliegue remoto, correo SMTP verificado o apertura del piloto. Los usuarios, anuncios y mensajes de comprobación pertenecen a entornos aislados.
+Registro histórico de la fase 5: implementación local con pruebas automatizadas. Las cifras y pendientes siguientes describen esa entrega. La [fase 6](../fase-6/README.md) añade cuentas, soporte, triaje, operación y métricas; el [README actual](../../README.md) recoge el estado acumulado. No hay despliegue remoto, SMTP verificado o apertura del piloto.
 
 ## Funcionalidades
 

@@ -15,6 +15,7 @@
         <a class="brand" href="{{ route('home') }}"><span aria-hidden="true">↗</span>Trade<strong>Vector</strong><small>Bolivia</small></a>
         <nav aria-label="Navegación principal">
             <a href="{{ route('catalog.index') }}">Explorar</a>
+            <a href="{{ route('support.index') }}">Soporte</a>
             @auth
                 <a href="{{ route('dashboard') }}">Mi cuenta</a>
                 <a href="{{ route('listings.index') }}">Mis anuncios</a>

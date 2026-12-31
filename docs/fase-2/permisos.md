@@ -1,6 +1,6 @@
 # Fase 2: matriz de permisos
 
-Estado: matriz funcional del producto. Las fases 3 a 5 implementan propiedad, publicación, fotos, mensajería y reportes. El acceso a evidencia de reportes exige caso abierto asignado, ausencia de conflicto, permiso y 2FA; no concede acceso general a conversaciones. Gestión integral de cuentas, catálogo administrativo y métricas conservan su diseño para fases posteriores. Ver [permisos reales](../reglas-de-negocio.md). El prototipo solo ilustra restricciones y no es una barrera de seguridad.
+Estado: matriz funcional del producto, ampliada por fase 6 con `support.manage` y `operations.manage`. Cuentas, soporte, incidencias y métricas ya están implementados; catálogo y roles en interfaz siguen previstos. Evidencia de reportes exige caso abierto asignado, ausencia de conflicto, permiso y 2FA; no concede acceso general a conversaciones. Ver [permisos reales](../reglas-de-negocio.md) y [ADR 0004](../decisiones/0004-operacion-del-piloto.md). El prototipo solo ilustra restricciones y no es una barrera de seguridad.
 
 ## Matriz funcional
 

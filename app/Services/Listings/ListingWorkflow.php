@@ -12,6 +12,7 @@ use App\Models\MediaAsset;
 use App\Models\ModerationAction;
 use App\Models\ReviewRequest;
 use App\Models\User;
+use App\Services\Operations\OperationalGate;
 use App\Support\BobAmount;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -306,6 +307,8 @@ class ListingWorkflow
     /** Inserta una solicitud nueva sin reutilizar ni borrar consumos anteriores de la ventana. */
     private function requestReview(User $owner, Listing $listing, CarbonImmutable $now): ReviewRequest
     {
+        app(OperationalGate::class)->ensureAllowed('submissions');
+
         return ReviewRequest::create(['listing_id' => $listing->id, 'revision_id' => $listing->current_revision_id, 'requested_by' => $owner->id, 'status' => 'pending', 'submitted_at' => $now]);
     }
 

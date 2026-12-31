@@ -9,6 +9,7 @@ use App\Models\Listing;
 use App\Models\Message;
 use App\Models\Report;
 use App\Models\ReportAction;
+use App\Models\ReportEvaluation;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -117,7 +118,7 @@ class ReportWorkflow
      */
     public function decide(User $actor, Report $report, array $input): Report
     {
-        $data = Validator::make($input, ['action' => ['required', Rule::in(['resolve', 'dismiss', 'restrict', 'restore'])], 'note' => ['required', 'string', 'min:10', 'max:1000']])->validate();
+        $data = Validator::make($input, ['action' => ['required', Rule::in(['triage', 'resolve', 'dismiss', 'restrict', 'restore'])], 'note' => ['required', 'string', 'min:10', 'max:1000'], 'priority' => ['required_if:action,triage', 'nullable', Rule::in(['low', 'normal', 'high', 'critical'])]])->validate();
 
         return $this->transactions->run(function () use ($actor, $report, $data): Report {
             $conversation = null;
@@ -129,7 +130,11 @@ class ReportWorkflow
             $current = Report::query()->lockForUpdate()->findOrFail($report->id);
             Gate::forUser($actor->fresh())->authorize('evidence', $current);
             $target = $current->status;
-            if (in_array($data['action'], ['restrict', 'restore'], true)) {
+            if ($data['action'] === 'triage') {
+                // La primera evaluación es distinta de tomar el caso y no se reescribe al corregir otras actuaciones.
+                abort_if($current->evaluation()->exists(), 409, 'Este caso ya tiene primera evaluación registrada.');
+                ReportEvaluation::create(['report_id' => $current->id, 'actor_id' => $actor->id, 'priority' => $data['priority'], 'evaluated_at' => CarbonImmutable::now('UTC')]);
+            } elseif (in_array($data['action'], ['restrict', 'restore'], true)) {
                 abort_unless($conversation, 422, 'La medida de contacto solo corresponde a un mensaje denunciado.');
                 if ($data['action'] === 'restrict') {
                     abort_if($conversation->restricted_at && $conversation->restricted_report_id !== $current->id, 409, 'Existe una medida de otro caso que no puedes sustituir.');
@@ -140,6 +145,7 @@ class ReportWorkflow
                 }
             } else {
                 abort_if($conversation && $conversation->restricted_report_id === $current->id, 409, 'Restaura el contacto antes de cerrar este caso o conserva el caso abierto mientras se tramitan otras medidas.');
+                abort_unless($current->evaluation()->exists(), 409, 'Registra primero una evaluación con prioridad.');
                 $target = $data['action'] === 'resolve' ? 'resolved' : 'dismissed';
                 $current->update(['status' => $target, 'resolved_at' => CarbonImmutable::now('UTC')]);
             }

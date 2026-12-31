@@ -13,7 +13,8 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - Fase 3: base Laravel y cuentas implementadas y verificadas localmente; integración PostgreSQL, CI remoto, SMTP y despliegue pendientes.
 - Fase 4: publicación, revisión previa, fotografías y búsqueda implementadas y verificadas localmente; límites remotos documentados.
 - Fase 5: mensajería, bloqueos, reportes y avisos opcionales implementados y verificados localmente; privacidad y operación de apertura pendientes.
-- Fases 6–8: pendientes.
+- Fase 6: cuentas, triaje, soporte, incidencias, pausas y métricas implementados y verificados localmente; horario confirmado y límites operativos documentados.
+- Fases 7–8: pendientes.
 - [Alcance, actores y recorridos](docs/fase-1/alcance.md).
 - [Reglas comerciales y pendientes operativos](docs/fase-1/reglas-comerciales.md).
 - [Catálogo de categorías y subcategorías confirmado](docs/fase-1/catalogo-categorias.md).
@@ -25,15 +26,16 @@ Estas decisiones sustituyen el supuesto inicial de un marketplace con carrito, p
 - [Implementación y límites de la fase 3](docs/fase-3/README.md).
 - [Implementación y límites de la fase 4](docs/fase-4/README.md).
 - [Implementación y límites de la fase 5](docs/fase-5/README.md).
+- [Implementación y límites de la fase 6](docs/fase-6/README.md).
 - [Prototipo navegable](prototipo/index.html).
 
 ## Fase 1. Definición del negocio y alcance
 
-Las categorías iniciales son Tecnología, Ropa y Artículos para el hogar, y el lanzamiento cubrirá toda Bolivia. El catálogo, las reglas de publicación y las 6 horas semanales de operación ya están confirmados. El plan del piloto ajusta las metas a esa capacidad. Completar la definición del público y las normas de contacto y preparar las franjas exactas, el canal de soporte y los procedimientos de apertura y ausencia.
+Las categorías iniciales son Tecnología, Ropa y Artículos para el hogar, y el lanzamiento cubrirá toda Bolivia. El catálogo, las reglas de publicación y las 6 horas semanales de operación ya están confirmados. El plan del piloto ajusta las metas a esa capacidad. Completar la definición del público y las normas de contacto y completar excepciones, titularidad en soporte sensible y procedimientos de apertura y ausencia. Horario y soporte están implementados en fase 6.
 
 Entregables: alcance, mapa de actores, catálogo de subcategorías, reglas de publicación y comerciales, plan del piloto, backlog y registro de decisiones.
 
-Cierre: con el catálogo, las reglas de publicación y la disponibilidad del operador único ya confirmados, resolver las reglas operativas pendientes y la capacidad de desarrollo, conservando el plan del piloto ajustado. Franjas exactas y fechas deben estar definidas antes de abrir, sin confundir horas de operación con horas de desarrollo. La viabilidad de un proveedor de pagos deja de ser un requisito de esta fase porque el MVP no procesa pagos.
+Cierre: con el catálogo, las reglas de publicación y la disponibilidad del operador único ya confirmados, resolver las reglas operativas pendientes y la capacidad de desarrollo, conservando el plan del piloto ajustado. El horario es lunes a miércoles, 19:00–21:00 Bolivia; fechas y excepciones deben definirse antes de abrir, sin confundir horas de operación con horas de desarrollo. La viabilidad de un proveedor de pagos deja de ser un requisito de esta fase porque el MVP no procesa pagos.
 
 ## Fase 2. Experiencia de usuario y modelo de datos
 
@@ -82,6 +84,8 @@ Cierre: únicamente los participantes autorizados pueden consultar una conversac
 ## Fase 6. Operación y administración
 
 Crear herramientas para revisar publicaciones, resolver reportes, suspender cuentas y registrar decisiones de moderación. Añadir métricas de anuncios, conversaciones, tiempos de respuesta e incidencias, junto con un canal de soporte.
+
+Implementado: retirada coordinada por suspensión y rehabilitación sin republicación; evaluación explícita de reportes; soporte público por referencia/código y atención asignada; incidencias y pausas reversibles de admisión; métricas por cohortes maduras y capturas semanales. Horario confirmado: lunes a miércoles, 19:00–21:00, Bolivia. Son 155 pruebas acumuladas de Laravel y 14 del prototipo, además de revisión en navegador. Ver [entrega de fase 6](docs/fase-6/README.md) y [manual](docs/operacion-del-piloto.md). No se abre el piloto ni se consideran validados SMTP, PostgreSQL, CI o restauración remotos.
 
 Entregable: panel y procedimiento de operación del piloto.
 

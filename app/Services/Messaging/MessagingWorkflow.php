@@ -10,6 +10,7 @@ use App\Models\Message;
 use App\Models\MessageAlert;
 use App\Models\User;
 use App\Models\UserBlock;
+use App\Services\Operations\OperationalGate;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -44,6 +45,7 @@ class MessagingWorkflow
                     return $conversation;
                 }
             } else {
+                app(OperationalGate::class)->ensureAllowed('contacts');
                 $this->access->operative($seller);
                 abort_unless(Listing::visible()->whereKey($locked->id)->exists(), 404, 'La oferta ya no está disponible para nuevos contactos.');
                 if ($this->access->blocked($buyer->id, $seller->id)) {

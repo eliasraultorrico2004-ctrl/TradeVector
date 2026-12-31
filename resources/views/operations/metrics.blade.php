@@ -1,0 +1,7 @@
+{{-- Intervalo exploratorio; no supone una fecha de lanzamiento o reconstrucción histórica de inventario. --}}
+<x-layouts.app title="Métricas del piloto"><section class="page-heading"><p class="eyebrow">Medición sin conversaciones privadas</p><h1>Métricas del piloto.</h1><p>Elige el intervalo de actividad. La selección inicial de 42 días es exploratoria; todavía no fija T0. El catálogo se mide al consultar.</p></section>
+    <form class="panel narrow form-stack" method="GET" action="{{ route('metrics.index') }}"><label for="metric-from">Desde, incluido</label><input id="metric-from" name="from" type="date" required value="{{ $input['from'] }}"><label for="metric-to">Hasta, incluido</label><input id="metric-to" name="to" type="date" required value="{{ $input['to'] }}"><button class="button" type="submit">Calcular intervalo</button></form>
+    @include('operations.metrics-data')
+    <form method="POST" action="{{ route('metrics.store') }}" class="actions">@csrf<input type="hidden" name="from" value="{{ $input['from'] }}"><input type="hidden" name="to" value="{{ $input['to'] }}"><button class="button primary" type="submit">Guardar captura para el informe semanal</button></form>
+    <section class="panel separated"><h2>Capturas guardadas</h2>@forelse ($snapshots as $snapshot)<p><a href="{{ route('metrics.snapshot', $snapshot) }}">Captura #{{ $snapshot->id }} · {{ $snapshot->created_at->setTimezone('America/La_Paz')->format('d/m/Y H:i') }}</a></p>@empty<p>Todavía no hay informes guardados.</p>@endforelse{{ $snapshots->links() }}</section>
+</x-layouts.app>

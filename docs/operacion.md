@@ -2,6 +2,8 @@
 
 Estado: procedimientos de la base implementada. Staging no está desplegado y no hay proveedor de correo externo configurado.
 
+La fase 6 incorpora el [manual de operación del piloto](operacion-del-piloto.md): suspensión/rehabilitación, reportes, soporte, incidencias, pausas y métricas. El horario confirmado es lunes a miércoles, 19:00–21:00 Bolivia. No hay guardia programada fuera de esas sesiones ni fecha de apertura fijada.
+
 ## Desarrollo local
 
 El punto de entrada HTTP es `public/index.php`. El servidor no debe exponer la raíz del repositorio, `.env`, `.tools`, bases de datos o logs. En Windows, con las herramientas preparadas:
@@ -54,7 +56,7 @@ En Linux se necesita la invocación habitual de `php artisan schedule:run` cada 
 
 Los mensajes, detalles de reportes, notas y motivos privados están cifrados con APP_KEY mediante Laravel. La base por sí sola no basta para recuperarlos: custodiar copia segura y separada de la clave del entorno, probar descifrado en restauración y no ejecutar `key:generate` sobre datos existentes. Es cifrado de almacenamiento, no de extremo a extremo. No habilitar trazas o analítica que capturen cuerpos, explicaciones o bindings SQL privados. No existe limpieza automática por antigüedad ni política definitiva de conservación.
 
-El revisor toma un caso desde **Área interna → Revisar reportes** con permiso y 2FA; no puede involucrarle. Solo obtiene evidencia del objetivo denunciado, con auditoría de acceso. Para mantener una restricción de contacto, conservar el caso asignado; restaurarla antes de cerrar. Un operador único no puede revisar casos propios: necesita una persona distinta autorizada o mantenerlos sin resolver hasta definir cobertura. Esto no constituye atención permanente ni resuelve el canal de apelación pendiente.
+El revisor toma un caso desde **Área interna → Revisar reportes** con permiso y 2FA; no puede involucrarle. Solo obtiene evidencia del objetivo denunciado, con auditoría de acceso. Debe registrar evaluación con prioridad antes de cerrar y restaurar una restricción propia de contacto. Un operador único no puede revisar casos propios: necesita una persona distinta autorizada o mantenerlos sin resolver hasta definir cobertura. El canal público de soporte permite solicitar revisión, sin acreditar por sí solo identidad o titularidad. Ver el [procedimiento](operacion-del-piloto.md).
 
 ## PostgreSQL local opcional
 

@@ -28,6 +28,12 @@ class MessagingConcurrencyTest extends TestCase
         $this->race('block', [0, 2], ['conversations' => 1, 'messages' => 1, 'alerts' => 1, 'blocks' => 1]);
     }
 
+    /** La suspensión real de fase 6 mantiene el bloqueo hasta retirar anuncios; un envío concurrente espera y se rechaza. */
+    public function test_un_envio_no_atraviesa_una_suspension_concurrente_confirmada(): void
+    {
+        $this->race('suspend', [0, 2], ['conversations' => 1, 'messages' => 1, 'alerts' => 1, 'blocks' => 0, 'suspended' => 1, 'removed' => 1]);
+    }
+
     /** Prepara una base y disco propios, coordina barreras y comprueba el resultado confirmado de ambos procesos. */
     private function race(string $scenario, array $expectedCodes, array $expectedRows): void
     {

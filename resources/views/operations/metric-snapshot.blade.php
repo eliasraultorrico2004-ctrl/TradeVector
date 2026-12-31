@@ -1,0 +1,2 @@
+{{-- Una captura conserva sus cifras y calendario aunque posteriormente cambien exclusiones o estados. --}}
+<x-layouts.app title="Captura de métricas"><p class="breadcrumb"><a href="{{ route('metrics.index') }}">Métricas</a> / Captura #{{ $snapshot->id }}</p><section class="page-heading"><h1>Informe guardado.</h1><p>Captura del {{ $snapshot->created_at->setTimezone('America/La_Paz')->format('d/m/Y H:i') }}. El inventario mostrado corresponde al momento de generar esta captura.</p></section>@include('operations.metrics-data')</x-layouts.app>

@@ -11,4 +11,6 @@ enum Permission: string
     case ManageCatalog = 'catalog.manage';
     case ManageRoles = 'roles.manage';
     case ViewMetrics = 'metrics.view';
+    case ManageSupport = 'support.manage';
+    case ManageOperations = 'operations.manage';
 }

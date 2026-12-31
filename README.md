@@ -4,9 +4,9 @@ Marketplace de anuncios de productos físicos para toda Bolivia, con precios en 
 
 ## Estado actual
 
-La fase 5 incorpora mensajería privada por anuncio, bandeja, mensajes cifrados en almacenamiento, consulta periódica, bloqueos y reportes con evidencia mínima y acceso auditado mediante permiso y 2FA. El catálogo, publicación, fotografías privadas y revisión previa de fase 4 permanecen integrados con cuentas, perfiles y autenticación. El [prototipo independiente](prototipo/README.md) conserva la simulación histórica de esos recorridos.
+La fase 6 añade suspensión y rehabilitación coordinadas con los anuncios, evaluación de reportes, soporte con seguimiento privado, incidencias, pausas de admisión y métricas con informes guardados. Se integra con publicación, catálogo y mensajería privada de fases anteriores, manteniendo permisos y 2FA sin acceso administrativo general a chats. El [prototipo independiente](prototipo/README.md) conserva la simulación histórica.
 
-La verificación local comprende 125 pruebas de Laravel (514 aserciones), las 14 del prototipo y compilación del frontend. Incluye procesos SQLite concurrentes para publicación, contactos y bloqueos, commit/rollback reales y revisión en navegador de intercambio, reportes y vista móvil. PostgreSQL, CI remoto, SMTP y despliegue remoto siguen pendientes; ver [fase 5](docs/fase-5/README.md).
+La verificación local comprende 155 pruebas de Laravel (748 aserciones), las 14 del prototipo y compilación del frontend. Incluye procesos SQLite concurrentes para publicación, contacto, bloqueo y suspensión, commit/rollback reales y revisión en navegador de soporte, medidas de cuenta, operación, métricas y vista móvil. PostgreSQL, CI remoto, SMTP y despliegue remoto siguen pendientes; ver [fase 6](docs/fase-6/README.md).
 
 ## Requisitos e instalación en Windows y VS Code
 
@@ -60,10 +60,11 @@ No versionar `.env`, claves, bases locales, archivos privados, herramientas desc
 
 ## Documentación
 
-- [Plan por fases](PLAN_MARKETPLACE.md), [entrega de fase 5](docs/fase-5/README.md), [fase 4](docs/fase-4/README.md) y [base histórica de fase 3](docs/fase-3/README.md).
+- [Plan por fases](PLAN_MARKETPLACE.md), [entrega de fase 6](docs/fase-6/README.md), [fase 5](docs/fase-5/README.md), [fase 4](docs/fase-4/README.md) y [base histórica de fase 3](docs/fase-3/README.md).
 - [Arquitectura actual](docs/arquitectura.md), [reglas implementadas](docs/reglas-de-negocio.md), [desarrollo](docs/desarrollo.md) y [operación](docs/operacion.md).
+- [Manual y contratos de operación del piloto](docs/operacion-del-piloto.md) y [ADR de soporte, medidas y medición](docs/decisiones/0004-operacion-del-piloto.md).
 - [Contrato de mensajería y avisos](docs/mensajeria.md), [decisión de privacidad y reportes](docs/decisiones/0003-mensajeria-privada-y-reportes.md), [autenticación](docs/decisiones/0001-base-laravel-y-autenticacion.md), [revisiones y fotografías](docs/decisiones/0002-anuncios-revisiones-y-fotografias.md), [procedencia geográfica](database/data/README.md) y [normas de ingeniería](AGENTS.md).
 - Fase 1: [alcance](docs/fase-1/alcance.md), [reglas comerciales](docs/fase-1/reglas-comerciales.md), [categorías](docs/fase-1/catalogo-categorias.md), [publicación](docs/fase-1/reglas-publicacion.md), [piloto](docs/fase-1/piloto.md), [backlog](docs/fase-1/backlog.md) y [decisiones](docs/fase-1/decisiones.md).
 - Fase 2: [entregables](docs/fase-2/README.md), [modelo completo previsto](docs/fase-2/modelo-datos.md) y [permisos previstos](docs/fase-2/permisos.md).
 
-El propietario operará el piloto solo, 2 horas diarias de lunes a miércoles (6 horas semanales). El plan ajustado propone 10 vendedores, 30 anuncios y 20 conversaciones durante seis semanas, con una semana previa de preparación. Fechas, franjas y decisiones de apertura siguen pendientes; la base técnica no constituye el lanzamiento.
+El propietario operará el piloto solo, de lunes a miércoles de 19:00 a 21:00 en Bolivia (6 horas semanales). El plan ajustado propone 10 vendedores, 30 anuncios y 20 conversaciones durante seis semanas, con una semana previa de preparación. Fechas, excepciones y decisiones de apertura siguen pendientes; la base técnica no constituye el lanzamiento. [Soporte local](http://127.0.0.1:8000/soporte) permite seguimiento sin SMTP; **Área interna** ofrece las herramientas según permiso y desafío 2FA.

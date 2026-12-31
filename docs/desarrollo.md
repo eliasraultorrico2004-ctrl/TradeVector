@@ -2,7 +2,7 @@
 
 ## Entorno y ejecución
 
-La aplicación Laravel incorpora las fases 3 a 5 y convive con el prototipo independiente de fase 2. Seguir la [instalación desde una copia nueva](../README.md); las versiones reproducibles están fijadas en `composer.lock` y `package-lock.json`. Las herramientas de Windows viven en `.tools`, sin modificar el PATH global. Ejecutar los lanzadores desde la raíz.
+La aplicación Laravel incorpora las fases 3 a 6 y convive con el prototipo independiente de fase 2. Seguir la [instalación desde una copia nueva](../README.md); las versiones reproducibles están fijadas en `composer.lock` y `package-lock.json`. Las herramientas de Windows viven en `.tools`, sin modificar el PATH global. Ejecutar los lanzadores desde la raíz.
 
 ```powershell
 .\scripts\php.ps1 artisan serve --host=127.0.0.1 --port=8000 --no-reload
@@ -19,7 +19,7 @@ En otra terminal, usar `.\scripts\npm.ps1 run dev` para recarga de estilos o `.\
 .\scripts\npm.ps1 audit --audit-level=high
 ```
 
-El script comprueba manifiesto Composer, Pint, 125 pruebas de Laravel (514 aserciones) y 14 del prototipo. Con herramientas instaladas: `composer validate --strict`, `vendor/bin/pint --test`, `php artisan test --compact` y `node --test prototipo/dominio.test.cjs`. Para aplicar formato: `.\scripts\php.ps1 vendor/bin/pint`.
+El script comprueba manifiesto Composer, Pint, 155 pruebas de Laravel (748 aserciones) y 14 del prototipo. Con herramientas instaladas: `composer validate --strict`, `vendor/bin/pint --test`, `php artisan test --compact` y `node --test prototipo/dominio.test.cjs`. Para aplicar formato: `.\scripts\php.ps1 vendor/bin/pint`.
 
 PHPUnit utiliza SQLite en memoria, correo simulado, caché en memoria y colas síncronas salvo las pruebas de infraestructura que seleccionan la cola de base de datos. No apuntar las pruebas a datos de desarrollo o producción. Las pruebas del backend omiten Vite; la compilación es una comprobación separada. La prueba de cola persiste y procesa un trabajo ficticio, sin notificaciones externas.
 
@@ -29,7 +29,9 @@ Las pruebas cubren autenticación, propiedad, segundo factor, publicación, revi
 
 El flujo [CI](../.github/workflows/ci.yml) repite comprobaciones sobre SQLite y PostgreSQL 17 con datos efímeros. Está preparado, pero no se ha ejecutado en GitHub. La integración PostgreSQL local tampoco se ha ejecutado porque Docker no estaba activo. No considerar validada esa base hasta disponer de una ejecución satisfactoria.
 
-`MessagingConcurrencyTest` añade tres escenarios con dos procesos SQLite: mismo contacto y clave, último cupo entre dos anuncios y bloqueo no confirmado frente a envío que debe esperar. Usa base y disco propios con comprobación del destino absoluto antes de limpiar; también sigue siendo SQLite dentro de la matriz PostgreSQL. `MessagingIntegrityTest` ejecuta escrituras SQL inválidas para comprobar CHECK y referencias compuestas. No ejecutar los auxiliares contra bases reales.
+`MessagingConcurrencyTest` contiene cuatro escenarios con dos procesos SQLite: mismo contacto y clave, último cupo entre dos anuncios, bloqueo y suspensión real no confirmados frente a un envío que debe esperar. Usa base y disco propios con comprobación del destino absoluto antes de limpiar; también sigue siendo SQLite dentro de la matriz PostgreSQL. `MessagingIntegrityTest` ejecuta escrituras SQL inválidas para comprobar CHECK y referencias compuestas. No ejecutar los auxiliares contra bases reales.
+
+`AccountOperationsTest`, `SupportTest`, `PilotOperationsTest` y `PilotMetricsTest` verifican permisos, segundo factor, retirada coordinada, replay, rollback, triaje, notas internas, credenciales de ticket, cifrado, pausas, calendario, maduración y capturas. El cambio de controlador de sesión en pruebas debe preceder a preparar el desafío ficticio. Un evento en el instante exacto de corte queda fuera del intervalo exclusivo; preparar fechas conscientemente, sin convertir resultados vacíos en cumplimiento.
 
 ## Prototipo independiente
 

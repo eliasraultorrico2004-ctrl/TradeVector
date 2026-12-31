@@ -1,6 +1,7 @@
 <x-layouts.app title="Reportes de confianza">
     <section class="page-heading"><p class="eyebrow">Revisión con acceso mínimo</p><h1>Reportes de confianza.</h1><p>Toma un caso ajeno antes de consultar su evidencia. Solo el revisor asignado puede verla y cada acceso queda registrado. Los casos que te involucran no aparecen.</p></section>
     <div class="managed-list">@forelse ($reports as $report)<article class="panel managed-item"><div><span class="badge">{{ $report->statusLabel() }}</span><h2>{{ $report->target_type === 'message' ? 'Mensaje denunciado' : 'Anuncio denunciado' }}</h2><p>{{ $report->reason_code->label() }} · Caso {{ substr($report->public_id, 0, 8) }}</p><time>{{ $report->created_at->setTimezone('America/La_Paz')->format('d/m/Y H:i') }}</time></div>
+        <p>{{ $report->evaluation ? 'Prioridad evaluada:' : 'Pendiente de primera evaluación' }} @if ($report->evaluation)<x-operation-label :value="$report->evaluation->priority" />@endif</p>
         @if ($report->status === 'new')<form method="POST" action="{{ route('report-reviews.claim', $report) }}">@csrf<button class="button primary" type="submit">Tomar este caso</button></form>@else<a class="button" href="{{ route('report-reviews.show', $report) }}">Consultar evidencia de mi caso</a>@endif
     </article>@empty<p class="panel empty-state">No hay casos disponibles o asignados a tu cuenta.</p>@endforelse</div><div class="pagination">{{ $reports->links() }}</div>
 </x-layouts.app>

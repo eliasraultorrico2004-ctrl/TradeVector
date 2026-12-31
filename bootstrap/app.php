@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['staff.two-factor' => RequireStaffTwoFactor::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // El código de soporte es una credencial: no conservarlo como old input ante errores de validación.
+        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'access_code']);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

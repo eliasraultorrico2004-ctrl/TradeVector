@@ -23,7 +23,7 @@ La búsqueda conserva texto, categoría, subcategoría, departamento, localidad 
 | UX-09 | Reporte | Objetivo, motivo y descripción del caso | Validación, confirmación y fallo; identidad del denunciante no se muestra al denunciado. |
 | UX-10 | Revisión de anuncios | Solicitud y versión enviada, fotos, aprobar o rechazar con motivo | Cola vacía, solicitud retirada, decisión concurrente y error. |
 | UX-11 | Reportes administrativos | Evidencia mínima, prioridad, primera evaluación y resolución motivada | Nuevo, evaluado, resuelto, desestimado y acceso denegado a conversaciones completas. |
-| UX-12 | Ayuda y normas | Reglas, privacidad y días de atención | Franjas exactas y canal de soporte pendientes, sin prometer atención de jueves a domingo. |
+| UX-12 | Ayuda y normas | Reglas, privacidad y días de atención | Horario confirmado 19:00–21:00 lunes–miércoles Bolivia y soporte implementado en fase 6; sin atención programada de jueves a domingo. |
 
 ## Recorridos de referencia
 

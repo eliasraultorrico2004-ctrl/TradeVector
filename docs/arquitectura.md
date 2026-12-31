@@ -12,6 +12,7 @@ Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y 
 | `app/Policies` | Propiedad y pertenencia; revisión separada, asignación y ausencia de conflicto de interés. |
 | `app/Services/Listings` | Contrato de contenido, flujo transaccional, consulta pública y procesamiento de fotos. |
 | `app/Services/Messaging` | Acceso repetido, mensajes y cuotas transaccionales, bloqueos, reportes, evidencia mínima y encolado de avisos. |
+| `app/Services/Operations` | Medidas de cuenta, soporte, incidencias, admisión, calendario de atención y métricas agregadas. |
 | `app/Jobs`, `app/Notifications` | Entrega opcional genérica, revalidación, reserva temporal y reintentos sin texto en payload. |
 | `app/Support` | Precio exacto en centavos, fechas UTC del dominio y acreditación común de 2FA. |
 | `app/Http` | Coordinación de formularios, consultas, imágenes autorizadas y middleware de seguridad. |
@@ -19,7 +20,7 @@ Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y 
 | `app/Providers` | Fortify y gates explícitos sin bypass global de administrador. |
 | `app/Console/Commands` | Roles auditados y recuperación acotada de avisos pendientes. |
 | `resources/views`, `resources/js`, `lang` | Interfaz en español y ayudas de selectores dependientes; el servidor sigue siendo la autoridad. |
-| `database` | Ocho migraciones, fixtures y seeders de roles, categorías y ubicaciones nacionales. |
+| `database` | Nueve migraciones, fixtures y seeders de roles, categorías y ubicaciones nacionales; ningún usuario administrativo de fábrica. |
 | `tests` | Contratos HTTP, binarios, integridad y dos procesos SQLite con datos aislados. |
 
 ## Datos actuales
@@ -36,7 +37,7 @@ Monolito Laravel 13 con Blade y Livewire 4, Fortify para autenticación, Vite y 
 
 `user_blocks` conserva bloqueos dirigidos únicos. `reports` referencia un mensaje o una revisión específica de anuncio, con índice único parcial para casos abiertos por denunciante/objetivo, asignación y estado. `report_actions` acumula actuaciones. Detalles, notas y motivos privados usan casts cifrados; `audit_events` no copia esos textos. `message_alerts` es la salida persistida con referencias y destinatario, estado terminal, reserva y token; no contiene texto privado.
 
-Sesiones, caché y trabajos usan tablas. Las claves foráneas restringen borrados implícitos. No hay eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) conserva como diseño las métricas y la operación integral pendiente; el contrato real de mensajería está en [su documentación](mensajeria.md).
+Sesiones, caché y trabajos usan tablas. Las claves foráneas restringen borrados implícitos. No hay eliminación o anonimización de cuentas. El [modelo completo de fase 2](fase-2/modelo-datos.md) conserva decisiones de diseño que pueden diferir de las tablas actuales; el contrato real de mensajería está en [su documentación](mensajeria.md).
 
 ## Flujos de acceso
 
@@ -64,8 +65,18 @@ Livewire reautoriza en cada render y acción. La página carga cincuenta entrada
 
 El dispatcher actúa después del commit y no mantiene el bloqueo mientras encola. `SendMessageAlert` usa un ID, reserva con token, revalida y descarta avisos leídos, antiguos o inelegibles; el envío se realiza fuera de la transacción. Un comando programado recupera fallos de encolado. El correo genérico está deshabilitado inicialmente; no hay dependencia de SMTP para confirmar mensajes. Ver [contratos, errores y reintentos](mensajeria.md).
 
-## Infraestructura y pendientes
+## Operación, soporte y métricas
+
+`AccountWorkflow` bloquea actor y destino por ID ascendente y revalida permiso y 2FA. Las publicaciones activas se bloquean ordenadas, se cancelan solicitudes y se retiran anuncios junto a la suspensión. Una actuación con clave única actor/intención y nota cifrada se confirma con la nueva versión de cuenta. La rehabilitación conserva retiradas. `excluded_from_pilot` solo clasifica medición. Ninguna medida habilita acceso a chats; casos propios o contra personal interno quedan fuera del formulario.
+
+`report_evaluations` conserva primera prioridad, actor e instante por caso, sin reconstruir `reports` en SQLite. El cierre exige evaluación explícita. `support_tickets` conserva referencia, hash de credencial, textos cifrados, versión, asignación y estado; `support_entries` añade respuestas/notas inmutables. Los grants de sesión de soporte no son autenticación de cuenta. Los listados internos omiten contenido hasta asignación y cada lectura administrativa de ticket se audita.
+
+`operational_states` contiene el registro único de admisión, bloqueado de forma compartida al enviar una solicitud o iniciar un chat nuevo. `IncidentWorkflow` modifica ese estado con versión y registra contexto anterior/posterior. `operational_incidents` y `operation_actions` conservan incidencias, medidas, motivos cifrados y responsables. No ejecutan comandos de infraestructura ni sustituyen una contención verificada.
+
+`AttentionCalendar` calcula la segunda sesión por cierres estrictamente posteriores, en lunes–miércoles 19:00–21:00 Bolivia. `PilotMetrics` consulta referencias y tiempos, sin cuerpos; separa inventario actual, actividad del intervalo y cohortes maduras. Excluye cuentas de prueba y personal según clasificación al calcular. `metric_snapshots` conserva agregados y calendario sin identidades. Ver [ADR 0004](decisiones/0004-operacion-del-piloto.md) y [contratos](operacion-del-piloto.md).
+
+## Infraestructura y pendientes de apertura
 
 El correo local usa log y no hay SMTP externo configurado. El disco `listing_media` es privado, sin rutas temporales automáticas. Sus límites y configuración están en [operación](operacion.md). No hay pagos, pedidos o inventario transaccional.
 
-La revisión semántica de fotos, datos privados, duplicados y productos excluidos es humana. La retirada masiva al suspender, gestión integral de cuentas, soporte y conservación definitiva requieren fase 6 y decisiones pendientes. La clave del entorno permite descifrar mensajes y debe incluirse en la recuperación segura; no hay cifrado de extremo a extremo. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [entrega de fase 5](fase-5/README.md).
+La revisión semántica de fotos, datos privados, duplicados y productos excluidos es humana. La fase 6 implementa operación local; verificación de titularidad en soporte sensible, cierre de cuenta, conservación definitiva, excepciones y apertura siguen pendientes. La clave del entorno permite descifrar mensajes y debe incluirse en la recuperación segura; no hay cifrado de extremo a extremo. Ver [reglas implementadas](reglas-de-negocio.md), [desarrollo](desarrollo.md) y [entrega de fase 6](fase-6/README.md).

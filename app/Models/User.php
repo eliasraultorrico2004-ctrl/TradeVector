@@ -41,6 +41,8 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
             'status' => AccountStatus::class,
             'two_factor_confirmed_at' => 'datetime',
+            'operations_version' => 'integer',
+            'excluded_from_pilot' => 'boolean',
         ];
     }
 

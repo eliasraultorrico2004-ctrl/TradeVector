@@ -1,6 +1,6 @@
 # Fase 1: objetivos, duración y responsables del piloto
 
-Estado: plan de trabajo, versión 2, ajustado por solicitud del propietario a su disponibilidad confirmada: 2 horas diarias de lunes a miércoles, 6 horas semanales, como operador único (DC-12 y DC-13). Las metas y el calendario siguientes constituyen la base de planificación ajustada; no se atribuye al propietario una aceptación expresa de cifras que ha encargado ajustar. La franja horaria exacta y las fechas siguen pendientes. No inicia el piloto ni modifica el catálogo o las reglas de publicación confirmados en DC-10 y DC-11.
+Estado: plan de trabajo, versión 2, con actualización de horario DC-19: lunes a miércoles, 19:00–21:00 Bolivia, seis horas semanales como operador único. Las metas permanecen como planificación ajustada por encargo del propietario, sin atribuir aprobación expresa adicional de cifras. Las fechas y excepciones siguen pendientes. No inicia el piloto ni modifica catálogo o reglas DC-10/DC-11. La [fase 6](../fase-6/README.md) implementa soporte, pausas y medición.
 
 ## Objetivo del piloto
 
@@ -16,7 +16,7 @@ La preparación comienza cuando el MVP esté listo para validación de lanzamien
 
 ### Cobertura y distribución semanal
 
-Hay tres sesiones de atención por semana, de 2 horas cada una, los lunes, martes y miércoles. Falta concretar la hora de inicio y fin de cada sesión en hora local de Bolivia. De jueves a domingo no hay atención humana programada ni suplente. La disponibilidad de la web durante esos días no implica disponibilidad del operador.
+Hay tres sesiones de atención confirmadas, lunes, martes y miércoles, de 19:00 a 21:00, America/La_Paz. De jueves a domingo no hay atención humana programada ni suplente. La disponibilidad de la web durante esos días no implica disponibilidad del operador. Excepciones y ausencias deben documentarse sin desplazar plazos para mejorar indicadores.
 
 | Actividad | Minutos por sesión | Minutos por semana | Criterio de prioridad |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ La distribución es una guía: ante incidencias se consume primero el margen y s
 - No quedan fallos críticos conocidos sin resolver en acceso, privacidad o persistencia de anuncios y mensajes.
 - Están comprobadas la restauración de copias de seguridad y la recepción de alertas operativas.
 - Las condiciones de uso, privacidad y el procedimiento de soporte están preparados y accesibles.
-- Antes de abrir, el propietario debe concretar las franjas de 2 horas de lunes a miércoles, publicar los días sin atención y definir cómo proceder ante ausencias y urgencias. Las 6 horas semanales ya están confirmadas.
+- Horario confirmado y comunicado en soporte: lunes a miércoles, 19:00–21:00 Bolivia; sin atención programada de jueves a domingo. Antes de abrir, definir ausencias, excepciones, urgencias y titularidad en soporte sensible.
 - Se dispone de un catálogo inicial auténtico: al menos 3 vendedores y 9 anuncios aprobados, con al menos 3 por categoría. Las cuentas y ofertas de demostración no cuentan.
 - Los indicadores se pueden calcular y se ha validado su funcionamiento con datos de prueba identificados y excluidos de las métricas reales.
 
@@ -60,7 +60,7 @@ Son objetivos internos para un piloto pequeño, ajustados a la capacidad confirm
 - El intervalo del piloto es desde T0 inclusive hasta T0 más 42 días, sin incluir ese instante final. Los indicadores de inventario usan una captura en el cierre; los de actividad usan eventos dentro del intervalo.
 - OP-04 mide la respuesta de los vendedores, cuya disponibilidad no es la del operador: conserva la ventana de 48 horas transcurridas. Solo entran en el denominador conversaciones iniciadas al menos 48 horas antes del corte.
 - OP-05 y OP-06 usan jornadas de atención de 2 horas, no días naturales ni jornadas laborales de 8 horas. La primera jornada es la sesión programada cuya hora de fin sea posterior a la recepción; la segunda es la sesión programada siguiente. El plazo vence al finalizar esa segunda sesión. Un evento recibido exactamente al cierre comienza a contar en la próxima sesión.
-- Ejemplos: una solicitud recibida el jueves tiene como primera jornada el lunes y como segunda el martes; una recibida durante la sesión del miércoles vence al finalizar la del lunes siguiente. La franja exacta debe estar definida antes de medir. El calendario se conserva aunque se incumpla una sesión, para no mejorar artificialmente el indicador; las excepciones se documentan por separado.
+- Ejemplos: una solicitud recibida el jueves tiene como primera jornada el lunes y como segunda el martes; una recibida durante la sesión del miércoles vence al finalizar la del lunes siguiente. El horario confirmado es 19:00–21:00 Bolivia; el cierre exacto comienza a contar en la próxima sesión. El calendario se conserva aunque se incumpla una sesión, para no mejorar artificialmente el indicador; las excepciones se documentan por separado.
 - En OP-05 y OP-06 solo entran en el denominador los casos cuyo vencimiento ya haya llegado al corte. Los casos con plazo todavía abierto se muestran como pendientes de maduración. Un caso vencido sin actuación cuenta como incumplimiento.
 - Bloquear a un interesado no cuenta como respuesta del vendedor. Las exclusiones por spam probado deben quedar documentadas y presentarse por separado, sin borrar los datos del informe.
 - Los objetivos administrativos son internos; no se promete respuesta humana en 48 horas naturales ni atención de jueves a domingo. Se mostrarán los días y franjas reales de atención y el estado de la cola. En el informe se conserva también el tiempo transcurrido total, para no ocultar las esperas fuera de cobertura.
@@ -73,7 +73,7 @@ Son objetivos internos para un piloto pequeño, ajustados a la capacidad confirm
 
 | Periodo | Trabajo principal | Evidencia esperada |
 | --- | --- | --- |
-| Preparación, antes de T0 | Concretar franjas, comprobar recorridos y cargar 9 anuncios de al menos 3 vendedores, dentro de 6 horas | Lista de entrada completada o apertura pospuesta si falta trabajo. |
+| Preparación, antes de T0 | Revisar excepciones, comprobar recorridos y cargar 9 anuncios de al menos 3 vendedores, dentro de 6 horas | Lista de entrada completada o apertura pospuesta si falta trabajo. |
 | Semana 1 | Acompañar publicaciones y contacto, revisar dificultades y errores | Registro inicial de embudos, incidencias y carga de moderación. |
 | Semana 2 | Corregir obstáculos principales y revisar captación por categoría | Primera revisión formal de métricas y capacidad. |
 | Semanas 3 y 4 | Incorporar gradualmente vendedores hacia la meta de 10 y realizar entrevistas breves | Seguimiento semanal, distribución del catálogo y cambios documentados, sin superar 6 horas semanales. |
@@ -92,7 +92,7 @@ Si la cola supera lo revisable en las dos próximas sesiones, según los tiempos
 
 ## Responsabilidades del operador único confirmado
 
-El propietario ha confirmado que operará el piloto solo inicialmente y que dispone de 2 horas al día de lunes a miércoles, 6 horas semanales. Las siguientes funciones quedan a su cargo dentro de ese presupuesto; no representan cinco contrataciones ni la existencia de colaboradores. Solo faltan las franjas exactas y el procedimiento para ausencias excepcionales.
+El propietario ha confirmado que operará el piloto solo inicialmente y que dispone de 2 horas al día de lunes a miércoles, 6 horas semanales. Las siguientes funciones quedan a su cargo dentro de ese presupuesto; no representan cinco contrataciones ni la existencia de colaboradores. El horario está confirmado en DC-19; faltan excepciones, ausencias y verificación de titularidad en soporte sensible.
 
 | Función | Responsabilidad | Entregables o actuaciones | Asignación actual |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ El propietario ha confirmado que operará el piloto solo inicialmente y que disp
 
 El asistente puede ayudar a desarrollar, documentar y analizar cuando el propietario le dé tareas. No se considera un operador permanente, un responsable de guardia ni un sustituto automático de moderación o soporte.
 
-No hay suplente confirmado. Antes de abrir el piloto se deben registrar las franjas exactas y el procedimiento de pausa para ausencias o incidencias. No se presupone atención permanente por operar en toda Bolivia, ni se traslada la capacidad del piloto a una estimación de horas de desarrollo.
+No hay suplente confirmado. Antes de abrir el piloto se deben concretar ausencias y excepciones sobre el horario confirmado; la pausa de admisión ya está implementada y no sustituye contención técnica completa. No se presupone atención permanente por operar en toda Bolivia, ni se traslada la capacidad del piloto a una estimación de horas de desarrollo.
 
 ## Seguimiento y decisiones
 
@@ -122,8 +122,8 @@ La versión 1 planteaba 20 vendedores activos, 60 anuncios, 40 conversaciones y 
 
 Antes de abrir faltan:
 
-1. Franjas exactas de las sesiones de lunes a miércoles, calendario de excepciones y procedimiento de ausencia o pausa.
-2. Canal de soporte, registro de incidencias y lugar del informe semanal, con comunicación clara de los días sin atención.
+1. Calendario de excepciones y procedimiento de ausencia sobre el horario ya confirmado. Las pausas de admisión están implementadas, sin sustituir una contención técnica completa.
+2. Verificación humana de titularidad y revisión de privacidad para soporte sensible. Soporte, incidencias y capturas del informe semanal están disponibles en la web, con días sin atención comunicados.
 3. Fechas concretas y recursos de captación y operación coherentes con el presupuesto. La dedicación de desarrollo sigue sin definirse.
 
 Las fechas reales de inicio y fin se fijan después de la implementación y la comprobación de entrada. Este documento no cierra por sí solo la fase 1 ni activa un lanzamiento.

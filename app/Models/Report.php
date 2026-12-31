@@ -7,6 +7,7 @@ use App\Support\UtcDateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /** Caso privado sobre un solo objetivo; evidencia por referencia en vez de copiar conversaciones. */
 class Report extends Model
@@ -53,5 +54,11 @@ class Report extends Model
     public function actions(): HasMany
     {
         return $this->hasMany(ReportAction::class)->orderBy('id');
+    }
+
+    /** Primera evaluación humana con prioridad; asignar por sí solo no satisface OP-06. */
+    public function evaluation(): HasOne
+    {
+        return $this->hasOne(ReportEvaluation::class);
     }
 }

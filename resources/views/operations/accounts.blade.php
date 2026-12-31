@@ -1,0 +1,6 @@
+{{-- Solo personal con permiso y 2FA; las búsquedas no colocan correos en URLs. --}}
+<x-layouts.app title="Gestión de cuentas">
+    <section class="page-heading"><p class="eyebrow">Operación del piloto</p><h1>Gestión de cuentas.</h1><p>El listado usa referencias internas y nombres comerciales declarados. Este acceso no permite abrir chats o editar perfiles ajenos.</p></section>
+    <form class="panel narrow form-stack" method="POST" action="{{ route('accounts.lookup') }}">@csrf<label for="account-email">Buscar el correo exacto de una cuenta</label><input id="account-email" name="email" type="email" required autocomplete="off"><button class="button" type="submit">Localizar cuenta</button></form>
+    <div class="inbox-list separated">@foreach ($users as $subject)<article class="panel"><h2><a href="{{ route('accounts.show', $subject) }}">Cuenta #{{ $subject->id }}</a></h2><p>{{ $subject->sellerProfile?->public_name ?? 'Sin perfil público' }} · <x-operation-label :value="$subject->status->value" />{{ $subject->excluded_from_pilot ? ' · Excluida de métricas' : '' }}{{ $subject->isStaff() ? ' · Personal interno' : '' }}</p></article>@endforeach</div>{{ $users->links() }}
+</x-layouts.app>

@@ -1,0 +1,2 @@
+{{-- La denegación no expone el recurso; soporte público permite pedir revisión sin abrir la cuenta suspendida. --}}
+<x-layouts.app title="Acceso no disponible"><section class="panel narrow"><p class="eyebrow">Acceso protegido</p><h1>No puedes realizar esta acción.</h1><p>La cuenta, el permiso o la sesión actual no permiten continuar. Si necesitas ayuda o solicitar revisión, utiliza el canal de soporte.</p><a class="button primary" href="{{ route('support.index') }}">Abrir soporte</a></section></x-layouts.app>

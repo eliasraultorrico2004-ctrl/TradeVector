@@ -1,6 +1,6 @@
 # Reglas de negocio implementadas
 
-Estado: reglas implementadas en fases 3 a 5. Las [reglas RP-01 a RP-14](fase-1/reglas-publicacion.md) son la especificación confirmada; los límites de automatización, suspensión y conservación se identifican expresamente. Mensajería aplica las decisiones técnicas de [ADR 0003](decisiones/0003-mensajeria-privada-y-reportes.md), sin atribuirles confirmación comercial adicional.
+Estado: reglas implementadas en fases 3 a 6. Las [reglas RP-01 a RP-14](fase-1/reglas-publicacion.md) son la especificación confirmada; los límites de automatización y conservación se identifican expresamente. Mensajería y operación aplican [ADR 0003](decisiones/0003-mensajeria-privada-y-reportes.md) y [ADR 0004](decisiones/0004-operacion-del-piloto.md), sin atribuirles confirmación comercial adicional.
 
 ## Cuentas
 
@@ -22,8 +22,8 @@ Estado: reglas implementadas en fases 3 a 5. Las [reglas RP-01 a RP-14](fase-1/r
 
 ## Funciones internas y segundo factor
 
-- Moderación dispone de `listings.review` y `reports.review`. Administración reúne los seis permisos de la matriz, pero no adquiere acceso general a mensajes ni perfiles privados.
-- La revisión previa de anuncios y la revisión asignada de reportes están implementadas. Gestión integral de cuentas, edición administrativa de catálogo, roles en interfaz y métricas siguen pendientes; mostrar sus permisos no significa que esas herramientas ya existan.
+- Moderación dispone de `listings.review`, `reports.review` y `support.manage`. Administración reúne los ocho permisos de la matriz, incluidos `accounts.suspend`, `metrics.view` y `operations.manage`, sin acceso general a chats o perfiles privados.
+- Revisión de anuncios/reportes, cuentas, soporte, operación y métricas están implementados. Edición administrativa de catálogo y roles en interfaz siguen pendientes; roles continúan en consola explícita.
 - Asignar un rol requiere una operación de consola explícita sobre una cuenta existente. El seeder solo crea las definiciones de roles, sin asignarlas.
 - Cada cambio efectivo de rol deja auditoría mínima; repetir una asignación sin cambios no duplica el evento.
 - El área interna exige cuenta activa, correo verificado, rol interno, factor confirmado y desafío superado en esa sesión. Configurar 2FA durante una sesión anterior no sustituye un nuevo acceso con el factor.
@@ -31,7 +31,29 @@ Estado: reglas implementadas en fases 3 a 5. Las [reglas RP-01 a RP-14](fase-1/r
 
 ## Límites actuales
 
-No hay pagos, pedidos ni inventario transaccional. La retirada masiva al suspender y la rehabilitación coordinada corresponden a fase 6: una cuenta no operativa queda fuera del catálogo y no puede enviar mensajes o aprobar ofertas, pero modificar su estado directamente no tramita medidas motivadas sobre cada anuncio. Conservación y eliminación definitiva de cuentas siguen pendientes.
+No hay pagos, pedidos ni inventario transaccional. La fase 6 implementa retirada coordinada por suspensión y rehabilitación sin republicar; cambiar directamente la columna status sigue sin sustituir ese procedimiento. Conservación, cierre definitivo de cuentas, verificación humana de titularidad en soporte sensible y eliminación siguen pendientes.
+
+## Medidas y operación del piloto
+
+- Suspender requiere permiso, 2FA, actor distinto y destino sin rol interno; cambia activa → suspendida. Retira anuncios pendientes/publicados/pausados y cancela solicitudes pendientes en la misma transacción; conserva borradores, vendidos, mensajes y evidencia. Revoca sesiones persistidas y recordar acceso.
+- Rehabilitar solo permite suspendida → activa; no publica anuncios ni levanta bloqueos/restricciones. La recuperación de cada anuncio sigue RP-10, validación y cupos. Cierre solicitado no se convierte en activo por esta acción.
+- Toda actuación de cuenta exige motivo cifrado, versión y clave de intención por actor; reintento exacto devuelve la existente, cambio de intención produce 409. Marcar prueba excluye medición, sin suspender ni borrar datos.
+- Una medida desde reporte exige además caso abierto asignado y destino derivado del denunciado, sin identidad del denunciante o lectura de su chat completo.
+- La primera evaluación de reporte registra actor, fecha y prioridad; tomarlo no cuenta como evaluación. No se reescribe la primera fecha y cerrar exige evaluación explícita.
+- Pausas independientes de solicitudes de publicación y contactos nuevos, con versión, motivo y contexto anterior/posterior. No cambian cupos, registro, búsqueda, anuncios existentes o mensajes de chats ya creados. Se comprueban dentro de la transacción de admisión.
+- Incidencia abierta → contenida → resuelta; resuelta puede reabrirse con motivo. Resolver exige contención previa y versión vigente. Una crítica abierta bloquea recomendar ampliación, sin prometer detección automática o contención técnica por el panel.
+
+## Soporte y medición
+
+- Soporte es público e independiente de una cuenta: referencia UUID y código aleatorio de 48 caracteres, almacenado solo como hash. Consultar exige concesión en sesión obtenida al crear o introducir ambos datos por POST. No hay código en URLs, correo, logs o old input.
+- El código permite leer y responder el ticket, no verifica identidad o titularidad de una cuenta. No se exige correo, documento o adjunto; no hay recuperación automática si se pierde código y sesión.
+- Cuenta suspendida puede usar este canal público, conservando bloqueados acceso privado y login del marketplace. Moderación atiende con permiso, 2FA y asignación; el solicitante no recibe notas internas ni identidad del agente.
+- Asunto, consulta y entradas se cifran. Respuestas/notas son acumulativas; se valida tamaño, versión e intención y se reintenta sin duplicados. Un ticket cerrado no recibe mensajes del solicitante hasta reapertura del agente.
+- Horario confirmado: lunes a miércoles, 19:00–21:00 Bolivia. OP-05/06 vencen al cierre de la segunda sesión cuyo cierre sea estrictamente posterior a recepción; no se trasladan por incumplir una sesión. Excepciones siguen pendientes.
+- Métricas excluyen pruebas/personal según clasificación actual, separan inventario actual y actividad del intervalo y muestran numerador/denominador, maduración, esperas y cero casos. Respuesta del vendedor conserva 48 horas naturales.
+- Capturas guardadas conservan agregados, corte y calendario sin texto privado o identidades. No se mide venta verificada, ingreso o entrevista no registrada. Soporte anónimo es volumen del canal, no prueba de personas reales únicas.
+
+El [manual de operación y contratos](operacion-del-piloto.md) detalla entradas, estados, errores, procedimientos y límites pendientes antes de abrir.
 
 ## Conversaciones y mensajes
 

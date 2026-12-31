@@ -1,6 +1,6 @@
 # Fase 2: modelo de datos propuesto
 
-Estado: diseño relacional completo previsto, no inventario exacto de tablas. Las fases 3 a 5 implementan cuentas, catálogo, anuncios, revisiones, imágenes, solicitudes, conversaciones, mensajes, bloqueos, reportes, avisos e infraestructura; ver [modelo actual](../arquitectura.md). Las métricas y la operación integral siguen previstas; nombres y detalles de este diseño pueden diferir del esquema real. PostgreSQL es la integración pendiente de ejecutar; SQLite está operativo. Los nombres técnicos siguen convenciones de Laravel y sus contratos se documentan en español.
+Estado: diseño relacional completo previsto, no inventario exacto de tablas. Las fases 3 a 6 implementan cuentas, catálogo, anuncios, revisiones, imágenes, solicitudes, conversaciones, mensajes, bloqueos, reportes, avisos e infraestructura; ver [modelo actual](../arquitectura.md). La fase 6 añade soporte, cuentas, incidencias, admisión y métricas; nombres y detalles de este diseño pueden diferir del esquema real. PostgreSQL es la integración pendiente de ejecutar; SQLite está operativo. Los nombres técnicos siguen convenciones de Laravel y sus contratos se documentan en español.
 
 ## Relaciones principales
 
@@ -55,7 +55,7 @@ Los registros de dominio tienen identificador y fechas de creación/actualizaci�
 | `audit_events` | `actor_id`, `action`, `resource_type`, `resource_id`, `case_id?`, `occurred_at`, `metadata` | Registrar acceso a evidencia y cambios sensibles, sin duplicar cuerpos de mensajes, contraseñas o datos innecesarios en metadatos. |
 | `notifications` | `user_id`, `type`, `resource_id`, `read_at` | Notificar al destinatario autorizado; correos sin texto privado. Reintentos por cola después de confirmar la transacción. Puede utilizarse la estructura estándar de Laravel cuando se implemente. |
 | `pilot_runs` | `starts_at`, `ends_at`, `timezone`, `weekly_minutes`, `targets_snapshot` | Intervalo de evaluación y objetivos versionados; presupuesto de 360 minutos semanales. La fecha real sigue pendiente. |
-| `attention_sessions` | `pilot_run_id`, `starts_at`, `ends_at`, `scheduled_status`, `actual_attended_at?` | Sesiones de 120 minutos de lunes a miércoles, franjas por fijar. Conservar programación original: faltar a una sesión no desplaza el vencimiento de un caso. |
+| `attention_sessions` | `pilot_run_id`, `starts_at`, `ends_at`, `scheduled_status`, `actual_attended_at?` | Sesiones de 120 minutos de lunes a miércoles, horario confirmado 19:00–21:00 Bolivia. El esquema real usa calendario configurable; esta tabla conserva el diseño previsto. Conservar programación original: faltar a una sesión no desplaza el vencimiento de un caso. |
 
 Las colas, sesiones de autenticación, recuperación de contraseña y caché son infraestructura del framework, no nuevas entidades comerciales. No se modelan pedidos, carritos, pagos ni liquidaciones.
 

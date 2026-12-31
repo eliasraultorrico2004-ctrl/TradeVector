@@ -1,13 +1,18 @@
 <?php
 
+use App\Http\Controllers\AccountOperationsController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingImageController;
 use App\Http\Controllers\ListingReviewController;
 use App\Http\Controllers\MessagingController;
+use App\Http\Controllers\OperationsController;
+use App\Http\Controllers\PilotMetricsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReportReviewController;
 use App\Http\Controllers\SellerProfileController;
+use App\Http\Controllers\SupportController;
+use App\Http\Controllers\SupportReviewController;
 use App\Livewire\ConversationThread;
 use App\Livewire\EditSellerProfile;
 use App\Livewire\MessageInbox;
@@ -21,6 +26,14 @@ Route::get('/anuncios/{listing}', [CatalogController::class, 'show'])->name('cat
 Route::get('/vendedores/{sellerProfile}', [CatalogController::class, 'seller'])->name('catalog.seller');
 // La pertenencia foto/revisión se comprueba explícitamente en el controlador, también para casos históricos autorizados.
 Route::get('/anuncios/{listing}/fotos/{asset:public_id}', [ListingImageController::class, 'show'])->withoutScopedBindings()->name('listing-images.show');
+// Canal público independiente de una cuenta: referencia y credencial por POST, sin archivos ni acceso al marketplace privado.
+Route::prefix('soporte')->name('support.')->group(function (): void {
+    Route::get('/', [SupportController::class, 'index'])->name('index');
+    Route::post('/', [SupportController::class, 'store'])->middleware('throttle:5,60')->name('store');
+    Route::post('/acceder', [SupportController::class, 'access'])->middleware('throttle:10,1')->name('access');
+    Route::get('/consultas/{ticket}', [SupportController::class, 'show'])->name('show');
+    Route::post('/consultas/{ticket}', [SupportController::class, 'reply'])->middleware('throttle:10,1')->name('reply');
+});
 Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/anuncios/{listing}/contactar', [MessagingController::class, 'compose'])->name('messages.compose');
     Route::post('/anuncios/{listing}/contactar', [MessagingController::class, 'start'])->middleware('throttle:30,1')->name('messages.start');
@@ -56,5 +69,30 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
         Route::get('/administracion/reportes/{report}', [ReportReviewController::class, 'show'])->name('report-reviews.show');
         Route::post('/administracion/reportes/{report}', [ReportReviewController::class, 'decide'])->name('report-reviews.decide');
         Route::get('/administracion/reportes/{report}/fotos/{asset:public_id}', [ReportReviewController::class, 'image'])->withoutScopedBindings()->name('report-reviews.image');
+    });
+    Route::middleware(['can:accounts.suspend', 'staff.two-factor'])->group(function (): void {
+        Route::get('/administracion/cuentas', [AccountOperationsController::class, 'index'])->name('accounts.index');
+        Route::post('/administracion/cuentas/buscar', [AccountOperationsController::class, 'lookup'])->name('accounts.lookup');
+        Route::get('/administracion/cuentas/{user}', [AccountOperationsController::class, 'show'])->name('accounts.show');
+        Route::post('/administracion/cuentas/{user}', [AccountOperationsController::class, 'apply'])->name('accounts.apply');
+        Route::post('/administracion/reportes/{report}/suspender-cuenta', [AccountOperationsController::class, 'suspendReport'])->name('accounts.suspend-report');
+    });
+    Route::middleware(['can:support.manage', 'staff.two-factor'])->group(function (): void {
+        Route::get('/administracion/soporte', [SupportReviewController::class, 'index'])->name('support-review.index');
+        Route::post('/administracion/soporte/{ticket}/tomar', [SupportReviewController::class, 'claim'])->name('support-review.claim');
+        Route::get('/administracion/soporte/{ticket}', [SupportReviewController::class, 'show'])->name('support-review.show');
+        Route::post('/administracion/soporte/{ticket}', [SupportReviewController::class, 'decide'])->name('support-review.decide');
+    });
+    Route::middleware(['can:operations.manage', 'staff.two-factor'])->group(function (): void {
+        Route::get('/administracion/operacion', [OperationsController::class, 'index'])->name('operations.index');
+        Route::post('/administracion/operacion/incidencias', [OperationsController::class, 'open'])->name('operations.open');
+        Route::post('/administracion/operacion/admision', [OperationsController::class, 'pause'])->name('operations.pause');
+        Route::get('/administracion/operacion/incidencias/{incident}', [OperationsController::class, 'show'])->name('operations.show');
+        Route::post('/administracion/operacion/incidencias/{incident}', [OperationsController::class, 'change'])->name('operations.change');
+    });
+    Route::middleware(['can:metrics.view', 'staff.two-factor'])->group(function (): void {
+        Route::get('/administracion/metricas', [PilotMetricsController::class, 'index'])->name('metrics.index');
+        Route::post('/administracion/metricas/capturas', [PilotMetricsController::class, 'store'])->name('metrics.store');
+        Route::get('/administracion/metricas/capturas/{snapshot}', [PilotMetricsController::class, 'snapshot'])->name('metrics.snapshot');
     });
 });

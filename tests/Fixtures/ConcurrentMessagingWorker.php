@@ -12,12 +12,14 @@ use App\Models\User;
 use App\Models\UserBlock;
 use App\Services\Listings\ListingWorkflow;
 use App\Services\Messaging\MessagingWorkflow;
+use App\Services\Operations\AccountWorkflow;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 
 require __DIR__.'/../../vendor/autoload.php';
 $root = realpath($argv[1]);
@@ -58,13 +60,23 @@ if ($mode === 'setup') {
         app(ListingWorkflow::class)->decide($reviewer, $listing->reviewRequests()->sole(), ['version' => $listing->version, 'decision' => 'approve', 'checks' => array_keys(config('tradevector.listings.review_checks')), 'reason_text' => 'Oferta ficticia aprobada exclusivamente para probar concurrencia.']);
     }
     file_put_contents($root.'/key', (string) Str::uuid());
-    if ($scenario === 'block') {
+    if (in_array($scenario, ['block', 'suspend'], true)) {
         app(MessagingWorkflow::class)->start(User::where('email', 'buyer@example.invalid')->sole(), Listing::firstOrFail(), ['body' => 'Mensaje inicial ficticio.', 'client_message_id' => (string) Str::uuid()]);
+    }
+    if ($scenario === 'suspend') {
+        $reviewer = User::where('email', 'reviewer@example.invalid')->sole();
+        $reviewer->roles()->attach(Role::where('code', 'administrator')->sole()->id);
+        app(EnableTwoFactorAuthentication::class)($reviewer);
+        $reviewer->forceFill(['two_factor_confirmed_at' => now()])->save();
     }
     exit(0);
 }
 if ($mode === 'inspect') {
-    echo json_encode(['conversations' => Conversation::count(), 'messages' => Message::count(), 'alerts' => MessageAlert::count(), 'blocks' => UserBlock::count()]);
+    $result = ['conversations' => Conversation::count(), 'messages' => Message::count(), 'alerts' => MessageAlert::count(), 'blocks' => UserBlock::count()];
+    if ($scenario === 'suspend') {
+        $result += ['suspended' => User::where('status', 'suspended')->count(), 'removed' => Listing::where('status', 'removed')->count()];
+    }
+    echo json_encode($result);
     exit(0);
 }
 $buyer = User::where('email', 'buyer@example.invalid')->sole();
@@ -81,11 +93,25 @@ $wait = function (string $name) use ($root): void {
 };
 $wait('go');
 try {
-    if ($scenario === 'block') {
+    if (in_array($scenario, ['block', 'suspend'], true)) {
         $conversation = Conversation::sole();
         if ($mode === 'a') {
-            DB::transaction(function () use ($seller, $conversation, $root, $wait): void {
-                app(MessagingWorkflow::class)->block($seller, $conversation, true);
+            if ($scenario === 'suspend') {
+                // Sesión interna ficticia y aislada: el servicio conserva sus comprobaciones reales de permiso y factor.
+                $admin = User::where('email', 'reviewer@example.invalid')->sole();
+                auth()->login($admin);
+                $session = app('session')->driver();
+                $session->start();
+                $session->put('auth.staff_two_factor', ['user_id' => $admin->id, 'secret_fingerprint' => hash('sha256', $admin->two_factor_secret)]);
+                request()->setLaravelSession($session);
+                request()->setUserResolver(fn () => $admin);
+            }
+            DB::transaction(function () use ($seller, $conversation, $root, $wait, $scenario): void {
+                if ($scenario === 'suspend') {
+                    app(AccountWorkflow::class)->apply(auth()->user(), $seller, ['action' => 'suspend', 'version' => $seller->operations_version, 'client_key' => (string) Str::uuid(), 'note' => 'Suspensión ficticia para comprobar competencia entre procesos.']);
+                } else {
+                    app(MessagingWorkflow::class)->block($seller, $conversation, true);
+                }
                 file_put_contents($root.'/block-locked', 'bloqueado');
                 $wait('sender-entered');
             });

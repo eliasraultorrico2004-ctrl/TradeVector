@@ -13,7 +13,8 @@ class EnsureAccountIsActive
     /** Permite visitantes y cuentas activas; una cuenta no operativa pierde su sesión actual. */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user() && ! $request->user()->isActive()) {
+        // Soporte es un canal público por credencial independiente, sin acceso a recursos de la cuenta suspendida.
+        if ($request->user() && ! $request->user()->isActive() && ! $request->routeIs('support.*')) {
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

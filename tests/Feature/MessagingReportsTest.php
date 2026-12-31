@@ -116,11 +116,12 @@ class MessagingReportsTest extends TestCase
         $report = app(ReportWorkflow::class)->message($owner, $conversation->messages()->sole(), $this->details());
         $moderator = $this->moderator();
         app(ReportWorkflow::class)->claim($moderator, $report);
+        app(ReportWorkflow::class)->decide($moderator, $report, ['action' => 'triage', 'priority' => 'normal', 'note' => 'Primera evaluación ficticia de prioridad.']);
         $this->post(route('report-reviews.decide', $report), ['action' => 'resolve', 'note' => 'Caso revisado con el contenido mínimo disponible.'])->assertRedirect(route('report-reviews.index'));
         $this->get(route('report-reviews.show', $report))->assertForbidden();
         $this->assertSame('resolved', $report->fresh()->status);
         $this->assertDatabaseCount('messages', 1);
-        $this->assertDatabaseCount('report_actions', 2);
+        $this->assertDatabaseCount('report_actions', 3);
         $this->assertStringNotContainsString('Caso revisado', DB::table('report_actions')->where('action', 'resolve')->value('note'));
     }
 
@@ -170,6 +171,7 @@ class MessagingReportsTest extends TestCase
         $report = app(ReportWorkflow::class)->message($owner, $conversation->messages()->sole(), $this->details());
         $moderator = $this->moderator();
         app(ReportWorkflow::class)->claim($moderator, $report);
+        app(ReportWorkflow::class)->decide($moderator, $report, ['action' => 'triage', 'priority' => 'normal', 'note' => 'Primera evaluación ficticia de prioridad.']);
         app(ReportWorkflow::class)->decide($moderator, $report, ['action' => 'dismiss', 'note' => 'NOTA-INTERNA-FICTICIA-NO-PUBLICA']);
         $this->actingAs($owner)->get(route('reports.mine'))->assertOk()->assertSee('Desestimado')->assertDontSee('NOTA-INTERNA-FICTICIA-NO-PUBLICA');
         $this->actingAs(User::factory()->create())->get(route('reports.mine'))->assertOk()->assertDontSee(substr($report->public_id, 0, 8));

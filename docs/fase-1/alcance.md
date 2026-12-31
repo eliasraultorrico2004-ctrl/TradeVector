@@ -1,6 +1,6 @@
 # Fase 1: alcance del MVP y mapa de actores
 
-Estado: definición con pendientes identificados. Este documento describe el alcance del producto; el subconjunto ya implementado se registra en [fase 5](../fase-5/README.md).
+Estado: definición con pendientes identificados. Este documento describe el alcance del producto; el subconjunto implementado se registra en [fase 6](../fase-6/README.md).
 
 ## Decisiones confirmadas por el propietario
 
@@ -13,7 +13,7 @@ Estado: definición con pendientes identificados. Este documento describe el alc
 - Acuerdo y pago de los productos fuera de la plataforma.
 - Piloto gratuito; monetización posterior.
 - Catálogo de 24 subcategorías y reglas de publicación RP-01 a RP-14, versión 1, aceptados expresamente por el propietario.
-- Operación inicial del piloto a cargo del propietario, sin colaboradores: 2 horas diarias de lunes a miércoles, 6 horas semanales. Franjas exactas pendientes; de jueves a domingo no hay atención humana programada.
+- Operación inicial del piloto a cargo del propietario, sin colaboradores: lunes a miércoles, 19:00–21:00 Bolivia, seis horas semanales. De jueves a domingo no hay atención humana programada.
 
 ## Problema y propuesta de valor
 
@@ -39,7 +39,7 @@ Estas definiciones fueron aceptadas expresamente por el propietario y se registr
 | Moderador | Revisar anuncios y reportes, aplicar medidas documentadas | Evidencia mínima del caso asignado, sin conflicto, con permiso, 2FA y auditoría; política definitiva de conservación pendiente |
 | Administrador | Gestionar categorías, permisos y configuración operativa | Acciones sensibles registradas; permisos mínimos necesarios |
 
-Un mismo usuario podrá comprar y vender. No se propone exigir dos cuentas distintas. El propietario será el operador único del piloto, incluidas las funciones de soporte, moderación y administración, según el [plan del piloto](piloto.md). Su disponibilidad confirmada es de 2 horas diarias de lunes a miércoles; falta concretar las franjas. La cobertura nacional del catálogo no implica atención humana todos los días.
+Un mismo usuario podrá comprar y vender. No se propone exigir dos cuentas distintas. El propietario será el operador único del piloto, incluidas las funciones de soporte, moderación y administración, según el [plan del piloto](piloto.md). Su horario confirmado es de lunes a miércoles, 19:00–21:00 Bolivia. La cobertura nacional del catálogo no implica atención humana todos los días.
 
 ## Funcionalidades incluidas
 
@@ -64,7 +64,7 @@ Carrito, checkout, pagos de productos, comisiones por venta, facturación de com
 3. Cierre: vendedor marca el anuncio como vendido o lo pausa → deja de admitir nuevas conversaciones → participantes conservan su conversación conforme a la política de conservación pendiente.
 4. Incidencia: reporte de anuncio, usuario o mensaje → revisión por moderación → decisión motivada → comunicación al afectado y posibilidad de revisión según procedimiento pendiente.
 
-La revisión previa y la retirada del catálogo al cerrar un anuncio están confirmadas en las reglas de publicación. La fase 5 permite continuar conversaciones existentes salvo bloqueo, cuenta no operativa o restricción del caso. Acceso y evidencia mínima se implementan según [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md); conservación y procedimientos definitivos de soporte siguen pendientes en [reglas comerciales](reglas-comerciales.md).
+La revisión previa y la retirada del catálogo al cerrar un anuncio están confirmadas en las reglas de publicación. La fase 5 permite continuar conversaciones existentes salvo bloqueo, cuenta no operativa o restricción del caso. Acceso y evidencia mínima se implementan según [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md); conservación, excepciones y verificación de titularidad en soporte sensible siguen pendientes en [reglas comerciales](reglas-comerciales.md).
 
 ## Indicadores del piloto
 
@@ -74,7 +74,7 @@ Un clic en contactar, una conversación o un anuncio marcado como vendido no pru
 
 El [plan del piloto](piloto.md), versión 2, mantiene una semana de preparación y seis semanas de operación a 6 horas semanales: 6 horas de preparación y 36 de operación. Sus metas ajustadas son 10 vendedores activos, 30 anuncios publicados —10 por categoría—, 20 conversaciones con 10 interesados distintos y 6 entrevistas breves. El catálogo inicial se reduce a 3 vendedores y 9 anuncios —3 por categoría—.
 
-La revisión administrativa busca un 90 % de primeras decisiones y evaluaciones dentro de dos sesiones de atención programadas de lunes a miércoles; no promete respuesta humana en 48 horas naturales. La respuesta de vendedores se mide aparte: objetivo del 70 % en 48 horas transcurridas. Los indicadores, las cohortes maduras y el reparto de las 6 horas se detallan en el plan. Son objetivos de evaluación; quedan pendientes franjas exactas, canal de soporte y preparación de apertura.
+La revisión administrativa busca un 90 % de primeras decisiones y evaluaciones dentro de dos sesiones de atención programadas de lunes a miércoles; no promete respuesta humana en 48 horas naturales. La respuesta de vendedores se mide aparte: objetivo del 70 % en 48 horas transcurridas. Los indicadores, las cohortes maduras y el reparto de las 6 horas se detallan en el plan. Son objetivos de evaluación; quedan pendientes excepciones, titularidad en soporte sensible y preparación de apertura. La fase 6 comunica el horario confirmado y ofrece soporte público con seguimiento.
 
 ## Continuidad hacia el diseño
 

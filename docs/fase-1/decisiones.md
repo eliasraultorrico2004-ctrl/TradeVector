@@ -18,21 +18,23 @@ Estado de la fase: en curso. Fuente de las confirmaciones: respuestas del propie
 | DC-10 | Aceptar el catálogo de 24 subcategorías, versión 1 | Ocho subcategorías por categoría, con criterios de clasificación, ejemplos y límites confirmados en catálogo de categorías. |
 | DC-11 | Aceptar las reglas RP-01 a RP-14, versión 1 | Confirmar campos, precio negociable con importe público, fotos, exclusiones, cupos, revisión, transiciones y suspensiones. La aceptación no equivale a implementación. |
 | DC-12 | Operar el piloto personalmente, sin colaboradores al inicio | El propietario asume las funciones operativas con la disponibilidad de DC-13. El asistente no sustituye una guardia humana. |
-| DC-13 | Dedicar 2 horas al día de lunes a miércoles a operar el piloto | Confirmar 6 horas semanales; no hay cobertura humana programada de jueves a domingo. Las franjas exactas siguen pendientes. Esta disponibilidad no define la dedicación al desarrollo. |
+| DC-13 | Dedicar 2 horas al día de lunes a miércoles a operar el piloto | Confirmar 6 horas semanales; no hay cobertura humana programada de jueves a domingo. DC-19 concreta el horario. Esta disponibilidad no define la dedicación al desarrollo. |
 | DC-14 | Autorizar continuar con la fase 2 | Desarrollar experiencia, prototipo, modelo de datos y permisos con los supuestos documentados en fase 2. Mantener identificados los pendientes de fase 1 sin atribuirles una aprobación inexistente. |
 | DC-15 | Autorizar continuar con la fase 3 | Implementar la base Laravel y cuentas. Documentar las decisiones técnicas y los límites de integración sin dar por aprobadas políticas comerciales, proveedores ni condiciones de apertura pendientes. |
 | DC-16 | Autorizar continuar con la fase 4 | Implementar catálogo, publicación, fotografías, revisión previa y búsqueda con las reglas confirmadas, sin adelantar mensajería ni declarar abierto el piloto. |
 | DC-17 | Autorizar continuar con la fase 5 e implementar mensajería interna | Implementar conversaciones, bloqueos, reportes y avisos con decisiones técnicas explícitas en ADR 0003; no equivale a aprobar cifras comerciales, conservación ni apertura del piloto. |
+| DC-18 | Autorizar continuar con la fase 6 | Implementar operación, cuentas, soporte, incidencias y métricas según ADR 0004, manteniendo pendientes de lanzamiento identificados. |
+| DC-19 | Atender lunes a miércoles, de 19:00 a 21:00 en Bolivia | Concretar las sesiones de dos horas de DC-13 para comunicación de soporte y cálculo de vencimientos; no fija T0 ni excepciones. |
 
 ## Decisiones pendientes
 
-Avance actual: el propietario autorizó expresamente la fase 5 (DC-17). Mensajería, bloqueos y revisión de evidencia mínima están implementados localmente según [ADR 0003](../decisiones/0003-mensajeria-privada-y-reportes.md). Soporte, conservación, proveedores y apertura permanecen pendientes. La autorización no implica una fecha de lanzamiento.
+Avance actual: el propietario autorizó la fase 6 (DC-18) y confirmó horario en DC-19. Cuentas, soporte, incidencias y métricas se implementan según [ADR 0004](../decisiones/0004-operacion-del-piloto.md). Conservación, titularidad en soporte sensible, excepciones, proveedores y apertura permanecen pendientes. La autorización no implica una fecha de lanzamiento.
 
 | ID | Tema | Información o propuesta a resolver | Momento necesario |
 | --- | --- | --- | --- |
 | DP-01 | Público prioritario | Concretar los perfiles de interesados y vendedores a captar; el catálogo y las exclusiones ya están confirmados en DC-10 y DC-11. | Cierre de fase 1 |
 | DP-03 | Normas operativas restantes | Fase 5 aplica contacto, bloqueo y cuotas mediante ADR 0003. Revisar parámetros técnicos y condiciones antes del piloto, sin reabrir publicación ya aceptada. | Antes de abrir el piloto |
-| DP-04 | Preparación operativa del piloto | PR-03, versión 2, define un horizonte de una semana de preparación y seis de operación con metas ajustadas a DC-13. Concretar franjas de atención, excepciones, procedimiento de pausa y canal de soporte. | Antes de abrir el piloto |
+| DP-04 | Preparación operativa del piloto | PR-03 conserva una semana de preparación y seis de operación. Horario confirmado en DC-19; fase 6 implementa soporte y pausas. Resolver excepciones, ausencias y verificación de titularidad para soporte sensible. | Antes de abrir el piloto |
 | DP-05 | Capacidad de desarrollo y calendario | Definir dedicación al desarrollo, presupuesto disponible y fecha objetivo. Las 6 horas semanales confirmadas corresponden a operación del piloto y no deben reutilizarse como estimación de desarrollo. | Cierre de fase 1 para estimar el desarrollo |
 | DP-06 | Identidad del producto | Nombre público, imagen y comunicación del servicio. TradeVector es solo un nombre de trabajo. | Antes del diseño visual definitivo |
 | DP-07 | Datos y verificaciones | La fase 3 implementa nombre público, tipo declarado y presentación, sin identidad certificada. Resolver datos adicionales y verificaciones antes de incorporarlos. | Antes de ampliar perfiles o mostrar certificaciones |
@@ -45,7 +47,7 @@ Avance actual: el propietario autorizó expresamente la fase 5 (DC-17). Mensajer
 - DP-02, cobertura: resuelto por el propietario con lanzamiento en toda Bolivia, registrado en DC-09.
 - DP-01, categorías, subcategorías y restricciones: confirmadas en DC-08, DC-10 y DC-11; el identificador permanece abierto solo para el público prioritario.
 - DP-03, publicación y moderación de anuncios: reglas RP-01 a RP-14 confirmadas en DC-11; las políticas no cubiertas por ellas permanecen pendientes.
-- DP-04, funciones y disponibilidad: resueltas mediante DC-12 y DC-13. A petición del propietario se ajustó PR-03 a 6 horas semanales; quedan pendientes franjas exactas y preparación de la apertura.
+- DP-04, funciones y disponibilidad: resueltas mediante DC-12, DC-13 y horario DC-19. PR-03 mantiene metas ajustadas a 6 horas semanales. Soporte y pausa técnica están implementados; quedan excepciones, ausencias, titularidad y preparación de apertura.
 - DP-10, base de desarrollo: Laravel, Fortify, Livewire y herramientas instalados conforme a la [decisión técnica](../decisiones/0001-base-laravel-y-autenticacion.md). Los proveedores externos y las comprobaciones remotas siguen pendientes; no se atribuye al propietario una elección expresa de versiones.
 
 ## Historial de propuestas y estado actual
@@ -58,7 +60,7 @@ Avance actual: el propietario autorizó expresamente la fase 5 (DC-17). Mensajer
 
 ## Propuestas de producto que aún no son confirmaciones
 
-Las reglas de publicación y el catálogo quedan confirmados, incluidos correo verificado para publicar, revisión previa, precio público negociable y cupos. El propietario y su disponibilidad de operación están confirmados en DC-12 y DC-13. PR-03 es la planificación ajustada por su encargo; conserva las hipótesis y métricas de evaluación identificadas. DC-17 autoriza implementar mensajería; cuotas, sondeo y revisión de evidencia son decisiones técnicas documentadas en ADR 0003, no nuevas cifras comerciales confirmadas expresamente. La política definitiva de privacidad, conservación, franjas exactas y canal de soporte siguen pendientes.
+Las reglas de publicación y el catálogo quedan confirmados, incluidos correo verificado para publicar, revisión previa, precio público negociable y cupos. El propietario, disponibilidad y horario están confirmados en DC-12, DC-13 y DC-19. PR-03 mantiene sus hipótesis de evaluación. DC-17/DC-18 autorizan mensajería y operación; cuotas, credenciales de soporte y método de capturas son decisiones técnicas de ADR 0003/0004, no nuevas cifras comerciales confirmadas. La política definitiva de privacidad, conservación, excepciones y verificación humana de titularidad siguen pendientes.
 
 ## Lista de cierre de la fase 1
 
@@ -72,7 +74,8 @@ Las reglas de publicación y el catálogo quedan confirmados, incluidos correo v
 - [x] Disponibilidad de operación confirmada: 2 horas diarias de lunes a miércoles, 6 horas semanales, en DC-13.
 - [x] Duración de trabajo, objetivos, medición y responsabilidades del piloto ajustados a esa capacidad en PR-03, versión 2.
 - [ ] Reglas operativas revisadas y decisiones pendientes resueltas para el diseño.
-- [ ] Franjas exactas, canal de soporte y procedimiento de ausencias o pausa preparados antes de la apertura.
+- [x] Horario confirmado: lunes a miércoles, 19:00–21:00 Bolivia; soporte y pausas implementados en fase 6.
+- [ ] Excepciones, ausencias y titularidad en soporte sensible preparados antes de la apertura.
 - [ ] Capacidad del equipo y restricciones de presupuesto y calendario identificadas.
 - [ ] Estimación y alcance actualizados tras resolver los puntos anteriores.
 

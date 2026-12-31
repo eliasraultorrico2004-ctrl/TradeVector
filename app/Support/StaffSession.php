@@ -10,7 +10,8 @@ final class StaffSession
     /** Una marca anterior a activar o rotar el secreto no concede acceso al recurso privado. */
     public static function confirmed(Request $request): bool
     {
-        $user = $request->user();
+        // Releer impide conservar una acreditación si el secreto se rotó después de cargar la sesión de esta petición.
+        $user = $request->user()?->fresh();
         if (! $user?->hasEnabledTwoFactorAuthentication()) {
             return false;
         }
